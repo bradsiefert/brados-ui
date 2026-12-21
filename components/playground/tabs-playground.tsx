@@ -20,7 +20,10 @@ import { Tabs, TabsList, TabsPanel, TabsTab, type TabsVariant } from "@/componen
 type Orientation = "horizontal" | "vertical"
 
 const variants: Choice<TabsVariant>[] = [
-  { label: "Default", value: "default" },
+  { label: "Primary Solid", value: "primary-solid" },
+  { label: "Primary Outline", value: "primary-outline" },
+  { label: "Neutral Solid", value: "neutral-solid" },
+  { label: "Neutral Outline", value: "neutral-outline" },
   { label: "Underline", value: "underline" },
 ]
 
@@ -30,7 +33,7 @@ const orientations: Choice<Orientation>[] = [
 ]
 
 const tabsProps = [
-  { name: "variant", type: "string", defaultValue: "default" },
+  { name: "variant", type: "string", defaultValue: "primary-solid" },
   { name: "orientation", type: "string", defaultValue: "horizontal" },
   { name: "defaultValue", type: "string", defaultValue: "—" },
 ]
@@ -76,16 +79,37 @@ function SampleTabs({
 function TabsGallery(): React.ReactElement {
   return (
     <Gallery>
-      <GalleryGroup label="Default" layout="stack">
-        <SampleTabs variant="default" />
+      <GalleryGroup label="Primary Solid" layout="stack">
+        <SampleTabs variant="primary-solid" />
+      </GalleryGroup>
+      <GalleryGroup label="Primary Outline" layout="stack">
+        <SampleTabs variant="primary-outline" />
+      </GalleryGroup>
+      <GalleryGroup label="Neutral Solid" layout="stack">
+        <SampleTabs variant="neutral-solid" />
+      </GalleryGroup>
+      <GalleryGroup label="Neutral Outline" layout="stack">
+        <SampleTabs variant="neutral-outline" />
       </GalleryGroup>
       <GalleryGroup label="Underline" layout="stack">
         <SampleTabs variant="underline" />
       </GalleryGroup>
       <GalleryGroup label="Icons" layout="stack">
-        <SampleTabs icons variant="default" />
+        <SampleTabs icons variant="primary-solid" />
       </GalleryGroup>
-      <GalleryGroup label="Vertical" layout="stack">
+      <GalleryGroup label="Vertical Primary Solid" layout="stack">
+        <SampleTabs orientation="vertical" variant="primary-solid" />
+      </GalleryGroup>
+      <GalleryGroup label="Vertical Primary Outline" layout="stack">
+        <SampleTabs orientation="vertical" variant="primary-outline" />
+      </GalleryGroup>
+      <GalleryGroup label="Vertical Neutral Solid" layout="stack">
+        <SampleTabs orientation="vertical" variant="neutral-solid" />
+      </GalleryGroup>
+      <GalleryGroup label="Vertical Neutral Outline" layout="stack">
+        <SampleTabs orientation="vertical" variant="neutral-outline" />
+      </GalleryGroup>
+      <GalleryGroup label="Vertical Underline" layout="stack">
         <SampleTabs orientation="vertical" variant="underline" />
       </GalleryGroup>
     </Gallery>
@@ -94,7 +118,7 @@ function TabsGallery(): React.ReactElement {
 
 export function TabsPlayground(): React.ReactElement {
   const [mode, setMode] = useCanvasMode()
-  const [variant, setVariant] = React.useState<TabsVariant>("default")
+  const [variant, setVariant] = React.useState<TabsVariant>("primary-solid")
   const [orientation, setOrientation] = React.useState<Orientation>("horizontal")
 
   return (
@@ -120,12 +144,17 @@ export function TabsPlayground(): React.ReactElement {
           <PropsList props={tabsProps} />
           <CompositionNote>
             <span className="font-mono text-foreground">variant</span> lives on the list.
-            Each tab and panel share a <span className="font-mono text-foreground">value</span>.
+            Primary Solid and Neutral Solid fill the active tab. Primary Outline and Neutral
+            Outline use a ring. Underline stays stock. Each tab and panel share a{" "}
+            <span className="font-mono text-foreground">value</span>.
           </CompositionNote>
         </div>
       }
     >
-      <CanvasIntro description="Default, underline, icons, and vertical." title="Tabs">
+      <CanvasIntro
+        description="Primary and neutral solid and outline, plus underline, horizontal and vertical."
+        title="Tabs"
+      >
         <CanvasModeToggle mode={mode} onModeChange={setMode} />
       </CanvasIntro>
       {mode === "gallery" ? (
