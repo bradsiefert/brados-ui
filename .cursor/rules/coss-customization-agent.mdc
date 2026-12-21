@@ -70,4 +70,4 @@ git show 04292fa:components/ui/tabs.tsx
 
 - Re-implementing the preset toggle unless broken
 - Editing COSS monorepo / registry internals
-- Treating app pages (`app/page.tsx`, dashboard, sidebar) as COSS library changes — log them separately if relevant
+- Treating app pages (`app/page.tsx`, playground, sidebar) as COSS library changes — log them separately if relevant

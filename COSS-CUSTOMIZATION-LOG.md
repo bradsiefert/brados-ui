@@ -4,7 +4,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 **Baseline:** git commit `04292fa` (`feat: initial commit`) — state after `npx shadcn init @coss/style`.
 
-**Last reviewed:** 2026-12-21 (tabs primary/neutral solid and outline).
+**Last reviewed:** 2026-12-21 (template cleanup, Linear / GovOS palettes).
 
 ---
 
