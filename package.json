@@ -3,6 +3,12 @@
   "version": "0.0.1",
   "type": "module",
   "private": true,
+  "exports": {
+    "./styles.css": "./app/globals.css",
+    "./button": "./components/ui/button.tsx",
+    "./input": "./components/ui/input.tsx",
+    "./field": "./components/ui/field.tsx"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +16,8 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "coss-stock:refresh": "node scripts/refresh-coss-stock.mjs"
+    "coss-stock:refresh": "node scripts/refresh-coss-stock.mjs",
+    "eject": "node scripts/eject-playground.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
