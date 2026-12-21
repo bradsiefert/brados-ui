@@ -4,8 +4,11 @@ import { MoonIcon, PaletteIcon, SunIcon } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import * as React from "react"
 
-import { useNeutralTint, writeNeutralTint } from "@/components/neutral-tint"
-import { usePaletteSource, writePalette } from "@/components/palette-source"
+import {
+  PaletteHotkey,
+  usePaletteSource,
+  writePalette,
+} from "@/components/palette-source"
 import { useUiPreset } from "@/components/ui-preset-provider"
 import {
   ToggleGroup,
@@ -24,55 +27,36 @@ export function ThemeSelector() {
   const { resolvedTheme, setTheme } = useTheme()
   const { preset, setPreset } = useUiPreset()
   const palette = usePaletteSource()
-  const neutralTint = useNeutralTint()
   const isClient = useIsClient()
 
   if (!isClient) {
-    return <div aria-hidden className="h-9 w-[40rem] shrink-0" />
+    return (
+      <>
+        <PaletteHotkey />
+        <div aria-hidden className="h-9 w-[28rem] shrink-0" />
+      </>
+    )
   }
 
   return (
-    <div className="flex flex-nowrap items-center justify-end gap-2">
+    <div className="flex flex-wrap items-center justify-end gap-2">
+      <PaletteHotkey />
       <ToggleGroup
-        aria-label="Neutral tint"
-        variant="outline"
-        value={[neutralTint]}
-        onValueChange={(value) => {
-          const next = value[0]
-          if (next === "current" || next === "half" || next === "light") {
-            writeNeutralTint(next)
-            if (next !== "current" && palette !== "gds") {
-              writePalette("gds")
-            }
-          }
-        }}
-      >
-        <ToggleGroupItem value="current" aria-label="Current neutral">
-          Current
-        </ToggleGroupItem>
-        <ToggleGroupItem value="half" aria-label="Half tint neutral">
-          Half Tint
-        </ToggleGroupItem>
-        <ToggleGroupItem value="light" aria-label="Light tint neutral">
-          Light Tint
-        </ToggleGroupItem>
-      </ToggleGroup>
-      <ToggleGroup
-        aria-label="Palette source"
+        aria-label="Palette"
         variant="outline"
         value={[palette]}
         onValueChange={(value) => {
           const next = value[0]
-          if (next === "gds" || next === "tailwind") {
+          if (next === "linear" || next === "govos") {
             writePalette(next)
           }
         }}
       >
-        <ToggleGroupItem value="gds" aria-label="GDS standard palette">
-          GDS
+        <ToggleGroupItem value="linear" aria-label="Linear palette">
+          Linear
         </ToggleGroupItem>
-        <ToggleGroupItem value="tailwind" aria-label="Tailwind palette">
-          Tailwind
+        <ToggleGroupItem value="govos" aria-label="GovOS palette">
+          GovOS
         </ToggleGroupItem>
       </ToggleGroup>
       <ToggleGroup

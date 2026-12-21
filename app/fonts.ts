@@ -11,7 +11,6 @@ export const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-serif",
-  preload: false,
 })
 
 export const firaCode = Fira_Code({

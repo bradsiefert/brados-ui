@@ -12,7 +12,7 @@ export default function Page() {
         <div className="space-y-2 text-center">
           <h2 className="font-heading text-3xl font-semibold tracking-tight">brados-ui</h2>
           <p className="text-muted-foreground text-sm">
-            A personal design system for components and color.
+            A starter template for components and color.
           </p>
         </div>
         <div className="flex w-full max-w-sm flex-col gap-4 rounded-2xl border bg-card p-6">

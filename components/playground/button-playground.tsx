@@ -335,7 +335,7 @@ export function ButtonPlayground(): React.ReactElement {
           <CompositionNote>
             {preset === "coss-default"
               ? "Stock COSS button. Primary outline is not in this set. Large and extra large use the scaffold heights."
-              : "Your button. Primary outline, the destructive outline treatment, and the taller large sizes are local."}{" "}
+              : "Your button. Primary outline and the destructive outline treatment are local. Large and extra large use the scaffold heights."}{" "}
             Pass <span className="font-mono text-foreground">render</span> to turn the
             button into another element, such as a link. An icon-only button needs an
             accessible name.
@@ -347,7 +347,7 @@ export function ButtonPlayground(): React.ReactElement {
         description={
           preset === "coss-default"
             ? "Stock COSS button. Use Custom in the header to see your variants and sizes."
-            : "Your button. Use COSS in the header to see the stock variants and sizes."
+            : "Your button. Use COSS in the header to see the stock variants."
         }
         title="Button"
       >

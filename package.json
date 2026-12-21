@@ -3,6 +3,12 @@
   "version": "0.0.1",
   "type": "module",
   "private": true,
+  "exports": {
+    "./styles.css": "./app/globals.css",
+    "./button": "./components/ui/button.tsx",
+    "./input": "./components/ui/input.tsx",
+    "./field": "./components/ui/field.tsx"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +16,8 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "coss-stock:refresh": "node scripts/refresh-coss-stock.mjs"
+    "coss-stock:refresh": "node scripts/refresh-coss-stock.mjs",
+    "eject": "node scripts/eject-playground.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -20,11 +27,9 @@
     "lucide-react": "^1.53.0",
     "next": "16.2.6",
     "next-themes": "^0.4.6",
-    "radix-ui": "^1.6.0",
     "react": "19.2.4",
     "react-day-picker": "^10.0.1",
     "react-dom": "19.2.4",
-    "react-dropzone": "^20.1.2",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {

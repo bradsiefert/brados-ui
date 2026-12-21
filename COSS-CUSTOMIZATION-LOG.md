@@ -4,7 +4,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 **Baseline:** git commit `04292fa` (`feat: initial commit`) — state after `npx shadcn init @coss/style`.
 
-**Last reviewed:** 2026-10-09 (frozen original set in `components/coss-stock`).
+**Last reviewed:** 2026-12-21 (tabs sizes, template cleanup, Linear / GovOS palettes).
 
 ---
 
@@ -12,19 +12,19 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 | Area | Files changed | Notes |
 |------|---------------|-------|
-| Design tokens | `app/globals.css` | 20+ semantic token overrides (light + dark); font weight tokens |
+| Design tokens | `app/globals.css` | Linear indigo primary, Linear-like surfaces, cyan info, 8px radius, font weight tokens |
 | Typography | `app/fonts.ts`, `app/layout.tsx`, `app/globals.css`, `app/coss-default-preset.css` | Custom: Source Sans 3, Source Serif 4, Fira Code, weights 424 / 600 / 720. COSS preset uses Cal Sans and Paper Mono (the faces coss.com ships) and weights 400 / 700. Serif stays Source Serif 4 in both presets. |
 | Dependencies | `package.json` | Custom primitives use `@phosphor-icons/react`. `lucide-react` is installed again for `components/coss-stock` only. |
-| UI primitives | `components/ui/button.tsx` | Custom variants + control height scale |
-| UI primitives | height scale (see below) | `sm`/`default`/`lg`/`xl` desktop heights: 28 / 32 / 48 / 56 |
+| UI primitives | `components/ui/button.tsx` | Custom variants. Height scale matches stock. Labels are `font-semibold`. |
+| UI primitives | `components/ui/tabs.tsx` | Segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically. Vertical lists use `gap-y-0.5`. `TabsList` `size` is `sm` / `default` / `lg`, using current COSS segmented-control heights. |
 | UI primitives | 17 icon-swapped files (see below) | `lucide-react` → `@phosphor-icons/react` imports only |
 | UI primitives | overlay backdrops | Dialog, alert dialog, sheet, drawer, and command: `backdrop-blur-sm` removed. Scrim is `bg-black/48` (stock `bg-black/32`). |
 | Preset tooling | `app/coss-default-preset.css`, `components/ui-preset-provider.tsx`, `components/theme-selector.tsx` | Restores baseline tokens at runtime (not part of COSS library). The same attribute also scopes a subtree. |
 | Frozen original | `components/coss-stock/`, `scripts/refresh-coss-stock.mjs` | Stock primitives from `04292fa`. App still imports `components/ui`. |
-| Third-party drop-ins | `components/ui/marquee.tsx`, `components/kibo-ui/dropzone/index.tsx` | Magic UI Marquee and Kibo UI Dropzone. Not COSS primitives. See below. |
-| Colors page | `components/color-scale.tsx`, `components/palette-source.ts`, `components/theme-selector.tsx`, `lib/gds-palette.ts`, `app/globals.css`, `app/layout.tsx` | Header GDS / Tailwind switch sets `data-palette` on `<html>` and remaps Tailwind color ramps site wide. Custom / COSS and light / dark stay separate. |
+| Colors page | `components/color-scale.tsx`, `components/palette-source.ts`, `components/theme-selector.tsx`, `lib/govos-palette.ts`, `app/globals.css`, `app/layout.tsx` | Header Linear / GovOS switch sets `data-palette` on `<html>`. Linear keeps indigo primary. GovOS remaps ramps and Custom semantics. Custom / COSS and light / dark stay separate. |
+| Template | `scripts/eject-playground.mjs` | `pnpm eject` strips the playground and leaves a blank starter. |
 
-All other files under `components/ui/` match the scaffold except `button.tsx`, the height-scaled controls listed below, the overlay backdrops, the icon-swapped primitives, and `marquee.tsx` (third-party drop-in, not a COSS primitive edit).
+All other files under `components/ui/` match the scaffold except `button.tsx`, `tabs.tsx`, field-chrome controls, the overlay backdrops, and the icon-swapped primitives.
 
 ---
 
@@ -38,37 +38,45 @@ That snapshot **must** be `@import`ed from `app/globals.css` (after `@import "ta
 
 | Token | COSS default | Your custom |
 |-------|-------------|-------------|
-| `--background` | `var(--color-white)` | `var(--color-neutral-100)` |
-| `--sidebar` | `var(--color-neutral-50)` | `var(--neutral-lightest)` (`#ffffff`) |
-| `--sidebar-foreground` | `color-mix(in srgb, var(--color-neutral-800) 64%, var(--sidebar))` | `var(--color-neutral-800)` |
-| `--sidebar-primary-foreground` | `var(--color-neutral-50)` | `var(--color-neutral-100)` |
-| `--muted-foreground` | `color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black))` | `var(--color-neutral-500)` |
-| `--primary` | `var(--color-neutral-800)` | `var(--color-blue-600)` |
+| `--background` | `var(--color-white)` | `var(--color-white)` |
+| `--foreground` | `var(--color-neutral-800)` | `oklch(28.5% 0.011 271)` (`#282A30`) |
+| `--sidebar` | `var(--color-neutral-50)` | `oklch(97.9% 0 0)` (`#F8F8F8`) |
+| `--sidebar-foreground` | `color-mix(in srgb, var(--color-neutral-800) 64%, var(--sidebar))` | `oklch(28.5% 0.011 271)` |
+| `--sidebar-primary-foreground` | `var(--color-neutral-50)` | `oklch(97.9% 0 0)` |
+| `--muted-foreground` | `color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black))` | `oklch(54.2% 0.014 291)` (`#6F6E77`) |
+| `--primary` | `var(--color-neutral-800)` | `var(--color-indigo-500)` (`#5E6AD2`) |
 | `--primary-foreground` | `var(--color-neutral-50)` | `var(--color-white)` |
-| `--destructive` | `var(--color-red-500)` | `var(--color-red-600)` |
-| `--border` | `--alpha(var(--color-black) / 8%)` | `--alpha(var(--color-black) / 10%)` |
-| `--input` | `--alpha(var(--color-black) / 10%)` | `--alpha(var(--color-black) / 24%)` |
+| `--info` | `var(--color-blue-500)` | `var(--color-cyan-500)` |
+| `--destructive` | `var(--color-red-500)` | `oklch(from var(--color-red-600) l calc(c * 0.78) h)` |
+| `--border` | `--alpha(var(--color-black) / 8%)` | `--alpha(var(--color-black) / 8%)` |
+| `--input` | `--alpha(var(--color-black) / 10%)` | `--alpha(var(--color-black) / 12%)` |
 | `--muted` | `--alpha(var(--color-black) / 4%)` | `--alpha(var(--color-black) / 8%)` |
+| `--ring` | `var(--color-neutral-400)` | `var(--color-indigo-500)` |
+| `--radius` | `0.625rem` | `0.5rem` |
 
 ### Dark mode (`.dark`)
 
 | Token | COSS default | Your custom |
 |-------|-------------|-------------|
-| `--background` | `color-mix(in srgb, var(--color-neutral-950) 95%, var(--color-white))` | `var(--color-neutral-950)`. The page is the darker ground. |
-| `--sidebar` | `color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white))` | `var(--neutral-darkest)`. Light mode is `var(--neutral-lightest)`. |
-| `--header` | — | Same pairing as the sidebar: lightest in light, darkest in dark. |
-| `--sidebar-foreground` | `color-mix(in srgb, var(--color-neutral-100) 64%, var(--sidebar))` | `var(--color-neutral-100)` |
-| `--card`, `--code` | `color-mix(in srgb, var(--background) 98%, var(--color-white))` | `var(--color-neutral-900)`. One step lighter than the page. |
-| `--popover` | `color-mix(in srgb, var(--background) 98%, var(--color-white))` | `var(--color-neutral-800)`. Third level, for a layer that sits on a card. Light mode has no lighter step than white, so popover matches card there. |
-| `--muted-foreground` | `color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white))` | `var(--color-neutral-500)` |
-| `--primary` | `var(--color-neutral-100)` | `var(--color-blue-600)` |
+| `--background` | `color-mix(in srgb, var(--color-neutral-950) 95%, var(--color-white))` | `oklch(13.9% 0.003 246.3)` (`#08090A`) |
+| `--foreground` | `var(--color-neutral-100)` | `oklch(97.8% 0.001 197.1)` (`#F7F8F8`) |
+| `--sidebar` | `color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white))` | `oklch(17.2% 0.003 248)` (`#0F1011`) |
+| `--header` | — | Same as the sidebar: `#F8F8F8` in light, `#0F1011` in dark. |
+| `--sidebar-foreground` | `color-mix(in srgb, var(--color-neutral-100) 64%, var(--sidebar))` | `oklch(97.8% 0.001 197.1)` |
+| `--card`, `--code` | `color-mix(in srgb, var(--background) 98%, var(--color-white))` | `oklch(17.2% 0.003 248)` (`#0F1011`) |
+| `--popover` | `color-mix(in srgb, var(--background) 98%, var(--color-white))` | `oklch(21.7% 0.002 247.9)` (`#191A1B`) |
+| `--muted-foreground` | `color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white))` | `oklch(64.9% 0.015 262.4)` (`#8A8F98`) |
+| `--primary` | `var(--color-neutral-100)` | `oklch(from var(--color-indigo-600) l calc(c * 1.16) h)` |
 | `--primary-foreground` | `var(--color-neutral-800)` | `var(--color-white)` |
-| `--destructive` | `color-mix(in srgb, var(--color-red-500) 90%, var(--color-white))` | `var(--color-red-600)` |
-| `--border` | `--alpha(var(--color-white) / 6%)` | `--alpha(var(--color-white) / 10%)` |
+| `--destructive` | `color-mix(in srgb, var(--color-red-500) 90%, var(--color-white))` | `oklch(from var(--color-red-600) l calc(c * 0.78) h)` |
+| `--border` | `--alpha(var(--color-white) / 6%)` | `oklch(26.4% 0.01 268.3)` (`#23252A`) |
 | `--destructive-foreground` | `var(--color-red-400)` | `var(--color-red-500)` |
-| `--info-foreground` | `var(--color-blue-400)` | `var(--color-blue-600)` |
-| `--input` | `--alpha(var(--color-white) / 8%)` | `--alpha(var(--color-white) / 24%)` |
+| `--info` | `var(--color-blue-500)` | `var(--color-cyan-500)` |
+| `--info-foreground` | `var(--color-blue-400)` | `var(--color-cyan-400)` |
+| `--input` | `--alpha(var(--color-white) / 8%)` | `oklch(26.4% 0.01 268.3)` (`#23252A`) |
 | `--muted` | `--alpha(var(--color-white) / 4%)` | `--alpha(var(--color-white) / 8%)` |
+| `--ring` | `var(--color-neutral-500)` | `var(--color-indigo-400)` |
+| `--radius` | `0.625rem` | `0.5rem` |
 
 ### Tokens added (not in scaffold)
 
@@ -77,13 +85,13 @@ These do not exist in the default COSS theme. Components or utilities may depend
 | Token | Light value | Dark value |
 |-------|-------------|------------|
 | `--border-destructive` | `var(--color-red-500)` | `var(--color-red-500)` |
-| `--destructive-outline-border` | `var(--destructive)` | `var(--color-red-400)` |
-| `--destructive-outline-foreground` | `var(--destructive-foreground)` | `var(--color-red-400)` |
-| `--primary-outline-border` | `var(--primary)` | `var(--color-blue-400)` |
-| `--primary-outline-foreground` | `var(--primary)` | `var(--color-blue-300)` |
-| `--header` | `var(--neutral-lightest)` | `var(--neutral-darkest)` |
+| `--destructive-outline-border` | `var(--destructive)` | `oklch(from var(--color-red-400) l calc(c * 0.84) h)` |
+| `--destructive-outline-foreground` | `var(--destructive-foreground)` | `oklch(from var(--color-red-400) l calc(c * 0.84) h)` |
+| `--primary-outline-border` | `var(--primary)` | `var(--color-indigo-400)` |
+| `--primary-outline-foreground` | `var(--primary)` | `var(--color-indigo-300)` |
+| `--header` | `oklch(97.9% 0 0)` | `oklch(17.2% 0.003 248)` |
 | `--neutral-lightest` | — | `#ffffff` |
-| `--neutral-darkest` | — | Tailwind `neutral-950` (`oklch(14.5% 0 0)`). GDS `#121212` |
+| `--neutral-darkest` | — | Linear `neutral-950` (`oklch(14.5% 0 0)`). GovOS `#121212` |
 
 ### Font weight tokens added (shared `:root`)
 
@@ -118,17 +126,17 @@ Tailwind color aliases wired to the new outline tokens:
 
 ### Palette source (`data-palette`)
 
-The header GDS / Tailwind control sets `data-palette="gds"` on `<html>` (stored as `colors-palette-source`). Absent attribute means Tailwind. A blocking script in `app/layout.tsx` applies the stored choice before paint.
+The header Linear / GovOS control sets `data-palette="govos"` on `<html>` (stored as `colors-palette-source`). Absent attribute means Linear. A blocking script in `app/layout.tsx` applies the stored choice before paint. Stored `gds` still maps to GovOS.
 
-`html[data-palette="gds"]` in `app/globals.css` rewrites `--palette-*`. `@theme static inline` points each `--color-*` ramp at the matching `--palette-*` variable, and utilities inline that same variable. Role tokens (`--primary`, `--background`, and the rest) stay written as `var(--color-…)` and pick up the new ramps in both presets and in light and dark. White and black are unchanged.
+`html[data-palette="govos"]` in `app/globals.css` rewrites `--palette-*`. `@theme static inline` points each `--color-*` ramp at the matching `--palette-*` variable, and utilities inline that same variable. White and black are unchanged.
 
-The header neutral control sits in the same row as the other switchers. It sets `data-neutral="half"` or `data-neutral="light"` on `<html>` (stored as `colors-neutral-tint`). Absent attribute means the current GDS neutral. Those two rules rewrite only the neutral ramp, and only while GDS is active. Half Tint and Light Tint keep the current lightness from 100 through 900, cut the blue, and darken 1000. Picking either one also switches the palette source to GDS.
+Linear Custom `--primary` reads `--color-indigo-500` in light. Dark keeps indigo-600 lightness and hue, with chroma at 116% of that step. Linear Custom `--destructive` keeps red-600 lightness and hue, with chroma at 78% of the active red ramp. Dark destructive outline uses 84% chroma of red-400. Info reads cyan so it stays distinct from indigo. Linear light canvas is white, with sidebar and header on `#F8F8F8`. Dark canvas is `#08090A`, cards and sidebar `#0F1011`, popovers `#191A1B`.
 
-Custom role tokens use a raw step. No `color-mix`. Light page background is `neutral-100`, with cards on white. Dark page background is `neutral-950`, with cards on `neutral-900`. The sidebar and header use lightest in light and darkest in dark. Popovers use `neutral-800` in dark mode. Those two ends are not numbered steps: Tailwind lightest is `#ffffff` and darkest is `neutral-950`. GDS lightest is `#ffffff` and darkest is `#121212`.
+GovOS Custom overrides those semantics: primary is GovOS blue (`blue-600` in light and dark), status colors follow the GovOS ramps, and surfaces follow GovOS neutrals. Field chrome still uses `neutral-lightest` / `neutral-darkest`.
 
 Tailwind drops `--color-*` declarations that sit outside `@theme`, so the switch cannot write those names directly. `--palette-*` is a normal custom property, which is why the override survives the build.
 
-| Tailwind family | GDS family |
+| Linear family | GovOS family |
 |-----------------|------------|
 | neutral | neutral |
 | blue, cyan | primary / info |
@@ -137,7 +145,7 @@ Tailwind drops `--color-*` declarations that sit outside `@theme`, so the switch
 | amber | warning |
 | orange, purple | highlight |
 
-Steps `50` and `100` share GDS `100`. Step `950` uses GDS `1000`. The other steps match by number (`200`→`200` … `900`→`900`). Hex values live in `lib/gds-palette.ts` and are copied into that CSS block.
+Steps `50` and `100` share GovOS `100`. Step `950` uses GovOS `1000`. The other steps match by number (`200`→`200` … `900`→`900`). Hex values are copied into the GovOS CSS block.
 
 ### Base layer / global CSS
 
@@ -145,7 +153,7 @@ Steps `50` and `100` share GDS `100`. Step `950` uses GDS `1000`. The other step
 |--------|-------------|-------------|
 | `html` font | `@apply font-sans font-mono` | `@apply font-sans` only |
 | `body` background | via `@apply bg-background` only | extra rule: `body { background-color: var(--background); }` |
-| `--radius` location | inside `:root` token block | shared `:root { --radius: 0.625rem; }` (value unchanged) |
+| `--radius` location | inside `:root` token block | shared `:root { --radius: 0.625rem; }`. Custom selectors override to `0.5rem`. |
 
 ---
 
@@ -170,7 +178,7 @@ One `Source_Sans_3()` call only (not two) — avoids duplicate hosted font insta
 | Package | COSS default | Your custom |
 |---------|-------------|-------------|
 | Icons | `lucide-react` | `@phosphor-icons/react` on custom primitives. `lucide-react` stays installed for `components/coss-stock`. |
-| Dropzone | — | `react-dropzone` (Kibo UI Dropzone) |
+| Dropzone | — | Removed with the unused drop-in sandbox |
 
 ---
 
@@ -178,18 +186,7 @@ One `Source_Sans_3()` call only (not two) — avoids duplicate hosted font insta
 
 ### Control height scale (desktop `sm:`)
 
-Aligned form/toolbar control sizes. Compact controls (Badge, Checkbox, Radio, Switch, Kbd) unchanged. Textarea min-heights unchanged.
-
-| Token | COSS default (desktop) | Your custom (desktop) |
-|-------|------------------------|------------------------|
-| `sm` | 28 | 28 (unchanged) |
-| `default` | 32 | 32 (unchanged) |
-| `lg` | 36 | **48** |
-| `xl` (Button only) | 40 | **56** (kept above `lg`) |
-
-Mobile stays ~4px taller than desktop (`h-13`/`sm:h-12` for `lg`, etc.). Input / NumberField use half-step inner heights so the bordered wrapper measures the target outer px.
-
-**Files:** `button.tsx`, `toggle.tsx`, `input.tsx`, `select.tsx`, `number-field.tsx`, `otp-field.tsx`, `combobox.tsx` (chips). Combobox / Autocomplete single-line inputs inherit via `Input`. Showcase `#sizes` columns updated to 48 / 56.
+Control heights match stock again: `sm`/`default`/`lg`/`xl` desktop 28 / 32 / 36 / 40. Showcase `#sizes` columns show 36 / 40.
 
 Field chrome (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`) uses `neutral-lightest` in light mode and `neutral-darkest` in dark mode. Stock used the page background, then a translucent `input` wash in dark mode.
 
@@ -211,9 +208,17 @@ Usage in this project: `app/page.tsx` (`<Button variant="primary-outline">`).
 | Dark background | `dark:bg-input/32` | `dark:bg-destructive/16` |
 | Dark hover/pressed | (none) | `dark:hover:bg-destructive/24`, `dark:data-pressed:bg-destructive/24` |
 
+#### Label weight
+
+Custom `button.tsx` uses `font-semibold` (600). Stock `components/coss-stock/button.tsx` stays `font-medium`.
+
 #### Filled top highlight
 
-`default` and `destructive` use a 1px white inset. Stock is 16%. Custom is 10%. Pressed and disabled still clear it.
+`default` and `destructive` use a 1px white inset in light mode. Stock is 16%. Custom is 10%. Dark mode drops the inset and the colored drop shadow so the fill stays flat. Pressed and disabled still clear the remaining shadow.
+
+#### Dark outline top highlight
+
+Stock `outline` and custom outline variants draw a 1px white inset on the top edge in dark mode (`before:shadow` at white 6%). Custom dark mode drops that highlight so the hairline border stays even. Light mode still uses the stock 4% black bottom inset.
 
 ### Overlay backdrops
 
@@ -221,7 +226,41 @@ Stock `DialogBackdrop`, `AlertDialogBackdrop`, `SheetBackdrop`, `DrawerBackdrop`
 
 #### Unchanged button variants
 
-`ghost`, `link`, `outline`, `secondary`, and all `size` options match the scaffold.
+`ghost`, `link`, `secondary`, and all `size` options match the scaffold. `outline` matches the scaffold except the dark top highlight above.
+
+### `components/ui/tabs.tsx` (segmented variants)
+
+Stock default tabs used a muted track and a sliding background thumb. Custom segmented tabs keep the segmented shape and put the track on `bg-background` with `border-input`. Dark mode lightens that track to `border-white/16`.
+
+Variants:
+
+- `primary-solid` (default): active tab `bg-primary` and `text-primary-foreground`
+- `primary-outline`: primary wash, 1px `border-primary-outline-border`, `text-primary-outline-foreground`, `font-semibold`. Dark mode uses indigo-400 border and indigo-300 text.
+- `neutral-solid`: active tab `bg-neutral-600` and `text-white`
+- `neutral-outline`: slightly darker foreground wash (`/12`, dark `/16`), 1px `border-neutral-600`, `text-foreground`, `font-semibold`
+- `underline`: unchanged
+
+All variants accept `orientation="vertical"`. Vertical lists stack with `gap-y-0.5`. The sliding indicator follows the active tab on both axes.
+
+`TabsList` also accepts `size="sm" | "default" | "lg"` (default `"default"`). Size lives on the list and applies to every tab. A tab can override with its own `size`. Heights match current COSS segmented-control sizing: desktop tabs are 26 / 30 / 34 and lists are 32 / 36 / 40. Stock `04292fa` tabs have no size prop and keep the old single height (`h-9` / `sm:h-8`). Frozen `components/coss-stock/tabs.tsx` stays on that baseline.
+
+```tsx
+<TabsList>
+  <TabsTab value="overview">Overview</TabsTab>
+</TabsList>
+
+<TabsList size="sm">
+  <TabsTab value="overview">Overview</TabsTab>
+</TabsList>
+
+<TabsList variant="primary-outline">
+  <TabsTab value="overview">Overview</TabsTab>
+</TabsList>
+
+<TabsList variant="neutral-solid">
+  <TabsTab value="overview">Overview</TabsTab>
+</TabsList>
+```
 
 ### Icon swap primitives (`lucide-react` → `@phosphor-icons/react`)
 
@@ -249,33 +288,11 @@ Import and icon component names only — no styling or behavior changes. Reinsta
 
 ### Unmodified primitives
 
-Identical to commit `04292fa` except `button.tsx`, the height-scaled controls (`toggle`, `input`, `select`, `number-field`, `otp-field`, `combobox`), the overlay backdrops (`dialog`, `alert-dialog`, `sheet`, `drawer`, `command`), and the icon-swapped files above:
+Identical to commit `04292fa` except `button.tsx`, `tabs.tsx`, field chrome on `input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, and `input-group`, the overlay backdrops (`dialog`, `alert-dialog`, `sheet`, `drawer`, `command`), and the icon-swapped files above:
 
-`alert`, `avatar`, `badge`, `card`, `checkbox`, `checkbox-group`, `collapsible`, `empty`, `field`, `fieldset`, `form`, `frame`, `group`, `input-group`, `kbd`, `label`, `meter`, `popover`, `preview-card`, `progress`, `radio-group`, `scroll-area`, `separator`, `skeleton`, `slider`, `switch`, `table`, `tabs`, `textarea`, `toggle-group`, `toolbar`, `tooltip`.
+`alert`, `avatar`, `badge`, `card`, `checkbox`, `checkbox-group`, `collapsible`, `empty`, `field`, `fieldset`, `form`, `frame`, `group`, `input-group`, `kbd`, `label`, `meter`, `popover`, `preview-card`, `progress`, `radio-group`, `scroll-area`, `separator`, `skeleton`, `slider`, `switch`, `table`, `textarea`, `toggle-group`, `toolbar`, `tooltip`.
 
 The showcase page uses stock `Card`, `CardHeader`, `CardTitle`, `CardDescription`, and `CardPanel` with no component-level edits.
-
-### Third-party drop-ins (not COSS primitives)
-
-Installed with `pnpm dlx shadcn@latest`. `components.json` `style` stayed `new-york`. The CLI added registry URLs:
-
-| Namespace | URL |
-|-----------|-----|
-| `@magicui` | `https://magicui.design/r/{name}` |
-| `@kibo-ui` | `https://www.kibo-ui.com/r/{name}.json` |
-
-`@coss` is unchanged. Semantic token values in `app/globals.css` were not changed. Marquee animation utilities were added inside the existing `@theme inline` block (`--animate-marquee`, `--animate-marquee-vertical`, and the matching `@keyframes`).
-
-| File | Source | Local adaptation |
-|------|--------|------------------|
-| `components/ui/marquee.tsx` | `@magicui/marquee` | New file. `React.ReactNode` replaced with an imported `ReactNode` type. `"use client"` plus pointer enter/leave state. Pause uses an inline `animationPlayState` because Tailwind's `group-hover:` rule is inside `@media (hover: hover)` and does not run when the browser reports no hover capability, so a moving row swallows clicks. |
-| `components/kibo-ui/dropzone/index.tsx` | `@kibo-ui/dropzone` | Uses the existing COSS `Button`. `lucide-react` `UploadIcon` swapped to Phosphor `UploadSimpleIcon`. Button classes include `sm:h-auto` and `whitespace-normal` so the COSS desktop height (`sm:h-8`) does not clip the drop target. |
-
-The Dropzone registry item also depends on shadcn `button`. That overwrite was declined. `components/ui/button.tsx` is still the COSS button. The CLI installed `lucide-react` and the `cn` package as part of that skipped button; both were removed after the Phosphor swap. `react-dropzone` stayed.
-
-No second Button, Dialog, Card, or Input was written into `components/ui/`.
-
----
 
 ## App-only files (not COSS library changes)
 
@@ -285,12 +302,10 @@ These were added for local development and do not change COSS primitives:
 |------|---------|
 | `app/coss-default-preset.css` | Snapshot of `04292fa` tokens; applied when `data-ui-preset="coss-default"`. Imported from `globals.css` so `--alpha()` compiles. |
 | `components/ui-preset-provider.tsx` | Custom / COSS preset toggle + `p` hotkey |
-| `components/theme-selector.tsx` | Light/dark + preset UI; Phosphor icons (`MoonIcon`, `SunIcon`, `PaletteIcon`) |
-| `components/app-sidebar.tsx` | App sidebar; Phosphor nav icons |
-| `app/page.tsx` | Showcase page; Phosphor icons; `"use client"` for Phosphor SSR |
-| `app/dashboard/page.tsx`, etc. | Other app pages (not part of COSS registry) |
-| `app/sandbox/drop-ins/page.tsx` | Sandbox for the Marquee and Dropzone drop-ins. Linked from the Examples group in `components/library-sidebar.tsx`, above Foundations. The marquee sample button counts on `onPointerDown` so a moving row does not drop the press. |
+| `components/theme-selector.tsx` | Linear/GovOS + light/dark + preset UI; Phosphor icons (`MoonIcon`, `SunIcon`, `PaletteIcon`) |
+| `app/page.tsx` | Welcome canvas for the starter template |
 | `components/playground/button-playground.tsx` | Button gallery and specimen follow the header Custom / COSS toggle. COSS renders `components/coss-stock/button`. Custom renders `components/ui/button`. |
+| `scripts/eject-playground.mjs` | Removes the playground and leaves a blank app starter. |
 
 ---
 
@@ -305,13 +320,13 @@ Two copies, same public props.
 
 `tsconfig.json` maps `@/coss-stock/*` to `./components/coss-stock/*`. `@/*` is unchanged. Do not retarget the shadcn `ui` alias.
 
-`components/coss-stock` is `components/ui` from commit `04292fa`, with sibling imports rewritten from `@/components/ui/` to `@/coss-stock/`. Stock button variants, stock control heights, and Lucide icons stay in that folder. Custom button variants, the height scale, and Phosphor swaps stay in `components/ui`. `marquee.tsx` is not part of the frozen set.
+`components/coss-stock` is `components/ui` from commit `04292fa`, with sibling imports rewritten from `@/components/ui/` to `@/coss-stock/`. Stock button variants, stock control heights, and Lucide icons stay in that folder. Custom button variants and Phosphor swaps stay in `components/ui`.
 
 Button comparison is the component page (`/components/button`), not a second column. The header Custom / COSS toggle (and `p`) swaps tokens for the page and swaps the button implementation in the gallery and specimen. COSS shows the stock button (no `primary-outline`, scaffold heights, Lucide loader and example icons). Custom shows the local button. Other component pages still render the custom primitives only.
 
 ### Prop rule
 
-Do not add, remove, or change public props on either copy as part of a refresh. A future COSS release may change props; that upstream change is applied to both copies so they stay aligned. Keep local visual diffs: `primary-outline`, restyled `destructive-outline`, the control height scale, overlay backdrops without `backdrop-blur-sm`, Phosphor icon imports, and the semantic token values in `app/globals.css`. Do not port the 100–1000 color scale. Do not change semantic token values while refreshing components.
+Do not add, remove, or change public props on either copy as part of a refresh. A future COSS release may change props; that upstream change is applied to both copies so they stay aligned. Keep local visual diffs: `primary-outline`, restyled `destructive-outline`, overlay backdrops without `backdrop-blur-sm`, Phosphor icon imports, field chrome, and the semantic token values in `app/globals.css`. Do not port the 100–1000 color scale. Do not change semantic token values while refreshing components.
 
 ### Refresh command
 
@@ -346,7 +361,7 @@ node scripts/refresh-coss-stock.mjs --from-registry --apply
 - ours: `components/ui/<file>`
 - theirs: new stock (`@/coss-stock` imports)
 
-Lines that changed only locally (heights, variants, Phosphor imports) stay, because base and theirs still agree. Lines that changed only upstream are taken. Overlapping edits leave conflict markers. Custom-only files such as `marquee.tsx` are left alone. Upstream files that disappeared are reported and not deleted from `components/ui`. A new upstream file is added under `components/ui` with imports rewritten back to `@/components/ui/`.
+Lines that changed only locally (heights, variants, Phosphor imports) stay, because base and theirs still agree. Lines that changed only upstream are taken. Overlapping edits leave conflict markers. Custom-only files are left alone. Upstream files that disappeared are reported and not deleted from `components/ui`. A new upstream file is added under `components/ui` with imports rewritten back to `@/components/ui/`.
 
 After `--apply`, review conflicts before keeping them. Keep the local visual hunks. Keep public props identical on both copies. Re-run `--diff` only before the replace; once stock has been replaced, a second `--apply` with the same source is a no-op.
 
@@ -370,6 +385,12 @@ Then remove the `:not([data-ui-preset="coss-default"])` selectors and shared `:r
 git show 04292fa:components/ui/button.tsx > components/ui/button.tsx
 ```
 
+### Tabs component
+
+```bash
+git show 04292fa:components/ui/tabs.tsx > components/ui/tabs.tsx
+```
+
 ### Layout / typography
 
 ```bash
@@ -388,11 +409,12 @@ npm install lucide-react
 npm uninstall @phosphor-icons/react
 ```
 
-### Full scaffold restore (tokens + button + layout + icons)
+### Full scaffold restore (tokens + button + tabs + layout + icons)
 
 ```bash
 git show 04292fa:app/globals.css > app/globals.css
 git show 04292fa:components/ui/button.tsx > components/ui/button.tsx
+git show 04292fa:components/ui/tabs.tsx > components/ui/tabs.tsx
 git show 04292fa:app/layout.tsx > app/layout.tsx
 ```
 
@@ -405,10 +427,10 @@ When something looks wrong compared to stock COSS:
 1. **Toggle COSS preset** — if it fixes the issue, a token in the tables above is the cause.
 2. **COSS preset missing borders/washes** — inspect computed `--border` / `--input` / `--muted` on `<html>`. If they are empty or still `--alpha(...)`, the snapshot is not going through Tailwind. Keep `@import "./coss-default-preset.css"` in `globals.css` after `@import "tailwindcss"`.
 3. **Check button variants** — `primary-outline` and customized `destructive-outline` only exist in your `button.tsx`.
-4. **Check page background** — custom light `--background` is `neutral-100`; dark `--background` is `neutral-950`. Cards and the sidebar are white in light and `neutral-900` in dark. Popover is white in light and `neutral-800` in dark. Scaffold page is white (light) or a mix of `neutral-950` (dark), and its sidebar stays on `neutral-50` / a `neutral-950` mix.
-5. **Check input/muted opacity** — custom uses 24% / 8%; scaffold uses 10% / 4% (light) and 8% / 4% (dark).
-6. **Confirm primitive** — run `git diff 04292fa -- components/ui/<name>.tsx`; expect diffs in `button.tsx`, height-scaled controls (`toggle`, `input`, `select`, `number-field`, `otp-field`, `combobox`), and the 17 icon-swapped files.
-7. **Control heights** — desktop `lg` is 48px (stock 36); Button `xl` is 56px (stock 40). Use `#sizes` on the home showcase to verify.
+4. **Check page background** — custom light `--background` is white; dark `--background` is `#08090A`. Cards are white in light and `#0F1011` in dark. Sidebar and header are `#F8F8F8` in light and `#0F1011` in dark. Popover is white in light and `#191A1B` in dark. Scaffold page is white (light) or a mix of `neutral-950` (dark), and its sidebar stays on `neutral-50` / a `neutral-950` mix.
+5. **Check input/muted opacity** — custom light input is 12% black; dark input and border are solid `#23252A`. Muted stays 8%. Scaffold uses 10% / 4% (light) and 8% / 4% (dark).
+6. **Confirm primitive** — run `git diff 04292fa -- components/ui/<name>.tsx`; expect diffs in `button.tsx`, `tabs.tsx`, field chrome files (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`), overlay backdrops, and the 17 icon-swapped files.
+7. **Control heights** — desktop `lg` is 36px and Button `xl` is 40px, matching stock. Use `/foundations/sizes` to verify.
 8. **Icon appearance** — Phosphor stroke/style differs from Lucide; not a token issue.
 9. **Fonts** — custom preset uses Source Sans 3, Source Serif 4, Fira Code, and weights 424 / 600 / 720. COSS preset uses Cal Sans, Paper Mono, and weights 400 / 700. Serif stays Source Serif 4 when the preset is COSS.
 
