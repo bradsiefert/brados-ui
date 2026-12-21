@@ -16,22 +16,24 @@ import {
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import {
-  gdsFamilies,
-  gdsNeutralEnds,
-  gdsSteps,
-  gdsSwatches,
-} from "@/lib/gds-palette"
+  govosFamilies,
+  govosNeutralEnds,
+  govosRampStep,
+  govosSteps,
+} from "@/lib/govos-palette"
 import { cn } from "@/lib/utils"
 
 const paletteCopy = {
-  gds: "GDS standard scale, applied site wide. Steps run from 100 to 1000. Primary is the blue ramp, shared with info. Neutral also has lightest and darkest.",
-  tailwind:
-    "Tailwind color families, applied site wide. Steps run from 50 to 950.",
+  govos:
+    "GovOS standard scale, applied site wide. Steps run from 100 to 1000. Primary is GovOS blue. Neutral also has lightest and darkest.",
+  linear:
+    "Linear indigo primary, with Tailwind color families. Steps run from 50 to 950.",
 }
 
-const paletteFamilies = [
+const linearFamilies = [
   "neutral",
   "blue",
+  "indigo",
   "red",
   "emerald",
   "amber",
@@ -42,60 +44,8 @@ const paletteFamilies = [
   "rose",
 ] as const
 
-const paletteSteps = [
+const linearSteps = [
   50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950,
-] as const
-
-const neutralDarkest = "#121212"
-
-/** Same OKLCH lightness as the current neutral ramp through 900.
-    Hue held at 264°. 1000 is darker so it sits closer to Darkest. */
-const neutralOptions = [
-  {
-    name: "Current",
-    hexes: [
-      "#f7f7f7",
-      "#edeeef",
-      "#d5d7db",
-      "#b7bcc3",
-      "#818791",
-      "#6b7280",
-      "#4f5562",
-      "#343944",
-      "#242831",
-      "#191b22",
-    ],
-  },
-  {
-    name: "Half Tint",
-    hexes: [
-      "#f7f7f7",
-      "#eeeeee",
-      "#d6d7d9",
-      "#babcbf",
-      "#84878c",
-      "#6e7279",
-      "#52555b",
-      "#36393f",
-      "#26282d",
-      "#181a1d",
-    ],
-  },
-  {
-    name: "Light Tint",
-    hexes: [
-      "#f7f7f7",
-      "#eeeeee",
-      "#d6d7d8",
-      "#bbbbbd",
-      "#858789",
-      "#707275",
-      "#535558",
-      "#38393c",
-      "#27282a",
-      "#191a1c",
-    ],
-  },
 ] as const
 
 type TokenGroup = {
@@ -254,17 +204,17 @@ function PaletteLabels({
   )
 }
 
-function TailwindPalette() {
+function LinearPalette() {
   return (
     <>
-      <PaletteLabels labelClassName="w-16 shrink-0" steps={paletteSteps} />
-      {paletteFamilies.map((family) => (
+      <PaletteLabels labelClassName="w-16 shrink-0" steps={linearSteps} />
+      {linearFamilies.map((family) => (
         <div key={family} className="flex items-center gap-3">
           <span className="w-16 shrink-0 font-mono text-xs text-foreground capitalize">
             {family}
           </span>
           <div className="flex flex-1">
-            {paletteSteps.map((step) => (
+            {linearSteps.map((step) => (
               <PaletteSwatch
                 key={step}
                 color={`var(--color-${family}-${step})`}
@@ -278,38 +228,41 @@ function TailwindPalette() {
   )
 }
 
-function GdsPalette() {
+function GovosPalette() {
   return (
     <>
-      <PaletteLabels labelClassName="w-20 shrink-0" steps={gdsSteps} />
-      {gdsFamilies.map((family) => (
+      <PaletteLabels labelClassName="w-20 shrink-0" steps={govosSteps} />
+      {govosFamilies.map((family) => (
         <div key={family.name} className="flex items-center gap-3">
           <span className="w-20 shrink-0 font-mono text-xs text-foreground capitalize">
             {family.name}
           </span>
           <div className="flex flex-1">
-            {gdsSwatches(family).map((swatch) => (
-              <PaletteSwatch
-                key={swatch.step}
-                color={swatch.hex}
-                title={`${swatch.token} ${swatch.hex}`}
-              />
-            ))}
+            {govosSteps.map((step) => {
+              const rampStep = govosRampStep(step)
+              return (
+                <PaletteSwatch
+                  key={step}
+                  color={`var(--color-${family.ramp}-${rampStep})`}
+                  title={`${family.name} ${step}`}
+                />
+              )
+            })}
           </div>
         </div>
       ))}
       <div className="flex items-center gap-3">
         <span className="w-20 shrink-0" />
         <div className="flex flex-1 gap-3">
-          {gdsNeutralEnds.map((end) => (
+          {govosNeutralEnds.map((end) => (
             <div
               key={end.name}
               className="flex min-w-0 flex-1 items-center gap-2"
             >
               <span
-                title={`${end.token} ${end.hex}`}
+                title={end.token}
                 className="block h-8 w-16 shrink-0 rounded-md border border-border"
-                style={{ backgroundColor: end.hex }}
+                style={{ backgroundColor: `var(${end.token})` }}
               />
               <span className="truncate font-mono text-xs text-muted-foreground">
                 {end.name}
@@ -319,84 +272,6 @@ function GdsPalette() {
         </div>
       </div>
     </>
-  )
-}
-
-function NeutralOptions() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Neutral Options</CardTitle>
-        <CardDescription>
-          Same lightness from 100 through 900. 1000 is darker so it sits closer
-          to Darkest. Half Tint keeps about half the blue. Light Tint keeps
-          about a quarter.
-        </CardDescription>
-      </CardHeader>
-      <CardPanel className="space-y-6">
-        <div className="space-y-3">
-          <PaletteLabels labelClassName="w-20 shrink-0" steps={gdsSteps} />
-          {neutralOptions.map((option) => (
-            <div key={option.name} className="flex items-center gap-3">
-              <span className="w-20 shrink-0 font-mono text-xs text-foreground">
-                {option.name}
-              </span>
-              <div className="flex flex-1">
-                {option.hexes.map((hex, index) => (
-                  <PaletteSwatch
-                    key={gdsSteps[index]}
-                    color={hex}
-                    title={`${option.name} ${gdsSteps[index]} ${hex}`}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-          <div className="flex items-center gap-3">
-            <span className="w-20 shrink-0 font-mono text-xs text-muted-foreground">
-              Darkest
-            </span>
-            <span
-              title={`Darkest ${neutralDarkest}`}
-              className="block h-8 w-16 rounded-md border border-border"
-              style={{ backgroundColor: neutralDarkest }}
-            />
-          </div>
-        </div>
-        <div className="grid gap-3 lg:grid-cols-3">
-          {neutralOptions.map((option) => (
-            <div
-              key={option.name}
-              className="rounded-lg p-3"
-              style={{ backgroundColor: neutralDarkest }}
-            >
-              <div
-                className="rounded-md p-3"
-                style={{ backgroundColor: option.hexes[9] }}
-              >
-                <p
-                  className="font-mono text-xs"
-                  style={{ color: option.hexes[3] }}
-                >
-                  {option.name}
-                </p>
-                <div
-                  className="mbs-3 rounded-md px-3 py-4"
-                  style={{ backgroundColor: option.hexes[8] }}
-                >
-                  <p
-                    className="font-mono text-xs"
-                    style={{ color: option.hexes[0] }}
-                  >
-                    900 on 1000
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </CardPanel>
-    </Card>
   )
 }
 
@@ -419,11 +294,9 @@ export function ColorScale() {
           <CardDescription>{paletteCopy[palette]}</CardDescription>
         </CardHeader>
         <CardPanel className="space-y-3">
-          {palette === "gds" ? <GdsPalette /> : <TailwindPalette />}
+          {palette === "govos" ? <GovosPalette /> : <LinearPalette />}
         </CardPanel>
       </Card>
-
-      <NeutralOptions />
 
       <Card>
         <CardHeader>

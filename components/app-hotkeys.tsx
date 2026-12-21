@@ -17,6 +17,7 @@ import { componentEntries } from "@/lib/component-sections"
 const shortcuts = [
   { id: "theme", label: "Light or dark", keys: ["D"] },
   { id: "preset", label: "Custom or COSS", keys: ["P"] },
+  { id: "palette", label: "Linear or GovOS", keys: ["G"] },
   { id: "sidebar", label: "Sidebar", keys: ["⌘/Ctrl", "B"] },
   { id: "next", label: "Next component", keys: ["]"] },
 ] as const

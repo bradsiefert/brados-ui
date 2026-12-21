@@ -503,19 +503,17 @@ function getRadiusRows(): RadiusRow[] {
     {
       name: "TabsList",
       samples: {
-        lg: [
-          {
-            token: "default",
-            node: (
-              <Tabs defaultValue="one">
-                <TabsList data-height-target>
-                  <TabsTrigger value="one">One</TabsTrigger>
-                  <TabsTrigger value="two">Two</TabsTrigger>
-                </TabsList>
-              </Tabs>
-            ),
-          },
-        ],
+        lg: fieldSizes.map((size) => ({
+          token: size,
+          node: (
+            <Tabs defaultValue="one">
+              <TabsList data-height-target size={size}>
+                <TabsTrigger value="one">One</TabsTrigger>
+                <TabsTrigger value="two">Two</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          ),
+        })),
       },
     },
   ]
