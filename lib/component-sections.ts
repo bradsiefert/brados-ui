@@ -13,7 +13,7 @@ export const foundationEntries: PlaygroundEntry[] = [
     slug: "colors",
     title: "Colors",
     description:
-      "Header switches the GDS or Tailwind palette for the whole site. Role tokens follow that palette and the preset. Press p to switch preset and d for light or dark.",
+      "Header switches the Linear or GovOS palette for the whole site. Linear primary is indigo. GovOS primary is blue. Press g to switch palette, p to switch preset, and d for light or dark.",
     href: "/foundations/colors",
     status: "ready",
   },

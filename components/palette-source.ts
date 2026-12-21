@@ -2,24 +2,27 @@
 
 import * as React from "react"
 
-export type PaletteSource = "gds" | "tailwind"
+export type PaletteSource = "linear" | "govos"
 
 const PALETTE_STORAGE_KEY = "colors-palette-source"
 
-function isPaletteSource(value: string | null): value is PaletteSource {
-  return value === "gds" || value === "tailwind"
+function normalizePalette(value: string | null): PaletteSource {
+  if (value === "govos" || value === "gds") {
+    return "govos"
+  }
+
+  return "linear"
 }
 
 function readStoredPalette(): PaletteSource {
   try {
-    const stored = window.localStorage.getItem(PALETTE_STORAGE_KEY)
-    return isPaletteSource(stored) ? stored : "tailwind"
+    return normalizePalette(window.localStorage.getItem(PALETTE_STORAGE_KEY))
   } catch {
-    return "tailwind"
+    return "linear"
   }
 }
 
-let currentPalette: PaletteSource = "tailwind"
+let currentPalette: PaletteSource = "linear"
 let paletteLoaded = false
 const paletteListeners = new Set<() => void>()
 
@@ -41,8 +44,8 @@ function getPaletteSnapshot(): PaletteSource {
 }
 
 function applyPalette(next: PaletteSource) {
-  if (next === "gds") {
-    document.documentElement.dataset.palette = "gds"
+  if (next === "govos") {
+    document.documentElement.dataset.palette = "govos"
     return
   }
 
@@ -69,6 +72,52 @@ export function usePaletteSource(): PaletteSource {
   return React.useSyncExternalStore(
     subscribePalette,
     getPaletteSnapshot,
-    () => "tailwind",
+    () => "linear",
   )
+}
+
+function isTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) {
+    return false
+  }
+
+  return (
+    target.isContentEditable ||
+    target.tagName === "INPUT" ||
+    target.tagName === "TEXTAREA" ||
+    target.tagName === "SELECT"
+  )
+}
+
+export function PaletteHotkey(): null {
+  React.useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.repeat) {
+        return
+      }
+
+      if (event.metaKey || event.ctrlKey || event.altKey) {
+        return
+      }
+
+      if (event.key.toLowerCase() !== "g") {
+        return
+      }
+
+      if (isTypingTarget(event.target)) {
+        return
+      }
+
+      event.preventDefault()
+      writePalette(getPaletteSnapshot() === "linear" ? "govos" : "linear")
+    }
+
+    window.addEventListener("keydown", onKeyDown)
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown)
+    }
+  }, [])
+
+  return null
 }
