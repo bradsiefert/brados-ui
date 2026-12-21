@@ -294,8 +294,8 @@
     --destructive-foreground: var(--color-red-700);
     --destructive-outline-border: var(--destructive);
     --destructive-outline-foreground: var(--destructive-foreground);
-    --info: var(--color-cyan-500);
-    --info-foreground: var(--color-cyan-700);
+    --info: var(--color-blue-500);
+    --info-foreground: var(--color-blue-700);
     --success: var(--color-emerald-500);
     --success-foreground: var(--color-emerald-700);
     --warning: var(--color-amber-500);
@@ -346,8 +346,8 @@
     --destructive-foreground: var(--color-red-500);
     --destructive-outline-border: oklch(from var(--color-red-400) l calc(c * 0.84) h);
     --destructive-outline-foreground: oklch(from var(--color-red-400) l calc(c * 0.84) h);
-    --info: var(--color-cyan-500);
-    --info-foreground: var(--color-cyan-400);
+    --info: var(--color-blue-500);
+    --info-foreground: var(--color-blue-400);
     --success: var(--color-emerald-500);
     --success-foreground: var(--color-emerald-400);
     --warning: var(--color-amber-500);

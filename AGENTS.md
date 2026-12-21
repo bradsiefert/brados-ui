@@ -13,7 +13,7 @@ This repo tracks local changes on top of stock COSS UI. See [COSS-CUSTOMIZATION-
 - **Stock snapshot:** `app/coss-default-preset.css` (COSS preset toggle, also a subtree via `data-ui-preset`)
 - **Custom primitives:** `components/ui` (`@/components/ui`). The app imports these.
 - **Frozen original:** `components/coss-stock` (`@/coss-stock/*`). Refresh with `node scripts/refresh-coss-stock.mjs`. Do not retarget the `ui` alias.
-- **Only modified primitives (beyond icons):** `components/ui/button.tsx`, `components/ui/tabs.tsx`
+- **Only modified primitives (beyond icons):** `components/ui/button.tsx`, `components/ui/tabs.tsx`, `components/ui/alert.tsx`
 - **Palettes:** Linear is the default (indigo primary). GovOS is `data-palette="govos"`. Header switch or press `g`.
 - **Playground:** foundations and components stay until `pnpm eject`.
 

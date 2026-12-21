@@ -19,11 +19,12 @@ This project customizes COSS UI on top of the stock scaffold. Act as the **custo
 
 ## What is customized (today)
 
-**Tokens (`app/globals.css`):** Linear palette is the default: indigo primary `#5E6AD2` light / indigo-600 lightness with 116% chroma dark, muted destructive red, white / Linear carbon surfaces, cool ink, hairline borders, 8px radius, cyan info. GovOS (`data-palette="govos"`) remaps ramps and Custom semantics to GovOS blue primary, GovOS neutrals, and GovOS status colors. New outline tokens, sans default font (was mono on `<html>`).
+**Tokens (`app/globals.css`):** Linear palette is the default: indigo primary `#5E6AD2` light / indigo-600 lightness with 116% chroma dark, muted destructive red, white / Linear carbon surfaces, cool ink, hairline borders, 8px radius, blue info. GovOS (`data-palette="govos"`) remaps ramps and Custom semantics to GovOS blue primary, GovOS neutrals, and GovOS status colors. New outline tokens, sans default font (was mono on `<html>`).
 
 **Components:**
 - [components/ui/button.tsx](components/ui/button.tsx) — `primary-outline`, restyled `destructive-outline`, flatter buttons in dark mode, `font-semibold` labels
 - [components/ui/tabs.tsx](components/ui/tabs.tsx) — segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically. `TabsList` `size` is `sm` / `default` / `lg`.
+- [components/ui/alert.tsx](components/ui/alert.tsx) — neutral border, default status icon (`size-5`, `*-foreground` color), `font-semibold` title, darker fills (`/8` light, `/16` dark; default uses `bg-muted`).
 
 **All other `components/ui/*` primitives** match the scaffold unless the log says otherwise. Height scale is stock again (`lg` 36, Button `xl` 40).
 

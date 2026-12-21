@@ -1,11 +1,5 @@
 "use client"
 
-import {
-  CheckCircleIcon,
-  InfoIcon,
-  WarningCircleIcon,
-  XCircleIcon,
-} from "@phosphor-icons/react"
 import * as React from "react"
 
 import {
@@ -61,32 +55,15 @@ const variantCopy: Record<AlertVariant, { title: string; description: string }> 
 
 const alertProps = [
   { name: "variant", type: "string", defaultValue: "default" },
+  { name: "icon", type: "boolean", defaultValue: "true" },
   { name: "children", type: "ReactNode", defaultValue: "—" },
 ]
-
-function StatusIcon({ variant }: { variant: AlertVariant }): React.ReactElement {
-  switch (variant) {
-    case "default":
-    case "info":
-      return <InfoIcon />
-    case "success":
-      return <CheckCircleIcon />
-    case "warning":
-      return <WarningCircleIcon />
-    case "error":
-      return <XCircleIcon />
-    default: {
-      const exhaustive: never = variant
-      return exhaustive
-    }
-  }
-}
 
 function StatusAlert({
   variant,
   title,
   description,
-  icon = false,
+  icon = true,
   action = false,
 }: {
   variant: AlertVariant
@@ -96,8 +73,7 @@ function StatusAlert({
   action?: boolean
 }): React.ReactElement {
   return (
-    <Alert className="max-w-lg" variant={variant}>
-      {icon ? <StatusIcon variant={variant} /> : null}
+    <Alert className="max-w-lg" icon={icon} variant={variant}>
       <AlertTitle>{title}</AlertTitle>
       <AlertDescription>{description}</AlertDescription>
       {action ? (
@@ -127,10 +103,10 @@ function AlertGallery(): React.ReactElement {
           />
         ))}
       </GalleryGroup>
-      <GalleryGroup label="With icon" layout="stack">
+      <GalleryGroup label="Without icon" layout="stack">
         <StatusAlert
           description={variantCopy.info.description}
-          icon
+          icon={false}
           title={variantCopy.info.title}
           variant="info"
         />
@@ -139,7 +115,6 @@ function AlertGallery(): React.ReactElement {
         <StatusAlert
           action
           description="A billing address is missing from this invoice."
-          icon
           title="Action needed"
           variant="warning"
         />
@@ -199,10 +174,11 @@ export function AlertPlayground(): React.ReactElement {
           <Separator />
           <PropsList props={alertProps} />
           <CompositionNote>
-            Put the status icon first, then <span className="font-mono text-foreground">AlertTitle</span>{" "}
-            and <span className="font-mono text-foreground">AlertDescription</span>. Actions
-            belong in <span className="font-mono text-foreground">AlertAction</span>. Leave the
-            status icon visible to assistive tech.
+            Alerts show a status icon by default. Pass a custom icon first to replace it, or set
+            icon to false to hide it. Then <span className="font-mono text-foreground">AlertTitle</span>{" "}
+            and <span className="font-mono text-foreground">AlertDescription</span>. Actions belong
+            in <span className="font-mono text-foreground">AlertAction</span>. Leave the status icon
+            visible to assistive tech.
           </CompositionNote>
         </div>
       }

@@ -4,7 +4,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 **Baseline:** git commit `04292fa` (`feat: initial commit`) — state after `npx shadcn init @coss/style`.
 
-**Last reviewed:** 2026-12-21 (tabs sizes, template cleanup, Linear / GovOS palettes).
+**Last reviewed:** 2026-12-21 (Linear info restored to blue).
 
 ---
 
@@ -12,11 +12,12 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 | Area | Files changed | Notes |
 |------|---------------|-------|
-| Design tokens | `app/globals.css` | Linear indigo primary, Linear-like surfaces, cyan info, 8px radius, font weight tokens |
+| Design tokens | `app/globals.css` | Linear indigo primary, Linear-like surfaces, blue info, 8px radius, font weight tokens |
 | Typography | `app/fonts.ts`, `app/layout.tsx`, `app/globals.css`, `app/coss-default-preset.css` | Custom: Source Sans 3, Source Serif 4, Fira Code, weights 424 / 600 / 720. COSS preset uses Cal Sans and Paper Mono (the faces coss.com ships) and weights 400 / 700. Serif stays Source Serif 4 in both presets. |
 | Dependencies | `package.json` | Custom primitives use `@phosphor-icons/react`. `lucide-react` is installed again for `components/coss-stock` only. |
 | UI primitives | `components/ui/button.tsx` | Custom variants. Height scale matches stock. Labels are `font-semibold`. |
 | UI primitives | `components/ui/tabs.tsx` | Segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically. Vertical lists use `gap-y-0.5`. `TabsList` `size` is `sm` / `default` / `lg`, using current COSS segmented-control heights. |
+| UI primitives | `components/ui/alert.tsx` | Neutral `border` on every variant. Default status icon per variant (`icon={false}` hides it; a custom icon child replaces it). Icons are `size-5`. Semantic icons use `*-foreground`. Title is `font-semibold`. Fills: default `bg-muted`; semantic `/8` light and `/16` dark (stock was transparent / `/4`). |
 | UI primitives | 17 icon-swapped files (see below) | `lucide-react` → `@phosphor-icons/react` imports only |
 | UI primitives | overlay backdrops | Dialog, alert dialog, sheet, drawer, and command: `backdrop-blur-sm` removed. Scrim is `bg-black/48` (stock `bg-black/32`). |
 | Preset tooling | `app/coss-default-preset.css`, `components/ui-preset-provider.tsx`, `components/theme-selector.tsx` | Restores baseline tokens at runtime (not part of COSS library). The same attribute also scopes a subtree. |
@@ -24,7 +25,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 | Colors page | `components/color-scale.tsx`, `components/palette-source.ts`, `components/theme-selector.tsx`, `lib/govos-palette.ts`, `app/globals.css`, `app/layout.tsx` | Header Linear / GovOS switch sets `data-palette` on `<html>`. Linear keeps indigo primary. GovOS remaps ramps and Custom semantics. Custom / COSS and light / dark stay separate. |
 | Template | `scripts/eject-playground.mjs` | `pnpm eject` strips the playground and leaves a blank starter. |
 
-All other files under `components/ui/` match the scaffold except `button.tsx`, `tabs.tsx`, field-chrome controls, the overlay backdrops, and the icon-swapped primitives.
+All other files under `components/ui/` match the scaffold except `button.tsx`, `tabs.tsx`, `alert.tsx`, field-chrome controls, the overlay backdrops, and the icon-swapped primitives.
 
 ---
 
@@ -46,7 +47,7 @@ That snapshot **must** be `@import`ed from `app/globals.css` (after `@import "ta
 | `--muted-foreground` | `color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black))` | `oklch(54.2% 0.014 291)` (`#6F6E77`) |
 | `--primary` | `var(--color-neutral-800)` | `var(--color-indigo-500)` (`#5E6AD2`) |
 | `--primary-foreground` | `var(--color-neutral-50)` | `var(--color-white)` |
-| `--info` | `var(--color-blue-500)` | `var(--color-cyan-500)` |
+| `--info` | `var(--color-blue-500)` | `var(--color-blue-500)` |
 | `--destructive` | `var(--color-red-500)` | `oklch(from var(--color-red-600) l calc(c * 0.78) h)` |
 | `--border` | `--alpha(var(--color-black) / 8%)` | `--alpha(var(--color-black) / 8%)` |
 | `--input` | `--alpha(var(--color-black) / 10%)` | `--alpha(var(--color-black) / 12%)` |
@@ -71,8 +72,8 @@ That snapshot **must** be `@import`ed from `app/globals.css` (after `@import "ta
 | `--destructive` | `color-mix(in srgb, var(--color-red-500) 90%, var(--color-white))` | `oklch(from var(--color-red-600) l calc(c * 0.78) h)` |
 | `--border` | `--alpha(var(--color-white) / 6%)` | `oklch(26.4% 0.01 268.3)` (`#23252A`) |
 | `--destructive-foreground` | `var(--color-red-400)` | `var(--color-red-500)` |
-| `--info` | `var(--color-blue-500)` | `var(--color-cyan-500)` |
-| `--info-foreground` | `var(--color-blue-400)` | `var(--color-cyan-400)` |
+| `--info` | `var(--color-blue-500)` | `var(--color-blue-500)` |
+| `--info-foreground` | `var(--color-blue-400)` | `var(--color-blue-400)` |
 | `--input` | `--alpha(var(--color-white) / 8%)` | `oklch(26.4% 0.01 268.3)` (`#23252A`) |
 | `--muted` | `--alpha(var(--color-white) / 4%)` | `--alpha(var(--color-white) / 8%)` |
 | `--ring` | `var(--color-neutral-500)` | `var(--color-indigo-400)` |
@@ -130,7 +131,7 @@ The header Linear / GovOS control sets `data-palette="govos"` on `<html>` (store
 
 `html[data-palette="govos"]` in `app/globals.css` rewrites `--palette-*`. `@theme static inline` points each `--color-*` ramp at the matching `--palette-*` variable, and utilities inline that same variable. White and black are unchanged.
 
-Linear Custom `--primary` reads `--color-indigo-500` in light. Dark keeps indigo-600 lightness and hue, with chroma at 116% of that step. Linear Custom `--destructive` keeps red-600 lightness and hue, with chroma at 78% of the active red ramp. Dark destructive outline uses 84% chroma of red-400. Info reads cyan so it stays distinct from indigo. Linear light canvas is white, with sidebar and header on `#F8F8F8`. Dark canvas is `#08090A`, cards and sidebar `#0F1011`, popovers `#191A1B`.
+Linear Custom `--primary` reads `--color-indigo-500` in light. Dark keeps indigo-600 lightness and hue, with chroma at 116% of that step. Linear Custom `--destructive` keeps red-600 lightness and hue, with chroma at 78% of the active red ramp. Dark destructive outline uses 84% chroma of red-400. Info reads the blue ramp, matching stock COSS. Linear light canvas is white, with sidebar and header on `#F8F8F8`. Dark canvas is `#08090A`, cards and sidebar `#0F1011`, popovers `#191A1B`.
 
 GovOS Custom overrides those semantics: primary is GovOS blue (`blue-600` in light and dark), status colors follow the GovOS ramps, and surfaces follow GovOS neutrals. Field chrome still uses `neutral-lightest` / `neutral-darkest`.
 
@@ -262,6 +263,19 @@ All variants accept `orientation="vertical"`. Vertical lists stack with `gap-y-0
 </TabsList>
 ```
 
+### `components/ui/alert.tsx`
+
+Stock alerts used a tinted border (`border-destructive/32` and the matching status colors), a 4% fill, and no icon unless the caller passed one. Custom alerts keep the stock layout and use the hairline `--border` on every variant. Default fill is `bg-muted`. Semantic fills are `/8` in light mode and `/16` in dark mode.
+
+Each variant renders a Phosphor status icon by default: `InfoIcon` for `default` and `info`, `CheckCircleIcon` for `success`, `WarningIcon` for `warning`, `WarningCircleIcon` for `error`. Icons are `size-5`. Semantic icons use the matching `*-foreground` token (two steps darker than the `500` fill in light mode). Default icons stay `text-muted-foreground`. `AlertTitle` is `font-semibold`. `icon={false}` hides the icon. A custom icon child still replaces the default. Frozen `components/coss-stock/alert.tsx` stays stock.
+
+```tsx
+<Alert variant="error">
+  <AlertTitle>Payment failed</AlertTitle>
+  <AlertDescription>Check the card and try again.</AlertDescription>
+</Alert>
+```
+
 ### Icon swap primitives (`lucide-react` → `@phosphor-icons/react`)
 
 Import and icon component names only — no styling or behavior changes. Reinstall `lucide-react` and restore files from `04292fa` to revert.
@@ -288,9 +302,9 @@ Import and icon component names only — no styling or behavior changes. Reinsta
 
 ### Unmodified primitives
 
-Identical to commit `04292fa` except `button.tsx`, `tabs.tsx`, field chrome on `input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, and `input-group`, the overlay backdrops (`dialog`, `alert-dialog`, `sheet`, `drawer`, `command`), and the icon-swapped files above:
+Identical to commit `04292fa` except `button.tsx`, `tabs.tsx`, `alert.tsx`, field chrome on `input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, and `input-group`, the overlay backdrops (`dialog`, `alert-dialog`, `sheet`, `drawer`, `command`), and the icon-swapped files above:
 
-`alert`, `avatar`, `badge`, `card`, `checkbox`, `checkbox-group`, `collapsible`, `empty`, `field`, `fieldset`, `form`, `frame`, `group`, `input-group`, `kbd`, `label`, `meter`, `popover`, `preview-card`, `progress`, `radio-group`, `scroll-area`, `separator`, `skeleton`, `slider`, `switch`, `table`, `textarea`, `toggle-group`, `toolbar`, `tooltip`.
+`avatar`, `badge`, `card`, `checkbox`, `checkbox-group`, `collapsible`, `empty`, `field`, `fieldset`, `form`, `frame`, `group`, `input-group`, `kbd`, `label`, `meter`, `popover`, `preview-card`, `progress`, `radio-group`, `scroll-area`, `separator`, `skeleton`, `slider`, `switch`, `table`, `textarea`, `toggle-group`, `toolbar`, `tooltip`.
 
 The showcase page uses stock `Card`, `CardHeader`, `CardTitle`, `CardDescription`, and `CardPanel` with no component-level edits.
 
@@ -391,6 +405,12 @@ git show 04292fa:components/ui/button.tsx > components/ui/button.tsx
 git show 04292fa:components/ui/tabs.tsx > components/ui/tabs.tsx
 ```
 
+### Alert component
+
+```bash
+git show 04292fa:components/ui/alert.tsx > components/ui/alert.tsx
+```
+
 ### Layout / typography
 
 ```bash
@@ -415,6 +435,7 @@ npm uninstall @phosphor-icons/react
 git show 04292fa:app/globals.css > app/globals.css
 git show 04292fa:components/ui/button.tsx > components/ui/button.tsx
 git show 04292fa:components/ui/tabs.tsx > components/ui/tabs.tsx
+git show 04292fa:components/ui/alert.tsx > components/ui/alert.tsx
 git show 04292fa:app/layout.tsx > app/layout.tsx
 ```
 
@@ -429,7 +450,7 @@ When something looks wrong compared to stock COSS:
 3. **Check button variants** — `primary-outline` and customized `destructive-outline` only exist in your `button.tsx`.
 4. **Check page background** — custom light `--background` is white; dark `--background` is `#08090A`. Cards are white in light and `#0F1011` in dark. Sidebar and header are `#F8F8F8` in light and `#0F1011` in dark. Popover is white in light and `#191A1B` in dark. Scaffold page is white (light) or a mix of `neutral-950` (dark), and its sidebar stays on `neutral-50` / a `neutral-950` mix.
 5. **Check input/muted opacity** — custom light input is 12% black; dark input and border are solid `#23252A`. Muted stays 8%. Scaffold uses 10% / 4% (light) and 8% / 4% (dark).
-6. **Confirm primitive** — run `git diff 04292fa -- components/ui/<name>.tsx`; expect diffs in `button.tsx`, `tabs.tsx`, field chrome files (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`), overlay backdrops, and the 17 icon-swapped files.
+6. **Confirm primitive** — run `git diff 04292fa -- components/ui/<name>.tsx`; expect diffs in `button.tsx`, `tabs.tsx`, `alert.tsx`, field chrome files (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`), overlay backdrops, and the 17 icon-swapped files.
 7. **Control heights** — desktop `lg` is 36px and Button `xl` is 40px, matching stock. Use `/foundations/sizes` to verify.
 8. **Icon appearance** — Phosphor stroke/style differs from Lucide; not a token issue.
 9. **Fonts** — custom preset uses Source Sans 3, Source Serif 4, Fira Code, and weights 424 / 600 / 720. COSS preset uses Cal Sans, Paper Mono, and weights 400 / 700. Serif stays Source Serif 4 when the preset is COSS.
