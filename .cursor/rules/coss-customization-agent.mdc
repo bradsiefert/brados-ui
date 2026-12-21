@@ -23,7 +23,7 @@ This project customizes COSS UI on top of the stock scaffold. Act as the **custo
 
 **Components:**
 - [components/ui/button.tsx](components/ui/button.tsx) — `primary-outline`, restyled `destructive-outline`, flatter buttons in dark mode, `font-semibold` labels
-- [components/ui/tabs.tsx](components/ui/tabs.tsx) — segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically.
+- [components/ui/tabs.tsx](components/ui/tabs.tsx) — segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically. `TabsList` `size` is `sm` / `default` / `lg`.
 
 **All other `components/ui/*` primitives** match the scaffold unless the log says otherwise. Height scale is stock again (`lg` 36, Button `xl` 40).
 

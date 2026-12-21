@@ -4,7 +4,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 **Baseline:** git commit `04292fa` (`feat: initial commit`) — state after `npx shadcn init @coss/style`.
 
-**Last reviewed:** 2026-12-21 (template cleanup, Linear / GovOS palettes).
+**Last reviewed:** 2026-12-21 (tabs sizes, template cleanup, Linear / GovOS palettes).
 
 ---
 
@@ -16,7 +16,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 | Typography | `app/fonts.ts`, `app/layout.tsx`, `app/globals.css`, `app/coss-default-preset.css` | Custom: Source Sans 3, Source Serif 4, Fira Code, weights 424 / 600 / 720. COSS preset uses Cal Sans and Paper Mono (the faces coss.com ships) and weights 400 / 700. Serif stays Source Serif 4 in both presets. |
 | Dependencies | `package.json` | Custom primitives use `@phosphor-icons/react`. `lucide-react` is installed again for `components/coss-stock` only. |
 | UI primitives | `components/ui/button.tsx` | Custom variants. Height scale matches stock. Labels are `font-semibold`. |
-| UI primitives | `components/ui/tabs.tsx` | Segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically. Vertical lists use `gap-y-0.5`. |
+| UI primitives | `components/ui/tabs.tsx` | Segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically. Vertical lists use `gap-y-0.5`. `TabsList` `size` is `sm` / `default` / `lg`, using current COSS segmented-control heights. |
 | UI primitives | 17 icon-swapped files (see below) | `lucide-react` → `@phosphor-icons/react` imports only |
 | UI primitives | overlay backdrops | Dialog, alert dialog, sheet, drawer, and command: `backdrop-blur-sm` removed. Scrim is `bg-black/48` (stock `bg-black/32`). |
 | Preset tooling | `app/coss-default-preset.css`, `components/ui-preset-provider.tsx`, `components/theme-selector.tsx` | Restores baseline tokens at runtime (not part of COSS library). The same attribute also scopes a subtree. |
@@ -242,8 +242,14 @@ Variants:
 
 All variants accept `orientation="vertical"`. Vertical lists stack with `gap-y-0.5`. The sliding indicator follows the active tab on both axes.
 
+`TabsList` also accepts `size="sm" | "default" | "lg"` (default `"default"`). Size lives on the list and applies to every tab. A tab can override with its own `size`. Heights match current COSS segmented-control sizing: desktop tabs are 26 / 30 / 34 and lists are 32 / 36 / 40. Stock `04292fa` tabs have no size prop and keep the old single height (`h-9` / `sm:h-8`). Frozen `components/coss-stock/tabs.tsx` stays on that baseline.
+
 ```tsx
 <TabsList>
+  <TabsTab value="overview">Overview</TabsTab>
+</TabsList>
+
+<TabsList size="sm">
   <TabsTab value="overview">Overview</TabsTab>
 </TabsList>
 

@@ -376,7 +376,8 @@ export const componentEntries: PlaygroundEntry[] = [
   {
     slug: "tabs",
     title: "Tabs",
-    description: "Segmented panels for switching between related views.",
+    description:
+      "Segmented panels for switching between related views, in small, default, and large sizes.",
     href: "/components/tabs",
     status: "ready",
   },

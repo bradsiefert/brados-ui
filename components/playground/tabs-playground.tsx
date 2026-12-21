@@ -15,7 +15,14 @@ import {
 } from "@/components/playground/canvas-parts"
 import { CanvasIntro, PlaygroundShell } from "@/components/playground/playground-shell"
 import { Separator } from "@/components/ui/separator"
-import { Tabs, TabsList, TabsPanel, TabsTab, type TabsVariant } from "@/components/ui/tabs"
+import {
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTab,
+  type TabsSize,
+  type TabsVariant,
+} from "@/components/ui/tabs"
 
 type Orientation = "horizontal" | "vertical"
 
@@ -32,8 +39,15 @@ const orientations: Choice<Orientation>[] = [
   { label: "Vertical", value: "vertical" },
 ]
 
+const sizes: Choice<TabsSize>[] = [
+  { label: "Small", value: "sm" },
+  { label: "Default", value: "default" },
+  { label: "Large", value: "lg" },
+]
+
 const tabsProps = [
   { name: "variant", type: "string", defaultValue: "primary-solid" },
+  { name: "size", type: "string", defaultValue: "default" },
   { name: "orientation", type: "string", defaultValue: "horizontal" },
   { name: "defaultValue", type: "string", defaultValue: "—" },
 ]
@@ -41,15 +55,17 @@ const tabsProps = [
 function SampleTabs({
   variant,
   orientation = "horizontal",
+  size = "default",
   icons = false,
 }: {
   variant: TabsVariant
   orientation?: Orientation
+  size?: TabsSize
   icons?: boolean
 }): React.ReactElement {
   return (
     <Tabs className="w-full max-w-md" defaultValue="overview" orientation={orientation}>
-      <TabsList variant={variant}>
+      <TabsList size={size} variant={variant}>
         <TabsTab value="overview">
           {icons ? <HouseIcon aria-hidden="true" /> : null}
           Overview
@@ -79,6 +95,20 @@ function SampleTabs({
 function TabsGallery(): React.ReactElement {
   return (
     <Gallery>
+      <GalleryGroup label="Sizes" layout="stack">
+        <div className="flex w-full max-w-md flex-col items-center gap-2">
+          <p className="text-muted-foreground text-xs">Small</p>
+          <SampleTabs size="sm" variant="primary-solid" />
+        </div>
+        <div className="flex w-full max-w-md flex-col items-center gap-2">
+          <p className="text-muted-foreground text-xs">Default</p>
+          <SampleTabs variant="primary-solid" />
+        </div>
+        <div className="flex w-full max-w-md flex-col items-center gap-2">
+          <p className="text-muted-foreground text-xs">Large</p>
+          <SampleTabs size="lg" variant="primary-solid" />
+        </div>
+      </GalleryGroup>
       <GalleryGroup label="Primary Solid" layout="stack">
         <SampleTabs variant="primary-solid" />
       </GalleryGroup>
@@ -119,6 +149,7 @@ function TabsGallery(): React.ReactElement {
 export function TabsPlayground(): React.ReactElement {
   const [mode, setMode] = useCanvasMode()
   const [variant, setVariant] = React.useState<TabsVariant>("primary-solid")
+  const [size, setSize] = React.useState<TabsSize>("default")
   const [orientation, setOrientation] = React.useState<Orientation>("horizontal")
 
   return (
@@ -134,6 +165,13 @@ export function TabsPlayground(): React.ReactElement {
             value={variant}
           />
           <ChoiceField
+            id="tabs-size"
+            label="Size"
+            onChange={setSize}
+            options={sizes}
+            value={size}
+          />
+          <ChoiceField
             id="tabs-orientation"
             label="Orientation"
             onChange={setOrientation}
@@ -143,7 +181,8 @@ export function TabsPlayground(): React.ReactElement {
           <Separator />
           <PropsList props={tabsProps} />
           <CompositionNote>
-            <span className="font-mono text-foreground">variant</span> lives on the list.
+            <span className="font-mono text-foreground">variant</span> and{" "}
+            <span className="font-mono text-foreground">size</span> live on the list.
             Primary Solid and Neutral Solid fill the active tab. Primary Outline and Neutral
             Outline use a ring. Underline stays stock. Each tab and panel share a{" "}
             <span className="font-mono text-foreground">value</span>.
@@ -152,7 +191,7 @@ export function TabsPlayground(): React.ReactElement {
       }
     >
       <CanvasIntro
-        description="Primary and neutral solid and outline, plus underline, horizontal and vertical."
+        description="Primary and neutral solid and outline, plus underline, sizes, horizontal and vertical."
         title="Tabs"
       >
         <CanvasModeToggle mode={mode} onModeChange={setMode} />
@@ -161,7 +200,7 @@ export function TabsPlayground(): React.ReactElement {
         <TabsGallery />
       ) : (
         <div className="flex min-h-80 flex-1 items-center justify-center p-8">
-          <SampleTabs orientation={orientation} variant={variant} />
+          <SampleTabs orientation={orientation} size={size} variant={variant} />
         </div>
       )}
     </PlaygroundShell>

@@ -67,7 +67,7 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Toggle } from "@/components/ui/toggle"
 
-const HEIGHTS = [16, 18, 20, 22, 24, 28, 32, 36, 40] as const
+const HEIGHTS = [16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 40] as const
 
 type Height = (typeof HEIGHTS)[number]
 
@@ -355,6 +355,31 @@ function getSizeRows(): SizeRow[] {
     node: <Toggle size={size}>Toggle</Toggle>,
   })
 
+  const tabsTab = (size: ControlSize): SizeSample => ({
+    token: size,
+    node: (
+      <Tabs defaultValue="one">
+        <TabsList className="bg-transparent p-0" size={size}>
+          <TabsTrigger data-height-target value="one">
+            Tab
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+    ),
+  })
+
+  const tabsList = (size: ControlSize): SizeSample => ({
+    token: size,
+    node: (
+      <Tabs defaultValue="one">
+        <TabsList data-height-target size={size}>
+          <TabsTrigger value="one">One</TabsTrigger>
+          <TabsTrigger value="two">Two</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    ),
+  })
+
   return [
     {
       name: "Button",
@@ -512,34 +537,17 @@ function getSizeRows(): SizeRow[] {
     {
       name: "TabsTab",
       samples: {
-        32: {
-          token: "default",
-          node: (
-            <Tabs defaultValue="one">
-              <TabsList className="bg-transparent p-0">
-                <TabsTrigger data-height-target value="one">
-                  Tab
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
-          ),
-        },
+        26: tabsTab("sm"),
+        30: tabsTab("default"),
+        34: tabsTab("lg"),
       },
     },
     {
       name: "TabsList",
       samples: {
-        36: {
-          token: "default",
-          node: (
-            <Tabs defaultValue="one">
-              <TabsList data-height-target>
-                <TabsTrigger value="one">One</TabsTrigger>
-                <TabsTrigger value="two">Two</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          ),
-        },
+        32: tabsList("sm"),
+        36: tabsList("default"),
+        40: tabsList("lg"),
       },
     },
   ]
