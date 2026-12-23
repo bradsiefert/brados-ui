@@ -111,7 +111,7 @@ export const componentEntries: PlaygroundEntry[] = [
   {
     slug: "calendar",
     title: "Calendar",
-    description: "Date picker grid built on react-day-picker.",
+    description: "Date picker grid built on @daypicker/react.",
     href: "/components/calendar",
     status: "ready",
   },

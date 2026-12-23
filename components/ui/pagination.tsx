@@ -89,7 +89,7 @@ export function PaginationPrevious({
       size="default"
       {...props}
     >
-      <CaretLeftIcon className="sm:-ms-1" />
+      <CaretLeftIcon className="sm:-ms-1 rtl:rotate-180" />
       <span className="max-sm:hidden">Previous</span>
     </PaginationLink>
   );
@@ -107,7 +107,7 @@ export function PaginationNext({
       {...props}
     >
       <span className="max-sm:hidden">Next</span>
-      <CaretRightIcon className="sm:-me-1" />
+      <CaretRightIcon className="sm:-me-1 rtl:rotate-180" />
     </PaginationLink>
   );
 }

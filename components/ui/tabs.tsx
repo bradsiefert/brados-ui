@@ -53,9 +53,9 @@ function indicatorPositionClassName(variant: TabsVariant): string {
     case "primary-outline":
     case "neutral-solid":
     case "neutral-outline":
-      return "absolute top-0 left-0 h-[calc(var(--active-tab-height)+2px)] w-[calc(var(--active-tab-width)+2px)] translate-x-[calc(var(--active-tab-left)-1px)] translate-y-[calc(var(--active-tab-top)-1px)] transition-[width,translate] duration-200 ease-in-out";
+      return "absolute top-0 left-0 h-[calc(var(--active-tab-height)+2px)] w-[calc(var(--active-tab-width)+2px)] translate-x-[calc(var(--active-tab-left)-1px)] translate-y-[calc(var(--active-tab-top)-1px)] transition-[width,translate] duration-200 ease-in-out motion-reduce:transition-none";
     case "underline":
-      return "absolute bottom-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom) transition-[width,translate] duration-200 ease-in-out";
+      return "absolute bottom-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom) transition-[width,translate] duration-200 ease-in-out motion-reduce:transition-none";
     default: {
       const exhaustive: never = variant;
       return exhaustive;

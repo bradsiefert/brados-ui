@@ -13,7 +13,7 @@ Read-only by default. Apply only when the user asks to import.
 - Docs map: `https://coss.com/ui/llms.txt`
 - Registry index: `https://coss.com/ui/r/registry.json`
 - Item JSON: `https://coss.com/ui/r/{name}.json`
-- Local baseline: `04292fa`, frozen copy `components/coss-stock`, custom copy `components/ui`
+- Local baseline: token baseline `04292fa`; frozen primitives `components/coss-stock` (registry snapshot); custom copy `components/ui`
 - Customization record: `COSS-CUSTOMIZATION-LOG.md`
 
 The live registry is the source of truth. Changelog entries can miss later registry items.
