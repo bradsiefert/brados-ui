@@ -26,7 +26,7 @@ When you start a real app from this template:
 pnpm eject
 ```
 
-That removes the playground, foundations, COSS comparison tooling, and leaves tokens, fonts, `components/ui`, light/dark, and the Linear / GovOS switch.
+That removes the playground, foundations, example pages, COSS comparison tooling, and leaves tokens, fonts, `components/ui`, light/dark, and the Linear / GovOS switch.
 
 ## Add components
 

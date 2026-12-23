@@ -3,7 +3,7 @@
  * Strip the design-system playground and leave a blank app starter.
  *
  * Keeps tokens, fonts, components/ui, light/dark, and the Linear / GovOS switch.
- * Removes playground routes, COSS comparison tooling, and this script.
+ * Removes playground routes, example pages, COSS comparison tooling, and this script.
  *
  *   pnpm eject
  */
@@ -16,15 +16,26 @@ const root = process.cwd()
 const removePaths = [
   "app/components",
   "app/foundations",
+  "app/kanban",
+  "app/sales-crm",
+  "app/sandbox",
+  "app/todo",
+  "app/workflow-editor",
   "components/playground",
   "components/showcase",
   "components/coss-stock",
+  "components/kanban",
+  "components/sales-crm",
+  "components/workflow",
   "components/library-sidebar.tsx",
   "components/color-scale.tsx",
   "components/app-hotkeys.tsx",
   "components/ui-preset-provider.tsx",
   "lib/component-sections.ts",
   "lib/govos-palette.ts",
+  "lib/kanban.ts",
+  "lib/sales-crm.ts",
+  "lib/workflow.ts",
   "app/coss-default-preset.css",
   "app/coss-fonts",
   "scripts/refresh-coss-stock.mjs",
