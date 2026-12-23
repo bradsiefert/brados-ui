@@ -16,6 +16,7 @@ const root = process.cwd()
 const removePaths = [
   "app/components",
   "app/foundations",
+  "app/what-changed",
   "app/kanban",
   "app/sales-crm",
   "app/sandbox",

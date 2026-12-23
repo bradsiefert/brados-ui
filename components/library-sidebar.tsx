@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  ClockCounterClockwiseIcon,
   CornersOutIcon,
   PaletteIcon,
   SwatchesIcon,
@@ -63,18 +64,38 @@ export function LibrarySidebar(): React.ReactElement {
           className="flex items-center gap-2 rounded-lg px-2 py-1 group-data-[collapsible=icon]:px-0 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={handleNavigate}
         >
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary font-semibold text-sidebar-primary-foreground text-sm">
+          <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-sidebar-primary font-semibold text-sidebar-primary-foreground text-sm">
             b
           </div>
-          <div className="flex flex-col">
-            <span className="truncate font-semibold text-sm">brados-ui</span>
+          <div className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+            <span className="truncate font-semibold text-sm tracking-tight">
+              brados-ui
+            </span>
             <span className="truncate text-muted-foreground text-xs">
-              Design system
+              Design System
             </span>
           </div>
         </Link>
       </SidebarHeader>
       <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Library</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname === "/what-changed"}
+                  render={
+                    <Link href="/what-changed" onClick={handleNavigate} />
+                  }
+                >
+                  <ClockCounterClockwiseIcon />
+                  <span>What Changed</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
         <SidebarGroup>
           <SidebarGroupLabel>Examples</SidebarGroupLabel>
           <SidebarGroupContent>
