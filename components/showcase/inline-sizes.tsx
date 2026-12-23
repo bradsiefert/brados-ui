@@ -39,6 +39,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
+import { Label } from "@/components/ui/label"
 import {
   NumberField,
   NumberFieldDecrement,
@@ -292,12 +293,19 @@ function SizedOtpField({
 }: {
   size?: "default" | "lg"
 }): React.ReactElement {
+  const id = React.useId()
+
   return (
-    <OTPField aria-label="Code" length={3} size={size}>
-      <OTPFieldInput aria-label="Digit 1 of 3" data-height-target />
-      <OTPFieldInput aria-label="Digit 2 of 3" />
-      <OTPFieldInput aria-label="Digit 3 of 3" />
-    </OTPField>
+    <>
+      <Label className="sr-only" htmlFor={id}>
+        Code
+      </Label>
+      <OTPField id={id} length={3} size={size}>
+        <OTPFieldInput data-height-target />
+        <OTPFieldInput aria-label="Digit 2 of 3" />
+        <OTPFieldInput aria-label="Digit 3 of 3" />
+      </OTPField>
+    </>
   )
 }
 

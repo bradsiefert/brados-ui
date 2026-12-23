@@ -35,43 +35,52 @@ function Code({
   size = "default",
   disabled = false,
   separated = true,
-  labelledBy,
+  id,
 }: {
   size?: FieldSize
   disabled?: boolean
   separated?: boolean
-  labelledBy?: string
+  id?: string
 }): React.ReactElement {
+  const generatedId = React.useId()
+  const fieldId = id ?? generatedId
+  const length = separated ? 6 : 4
+
   return (
-    <OTPField
-      aria-label={labelledBy ? undefined : "Verification code"}
-      aria-labelledby={labelledBy}
-      disabled={disabled}
-      length={separated ? 6 : 4}
-      size={size}
-    >
-      <OTPFieldInput aria-label="Digit 1" />
-      <OTPFieldInput aria-label="Digit 2" />
-      <OTPFieldInput aria-label="Digit 3" />
-      {separated ? <OTPFieldSeparator /> : <OTPFieldInput aria-label="Digit 4" />}
-      {separated ? (
-        <>
-          <OTPFieldInput aria-label="Digit 4" />
-          <OTPFieldInput aria-label="Digit 5" />
-          <OTPFieldInput aria-label="Digit 6" />
-        </>
+    <>
+      {!id ? (
+        <Label className="sr-only" htmlFor={fieldId}>
+          Verification Code
+        </Label>
       ) : null}
-    </OTPField>
+      <OTPField disabled={disabled} id={fieldId} length={length} size={size}>
+        <OTPFieldInput />
+        <OTPFieldInput aria-label="Digit 2" />
+        <OTPFieldInput aria-label="Digit 3" />
+        {separated ? (
+          <OTPFieldSeparator />
+        ) : (
+          <OTPFieldInput aria-label="Digit 4" />
+        )}
+        {separated ? (
+          <>
+            <OTPFieldInput aria-label="Digit 4" />
+            <OTPFieldInput aria-label="Digit 5" />
+            <OTPFieldInput aria-label="Digit 6" />
+          </>
+        ) : null}
+      </OTPField>
+    </>
   )
 }
 
 function LabeledCode(): React.ReactElement {
-  const labelId = React.useId()
+  const fieldId = React.useId()
 
   return (
     <div className="grid gap-2">
-      <Label id={labelId}>Verification code</Label>
-      <Code labelledBy={labelId} />
+      <Label htmlFor={fieldId}>Verification Code</Label>
+      <Code id={fieldId} />
     </div>
   )
 }
