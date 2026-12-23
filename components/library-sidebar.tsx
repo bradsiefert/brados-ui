@@ -3,6 +3,7 @@
 import {
   CornersOutIcon,
   PaletteIcon,
+  SwatchesIcon,
   TableIcon,
   TextTIcon,
 } from "@phosphor-icons/react"
@@ -30,6 +31,7 @@ import {
 
 const foundationIcons = {
   colors: PaletteIcon,
+  "color-use": SwatchesIcon,
   typography: TextTIcon,
   "border-radii": CornersOutIcon,
   sizes: TableIcon,

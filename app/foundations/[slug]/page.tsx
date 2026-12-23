@@ -4,6 +4,7 @@ import type * as React from "react"
 import { ColorScale } from "@/components/color-scale"
 import { CanvasIntro, PlaygroundShell } from "@/components/playground/playground-shell"
 import { BorderRadii } from "@/components/showcase/border-radii"
+import { ColorUse } from "@/components/showcase/color-use"
 import { InlineSizes } from "@/components/showcase/inline-sizes"
 import { Typography } from "@/components/showcase/typography"
 import { findFoundation, foundationEntries } from "@/lib/component-sections"
@@ -15,6 +16,10 @@ export function generateStaticParams(): { slug: string }[] {
 function FoundationBoard({ slug }: { slug: string }): React.ReactElement | null {
   if (slug === "colors") {
     return <ColorScale />
+  }
+
+  if (slug === "color-use") {
+    return <ColorUse />
   }
 
   if (slug === "typography") {

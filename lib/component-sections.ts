@@ -18,6 +18,14 @@ export const foundationEntries: PlaygroundEntry[] = [
     status: "ready",
   },
   {
+    slug: "color-use",
+    title: "Color Use",
+    description:
+      "Every component that uses color, shown together so fills, status, and selected states can be compared at once.",
+    href: "/foundations/color-use",
+    status: "ready",
+  },
+  {
     slug: "typography",
     title: "Typography",
     description:
