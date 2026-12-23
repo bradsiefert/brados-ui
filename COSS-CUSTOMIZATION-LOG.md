@@ -319,6 +319,7 @@ These were added for local development and do not change COSS primitives:
 | `components/theme-selector.tsx` | Linear/GovOS + light/dark + preset UI; Phosphor icons (`MoonIcon`, `SunIcon`, `PaletteIcon`) |
 | `app/page.tsx` | Welcome canvas for the starter template |
 | `components/playground/button-playground.tsx` | Button gallery and specimen follow the header Custom / COSS toggle. COSS renders `components/coss-stock/button`. Custom renders `components/ui/button`. |
+| `components/showcase/color-use.tsx` | Foundation page `/foundations/color-use` shows every component that uses color, with fills, status, and selected states side by side. |
 | `scripts/eject-playground.mjs` | Removes the playground and leaves a blank app starter. |
 
 ---
