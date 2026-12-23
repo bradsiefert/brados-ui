@@ -37,9 +37,25 @@ function listClassName(variant: TabsVariant): string {
     case "primary-outline":
     case "neutral-solid":
     case "neutral-outline":
-      return "rounded-lg border border-input bg-background p-0.5 text-foreground dark:border-white/16";
+      return "rounded-lg border border-input bg-background text-foreground dark:border-white/16";
     case "underline":
-      return "data-[orientation=vertical]:px-1 data-[orientation=horizontal]:py-1 *:data-[slot=tabs-tab]:hover:bg-accent";
+      return "gap-x-0.5 data-[orientation=vertical]:px-1 data-[orientation=horizontal]:py-1 *:data-[slot=tabs-tab]:hover:bg-accent";
+    default: {
+      const exhaustive: never = variant;
+      return exhaustive;
+    }
+  }
+}
+
+function indicatorPositionClassName(variant: TabsVariant): string {
+  switch (variant) {
+    case "primary-solid":
+    case "primary-outline":
+    case "neutral-solid":
+    case "neutral-outline":
+      return "absolute top-0 left-0 h-[calc(var(--active-tab-height)+2px)] w-[calc(var(--active-tab-width)+2px)] translate-x-[calc(var(--active-tab-left)-1px)] translate-y-[calc(var(--active-tab-top)-1px)] transition-[width,translate] duration-200 ease-in-out";
+    case "underline":
+      return "absolute bottom-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom) transition-[width,translate] duration-200 ease-in-out";
     default: {
       const exhaustive: never = variant;
       return exhaustive;
@@ -50,13 +66,13 @@ function listClassName(variant: TabsVariant): string {
 function indicatorClassName(variant: TabsVariant): string {
   switch (variant) {
     case "primary-solid":
-      return "-z-1 rounded-md bg-primary forced-colors:bg-[Highlight]";
+      return "-z-1 rounded-lg bg-primary forced-colors:bg-[Highlight]";
     case "primary-outline":
-      return "-z-1 rounded-md border border-primary-outline-border bg-primary/12 dark:bg-primary/20 forced-colors:border-[Highlight] forced-colors:bg-[Canvas]";
+      return "-z-1 rounded-lg border border-primary-outline-border bg-primary/12 dark:bg-primary/20 forced-colors:border-[Highlight] forced-colors:bg-[Canvas]";
     case "neutral-solid":
-      return "-z-1 rounded-md bg-neutral-600 forced-colors:bg-[Highlight]";
+      return "-z-1 rounded-lg bg-neutral-600 forced-colors:bg-[Highlight]";
     case "neutral-outline":
-      return "-z-1 rounded-md border border-neutral-600 bg-foreground/12 dark:border-neutral-600 dark:bg-foreground/16 forced-colors:border-[Highlight] forced-colors:bg-[Canvas]";
+      return "-z-1 rounded-lg border border-neutral-600 bg-foreground/12 dark:border-neutral-600 dark:bg-foreground/16 forced-colors:border-[Highlight] forced-colors:bg-[Canvas]";
     case "underline":
       return "z-10 bg-primary data-[orientation=horizontal]:h-0.5 data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:-translate-x-px data-[orientation=horizontal]:translate-y-px";
     default: {
@@ -69,13 +85,13 @@ function indicatorClassName(variant: TabsVariant): string {
 function tabClassName(variant: TabsVariant): string {
   switch (variant) {
     case "primary-solid":
-      return "hover:text-foreground data-active:text-primary-foreground data-active:hover:text-primary-foreground";
+      return "rounded-lg hover:text-foreground data-active:text-primary-foreground data-active:hover:text-primary-foreground";
     case "primary-outline":
-      return "font-semibold text-foreground hover:text-foreground data-active:text-primary-outline-foreground data-active:hover:text-primary-outline-foreground";
+      return "rounded-lg text-foreground hover:text-foreground data-active:text-primary-outline-foreground data-active:hover:text-primary-outline-foreground";
     case "neutral-solid":
-      return "hover:text-foreground data-active:text-white data-active:hover:text-white";
+      return "rounded-lg hover:text-foreground data-active:text-white data-active:hover:text-white";
     case "neutral-outline":
-      return "font-semibold text-foreground hover:text-foreground data-active:text-foreground data-active:hover:text-foreground";
+      return "rounded-lg font-semibold text-foreground hover:text-foreground data-active:text-foreground data-active:hover:text-foreground";
     case "underline":
       return "";
     default: {
@@ -116,8 +132,8 @@ export function TabsList({
       <TabsSizeContext.Provider value={size}>
         <TabsPrimitive.List
           className={cn(
-            "relative z-0 flex w-fit items-center justify-center gap-x-0.5 text-muted-foreground",
-            "data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-y-0.5",
+            "relative z-0 flex w-fit items-center justify-center text-muted-foreground",
+            "data-[orientation=vertical]:flex-col",
             listClassName(variant),
             className,
           )}
@@ -129,7 +145,7 @@ export function TabsList({
           {children}
           <TabsPrimitive.Indicator
             className={cn(
-              "absolute bottom-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom) transition-[width,translate] duration-200 ease-in-out",
+              indicatorPositionClassName(variant),
               indicatorClassName(variant),
             )}
             data-slot="tab-indicator"

@@ -16,15 +16,23 @@ This project customizes COSS UI on top of the stock scaffold. Act as the **custo
 | [app/coss-default-preset.css](app/coss-default-preset.css) | Runtime snapshot of `04292fa` tokens |
 | [app/globals.css](app/globals.css) | Custom tokens (`:root:not([data-ui-preset="coss-default"])`, `[data-ui-preset="custom"]`) |
 | [components/coss-stock](components/coss-stock) | Frozen COSS primitives (`@/coss-stock/*`). Refresh with `scripts/refresh-coss-stock.mjs`. |
+| [scripts/audit-coss-upstream.mjs](scripts/audit-coss-upstream.mjs) | Read-only registry diff + merge preview. Skill: `.agents/skills/coss-upstream-audit/SKILL.md`. |
 
 ## What is customized (today)
 
-**Tokens (`app/globals.css`):** Linear palette is the default: indigo primary `#5E6AD2` light / indigo-600 lightness with 116% chroma dark, muted destructive red, white / Linear carbon surfaces, cool ink, hairline borders, 8px radius, blue info. GovOS (`data-palette="govos"`) remaps ramps and Custom semantics to GovOS blue primary, GovOS neutrals, and GovOS status colors. New outline tokens, sans default font (was mono on `<html>`).
+**Tokens (`app/globals.css`):** Linear palette is the default: indigo primary `#5E6AD2` light / indigo-600 lightness with 116% chroma dark, muted destructive red, white / Linear carbon surfaces, cool ink, hairline borders, 8px radius, blue info. Dark control borders use `--input-border` `#2A2C32`; `--input` fill stays `#23252A`. GovOS (`data-palette="govos"`) remaps ramps and Custom semantics to GovOS blue primary, GovOS neutrals, and GovOS status colors. New outline tokens, sans default font (was mono on `<html>`).
 
 **Components:**
-- [components/ui/button.tsx](components/ui/button.tsx) — `primary-outline`, restyled `destructive-outline`, flatter buttons in dark mode, `font-semibold` labels
-- [components/ui/tabs.tsx](components/ui/tabs.tsx) — segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically. `TabsList` `size` is `sm` / `default` / `lg`.
-- [components/ui/alert.tsx](components/ui/alert.tsx) — neutral border, default status icon (`size-5`, `*-foreground` color), `font-semibold` title, darker fills (`/8` light, `/16` dark; default uses `bg-muted`).
+- [components/ui/button.tsx](components/ui/button.tsx) — `primary-outline`, restyled `destructive-outline`, flatter buttons in dark mode, `font-normal` labels. Hover/press darkens filled buttons in light and lightens them in dark.
+- [components/ui/tabs.tsx](components/ui/tabs.tsx) — segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Selected state is flush to the track edge. Underline stays stock. All variants work vertically. `TabsList` `size` is `sm` / `default` / `lg`.
+- [components/ui/alert.tsx](components/ui/alert.tsx) — neutral border, default status icon (`size-5`, `*-foreground` color), `font-semibold` title. Default fill is `bg-secondary`. Semantic fills `/8` light, `/16` dark.
+- [components/ui/badge.tsx](components/ui/badge.tsx) — default is a primary wash. Status fills ramp `200` light / `900` dark, near-black light text. Warning is orange. Highlight is yellow. Solid destructive is gone.
+- [components/ui/checkbox.tsx](components/ui/checkbox.tsx) / [components/ui/radio-group.tsx](components/ui/radio-group.tsx) — rest borders `foreground/64` light and `neutral-400` dark, darker selected border in light, destructive invalid fill. Mixed checkbox uses primary fill and a white minus. Check and radio dot unchanged.
+- Field chrome and select — invalid uses a full destructive border and `red-100` fill (`--invalid` dark). Invalid placeholders use foreground.
+- [components/ui/toast.tsx](components/ui/toast.tsx) — status icons use `*-foreground`; description is `foreground/80`.
+- [components/ui/switch.tsx](components/ui/switch.tsx) — light off track is `neutral-300`.
+- [components/ui/toggle.tsx](components/ui/toggle.tsx) — pressed state matches `primary-outline` tabs.
+- [components/ui/toggle-group.tsx](components/ui/toggle-group.tsx) — pressed outline items keep a dividing border against neighbors.
 
 **All other `components/ui/*` primitives** match the scaffold unless the log says otherwise. Height scale is stock again (`lg` 36, Button `xl` 40).
 

@@ -39,10 +39,10 @@ Variants via the `variant` prop:
 <Badge>Default</Badge>
 <Badge variant="outline">Outline</Badge>
 <Badge variant="secondary">Secondary</Badge>
-<Badge variant="destructive">Destructive</Badge>
 <Badge variant="info">Info</Badge>
 <Badge variant="success">Success</Badge>
 <Badge variant="warning">Warning</Badge>
+<Badge variant="highlight">Highlight</Badge>
 <Badge variant="error">Error</Badge>
 ```
 
@@ -76,4 +76,4 @@ See `p-badge-1` through `p-badge-9` for all variant/size combinations.
 
 ## Useful particle references
 
-See `p-badge-1` through `p-badge-9` for all variants (outline, secondary, destructive, info, success, warning, error, small).
+See `p-badge-1` through `p-badge-9` for stock variants. Local custom badges use outline, secondary, info, success, warning, highlight, and error.

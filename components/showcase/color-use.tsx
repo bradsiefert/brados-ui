@@ -227,6 +227,9 @@ const fruits: Fruit[] = [
 ]
 const calendarDay = new Date(2026, 11, 16)
 
+const choiceCardClassName =
+  "flex w-full items-start gap-2 rounded-lg border border-transparent bg-secondary p-3 hover:bg-muted has-data-checked:border-primary has-data-checked:bg-primary/12 has-data-checked:hover:bg-primary/20 has-aria-invalid:border-destructive has-aria-invalid:bg-red-100 has-aria-invalid:hover:bg-red-200 dark:bg-white/6 dark:hover:bg-white/10 dark:has-data-checked:bg-primary/20 dark:has-data-checked:hover:bg-primary/28 dark:has-aria-invalid:bg-invalid dark:has-aria-invalid:hover:bg-red-950"
+
 function CalendarSample(): React.ReactElement {
   const [selected, setSelected] = React.useState<Date | undefined>(calendarDay)
 
@@ -237,6 +240,24 @@ function CalendarSample(): React.ReactElement {
       onSelect={setSelected}
       selected={selected}
     />
+  )
+}
+
+function ColorUseOtpField(): React.ReactElement {
+  const id = React.useId()
+
+  return (
+    <>
+      <Label className="sr-only" htmlFor={id}>
+        Code
+      </Label>
+      <OTPField id={id} length={4}>
+        <OTPFieldInput />
+        <OTPFieldInput aria-label="Digit 2" />
+        <OTPFieldInput aria-label="Digit 3" />
+        <OTPFieldInput aria-label="Digit 4" />
+      </OTPField>
+    </>
   )
 }
 
@@ -303,7 +324,7 @@ export function ColorUse(): React.ReactElement {
             <Button variant="destructive-outline">Destructive Outline</Button>
           </div>
         </Sample>
-        <Sample title="Toggle" roles="pressed uses input, hover uses accent">
+        <Sample title="Toggle" roles="pressed uses primary outline, hover uses accent">
           <div className="flex flex-wrap gap-2">
             <Toggle>Off</Toggle>
             <Toggle defaultPressed>On</Toggle>
@@ -312,7 +333,7 @@ export function ColorUse(): React.ReactElement {
             </Toggle>
           </div>
         </Sample>
-        <Sample title="Toggle Group" roles="pressed uses input">
+        <Sample title="Toggle Group" roles="pressed uses primary outline">
           <ToggleGroup defaultValue={["bold"]}>
             <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
             <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
@@ -359,7 +380,7 @@ export function ColorUse(): React.ReactElement {
             </Alert>
             <Alert variant="warning">
               <AlertTitle>Warning</AlertTitle>
-              <AlertDescription>Amber status surface.</AlertDescription>
+              <AlertDescription>Orange status surface.</AlertDescription>
             </Alert>
             <Alert variant="error">
               <AlertTitle>Error</AlertTitle>
@@ -367,30 +388,30 @@ export function ColorUse(): React.ReactElement {
             </Alert>
           </div>
         </Sample>
-        <Sample title="Badge" roles="primary, status wash, outline, secondary">
+        <Sample title="Badge" roles="primary wash, status wash, highlight, outline, secondary">
           <div className="flex flex-wrap gap-2">
             <Badge>Default</Badge>
             <Badge variant="secondary">Secondary</Badge>
             <Badge variant="outline">Outline</Badge>
-            <Badge variant="destructive">Destructive</Badge>
             <Badge variant="info">Info</Badge>
             <Badge variant="success">Success</Badge>
             <Badge variant="warning">Warning</Badge>
+            <Badge variant="highlight">Highlight</Badge>
             <Badge variant="error">Error</Badge>
           </div>
         </Sample>
         <Sample title="Toast" roles="status icon color on popover surface">
           <div className="flex flex-wrap gap-3 text-sm">
-            <span className="inline-flex items-center gap-1.5 text-success">
+            <span className="inline-flex items-center gap-1.5 text-success-foreground">
               <CheckCircleIcon className="size-4" /> Success
             </span>
-            <span className="inline-flex items-center gap-1.5 text-info">
+            <span className="inline-flex items-center gap-1.5 text-info-foreground">
               <InfoIcon className="size-4" /> Info
             </span>
-            <span className="inline-flex items-center gap-1.5 text-warning">
+            <span className="inline-flex items-center gap-1.5 text-warning-foreground">
               <WarningIcon className="size-4" /> Warning
             </span>
-            <span className="inline-flex items-center gap-1.5 text-destructive">
+            <span className="inline-flex items-center gap-1.5 text-destructive-foreground">
               <WarningCircleIcon className="size-4" /> Error
             </span>
           </div>
@@ -454,7 +475,10 @@ export function ColorUse(): React.ReactElement {
             ))}
           </div>
         </Sample>
-        <Sample title="Checkbox" roles="checked primary, indeterminate, invalid">
+        <Sample
+          title="Checkbox"
+          roles="checked primary, mixed, invalid fill, tile wash and selected border"
+        >
           <div className="flex flex-wrap items-center gap-4">
             <Label>
               <Checkbox /> Off
@@ -469,24 +493,71 @@ export function ColorUse(): React.ReactElement {
               <Checkbox aria-invalid /> Invalid
             </Label>
           </div>
-        </Sample>
-        <Sample title="Checkbox Group" roles="checked primary">
-          <CheckboxGroup defaultValue={["email"]}>
-            <Label>
-              <Checkbox value="email" /> Email
+          <div className="grid gap-2">
+            <Label className={choiceCardClassName}>
+              <Checkbox />
+              <div className="flex flex-col gap-1">
+                <p>Product News</p>
+                <p className="text-muted-foreground text-xs">
+                  Emails about product updates, not marketing.
+                </p>
+              </div>
             </Label>
-            <Label>
-              <Checkbox value="sms" /> SMS
+            <Label className={choiceCardClassName}>
+              <Checkbox defaultChecked />
+              <div className="flex flex-col gap-1">
+                <p>Enable Notifications</p>
+                <p className="text-muted-foreground text-xs">
+                  You can enable or disable notifications at any time.
+                </p>
+              </div>
+            </Label>
+          </div>
+        </Sample>
+        <Sample
+          title="Checkbox Group"
+          roles="checked primary, tile wash and selected border"
+        >
+          <CheckboxGroup className="w-full items-stretch" defaultValue={["email"]}>
+            <Label className={choiceCardClassName}>
+              <Checkbox value="email" />
+              <div className="flex flex-col gap-1">
+                <p>Email</p>
+                <p className="text-muted-foreground text-xs">
+                  Receive notifications via email.
+                </p>
+              </div>
+            </Label>
+            <Label className={choiceCardClassName}>
+              <Checkbox value="sms" />
+              <div className="flex flex-col gap-1">
+                <p>SMS</p>
+                <p className="text-muted-foreground text-xs">
+                  Receive notifications via text message.
+                </p>
+              </div>
             </Label>
           </CheckboxGroup>
         </Sample>
-        <Sample title="Radio" roles="checked primary">
-          <RadioGroup defaultValue="email">
-            <Label>
-              <Radio value="email" /> Email
+        <Sample title="Radio" roles="checked primary, tile wash and selected border">
+          <RadioGroup aria-label="Notification channel" defaultValue="email">
+            <Label className={choiceCardClassName}>
+              <Radio value="email" />
+              <div className="flex flex-col gap-1">
+                <p>Email</p>
+                <p className="text-muted-foreground text-xs">
+                  Receive notifications via email.
+                </p>
+              </div>
             </Label>
-            <Label>
-              <Radio value="sms" /> SMS
+            <Label className={choiceCardClassName}>
+              <Radio value="sms" />
+              <div className="flex flex-col gap-1">
+                <p>SMS</p>
+                <p className="text-muted-foreground text-xs">
+                  Receive notifications via text message.
+                </p>
+              </div>
             </Label>
           </RadioGroup>
         </Sample>
@@ -582,10 +653,22 @@ export function ColorUse(): React.ReactElement {
             </ContextMenuPopup>
           </ContextMenu>
         </Sample>
-        <Sample title="Select" roles="trigger input, highlighted item accent">
+        <Sample title="Select" roles="trigger input, invalid wash and border, highlighted item accent">
           <Select defaultValue={fruits[0]} items={fruits}>
             <SelectTrigger>
               <SelectValue />
+            </SelectTrigger>
+            <SelectPopup>
+              {fruits.map((fruit) => (
+                <SelectItem key={fruit.value} value={fruit}>
+                  {fruit.label}
+                </SelectItem>
+              ))}
+            </SelectPopup>
+          </Select>
+          <Select items={fruits}>
+            <SelectTrigger aria-invalid>
+              <SelectValue placeholder="Invalid" />
             </SelectTrigger>
             <SelectPopup>
               {fruits.map((fruit) => (
@@ -599,6 +682,19 @@ export function ColorUse(): React.ReactElement {
         <Sample title="Combobox" roles="highlighted item accent, chip accent">
           <Combobox items={fruits}>
             <ComboboxInput placeholder="Fruit" />
+            <ComboboxPopup>
+              <ComboboxEmpty>No fruit.</ComboboxEmpty>
+              <ComboboxList>
+                {(fruit: Fruit) => (
+                  <ComboboxItem key={fruit.value} value={fruit}>
+                    {fruit.label}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxPopup>
+          </Combobox>
+          <Combobox items={fruits}>
+            <ComboboxInput aria-invalid placeholder="Invalid" />
             <ComboboxPopup>
               <ComboboxEmpty>No fruit.</ComboboxEmpty>
               <ComboboxList>
@@ -644,7 +740,7 @@ export function ColorUse(): React.ReactElement {
       </Board>
 
       <Board title="Fields">
-        <Sample title="Text Inputs" roles="input border, invalid destructive, muted placeholder">
+        <Sample title="Text Inputs" roles="input border, invalid wash and border, muted placeholder">
           <div className="grid gap-2">
             <Input aria-label="Default" placeholder="Placeholder" />
             <Input aria-invalid aria-label="Invalid" defaultValue="Invalid" />
@@ -670,12 +766,7 @@ export function ColorUse(): React.ReactElement {
           </NumberField>
         </Sample>
         <Sample title="OTP Field" roles="input border, invalid destructive">
-          <OTPField aria-label="Code" length={4}>
-            <OTPFieldInput aria-label="Digit 1" />
-            <OTPFieldInput aria-label="Digit 2" />
-            <OTPFieldInput aria-label="Digit 3" />
-            <OTPFieldInput aria-label="Digit 4" />
-          </OTPField>
+          <ColorUseOtpField />
         </Sample>
         <Sample title="Label" roles="foreground">
           <Label htmlFor="color-use-label">Label</Label>

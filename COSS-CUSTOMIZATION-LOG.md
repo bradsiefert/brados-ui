@@ -4,7 +4,9 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 **Baseline:** git commit `04292fa` (`feat: initial commit`) — state after `npx shadcn init @coss/style`.
 
-**Last reviewed:** 2026-12-21 (Linear info restored to blue).
+**Last reviewed:** 2026-12-23 (darker invalid fill, darker light outline text, medium outline tab and toggle labels).
+
+**Last upstream check:** 2026-12-23. Live `@coss` registry differs from `components/coss-stock`. See `.agents/skills/coss-upstream-audit/SKILL.md`. Not imported.
 
 ---
 
@@ -15,9 +17,16 @@ Reference for every change made to the default COSS UI scaffold in this project.
 | Design tokens | `app/globals.css` | Linear indigo primary, Linear-like surfaces, blue info, 8px radius, font weight tokens |
 | Typography | `app/fonts.ts`, `app/layout.tsx`, `app/globals.css`, `app/coss-default-preset.css` | Custom: Source Sans 3, Source Serif 4, Fira Code, weights 424 / 600 / 720. COSS preset uses Cal Sans and Paper Mono (the faces coss.com ships) and weights 400 / 700. Serif stays Source Serif 4 in both presets. |
 | Dependencies | `package.json` | Custom primitives use `@phosphor-icons/react`. `lucide-react` is installed again for `components/coss-stock` only. |
-| UI primitives | `components/ui/button.tsx` | Custom variants. Height scale matches stock. Labels are `font-semibold`. |
-| UI primitives | `components/ui/tabs.tsx` | Segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Underline stays stock. All variants work vertically. Vertical lists use `gap-y-0.5`. `TabsList` `size` is `sm` / `default` / `lg`, using current COSS segmented-control heights. |
-| UI primitives | `components/ui/alert.tsx` | Neutral `border` on every variant. Default status icon per variant (`icon={false}` hides it; a custom icon child replaces it). Icons are `size-5`. Semantic icons use `*-foreground`. Title is `font-semibold`. Fills: default `bg-muted`; semantic `/8` light and `/16` dark (stock was transparent / `/4`). |
+| UI primitives | `components/ui/button.tsx` | Custom variants. Height scale matches stock. Labels are `font-normal`. Filled hover and press darken in light and lighten in dark. |
+| UI primitives | `components/ui/tabs.tsx` | Segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Selected state is flush to the track edge. Underline stays stock. All variants work vertically. `TabsList` `size` is `sm` / `default` / `lg`. |
+| UI primitives | `components/ui/alert.tsx` | Neutral `border` on every variant. Default status icon per variant (`icon={false}` hides it; a custom icon child replaces it). Icons are `size-5`. Semantic icons use `*-foreground`. Title is `font-semibold`. Fills: default `bg-secondary`; semantic `/8` light and `/16` dark (stock was transparent / `/4`). |
+| UI primitives | `components/ui/badge.tsx` | Default is a primary wash. Status fills use ramp `200` in light and `900` in dark, with near-black `950` text in light. Warning is orange. Highlight is yellow. Solid destructive is removed. |
+| UI primitives | `components/ui/checkbox.tsx`, `components/ui/radio-group.tsx` | Rest borders are `foreground/64` in light and `neutral-400` in dark. Selected fill stays primary with a darker light-mode border. Mixed checkbox uses primary fill and a white minus. Invalid uses a destructive fill. Check and radio dot stay the stock marks. |
+| UI primitives | field chrome + `select.tsx` | Invalid fields use a full destructive border and `red-100` fill (`--invalid` in dark: `red-950` mixed 70% with black). Invalid placeholders use foreground. |
+| UI primitives | `components/ui/toggle-group.tsx` | Outline groups restore the pressed item border so the active toggle is separated from its neighbors. |
+| UI primitives | `components/ui/switch.tsx` | Light off track is `neutral-300`. Dark off track stays `--input`. |
+| UI primitives | `components/ui/toggle.tsx` | Pressed state matches `primary-outline` tabs. |
+| UI primitives | `components/ui/toast.tsx` | Status icons use `*-foreground`. Description uses `foreground/80` instead of muted. |
 | UI primitives | 17 icon-swapped files (see below) | `lucide-react` → `@phosphor-icons/react` imports only |
 | UI primitives | overlay backdrops | Dialog, alert dialog, sheet, drawer, and command: `backdrop-blur-sm` removed. Scrim is `bg-black/48` (stock `bg-black/32`). |
 | Preset tooling | `app/coss-default-preset.css`, `components/ui-preset-provider.tsx`, `components/theme-selector.tsx` | Restores baseline tokens at runtime (not part of COSS library). The same attribute also scopes a subtree. |
@@ -25,7 +34,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 | Colors page | `components/color-scale.tsx`, `components/palette-source.ts`, `components/theme-selector.tsx`, `lib/govos-palette.ts`, `app/globals.css`, `app/layout.tsx` | Header Linear / GovOS switch sets `data-palette` on `<html>`. Linear keeps indigo primary. GovOS remaps ramps and Custom semantics. Custom / COSS and light / dark stay separate. |
 | Template | `scripts/eject-playground.mjs` | `pnpm eject` strips the playground and leaves a blank starter. |
 
-All other files under `components/ui/` match the scaffold except `button.tsx`, `tabs.tsx`, `alert.tsx`, field-chrome controls, the overlay backdrops, and the icon-swapped primitives.
+All other files under `components/ui/` match the scaffold except `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field-chrome controls, the overlay backdrops, and the icon-swapped primitives.
 
 ---
 
@@ -75,6 +84,7 @@ That snapshot **must** be `@import`ed from `app/globals.css` (after `@import "ta
 | `--info` | `var(--color-blue-500)` | `var(--color-blue-500)` |
 | `--info-foreground` | `var(--color-blue-400)` | `var(--color-blue-400)` |
 | `--input` | `--alpha(var(--color-white) / 8%)` | `oklch(26.4% 0.01 268.3)` (`#23252A`) |
+| `--input-border` | `--input` | `oklch(29.5% 0.01 268.3)` (`#2A2C32`). Outline buttons, field chrome, and selects use this in dark mode. Fills still read `--input`. |
 | `--muted` | `--alpha(var(--color-white) / 4%)` | `--alpha(var(--color-white) / 8%)` |
 | `--ring` | `var(--color-neutral-500)` | `var(--color-indigo-400)` |
 | `--radius` | `0.625rem` | `0.5rem` |
@@ -88,8 +98,14 @@ These do not exist in the default COSS theme. Components or utilities may depend
 | `--border-destructive` | `var(--color-red-500)` | `var(--color-red-500)` |
 | `--destructive-outline-border` | `var(--destructive)` | `oklch(from var(--color-red-400) l calc(c * 0.84) h)` |
 | `--destructive-outline-foreground` | `var(--destructive-foreground)` | `oklch(from var(--color-red-400) l calc(c * 0.84) h)` |
-| `--primary-outline-border` | `var(--primary)` | `var(--color-indigo-400)` |
-| `--primary-outline-foreground` | `var(--primary)` | `var(--color-indigo-300)` |
+| `--primary-outline-border` | Linear `var(--color-indigo-600)`. GovOS `var(--primary)`. | Linear `var(--color-indigo-400)`. GovOS `var(--color-blue-400)`. |
+| `--primary-outline-foreground` | Linear `var(--color-indigo-700)`. GovOS `var(--color-blue-700)`. | Linear `var(--color-indigo-400)`. GovOS `var(--color-blue-400)`. |
+| `--invalid` | `var(--color-red-100)` | `color-mix(in oklch, var(--color-red-950) 70%, var(--color-black))` |
+| `--warning` | Linear `var(--color-orange-500)`. GovOS `var(--color-amber-500)` (GovOS amber is orange). | Linear `var(--color-orange-400)`. GovOS `var(--color-amber-400)`. |
+| `--warning-badge` / `--warning-badge-foreground` | Linear `orange-200` / `orange-950`. GovOS `amber-200` / `amber-950`. | Linear `orange-900` / `orange-100`. GovOS `amber-900` / `amber-100`. |
+| `--highlight` / `--highlight-foreground` | Linear `amber-500` / `amber-800`. GovOS `orange-500` / `orange-800` (GovOS orange is yellow). | Linear `amber-400` / `amber-300`. GovOS `orange-400` / `orange-300`. |
+| `--highlight-badge` / `--highlight-badge-foreground` | Linear `amber-200` / `amber-950`. GovOS `orange-200` / `orange-950`. | Linear `amber-900` / `amber-100`. GovOS `orange-900` / `orange-100`. |
+| `--input-border` | `var(--input)` | Linear `oklch(29.5% 0.01 268.3)` (`#2A2C32`). GovOS stays on `--input`. |
 | `--header` | `oklch(97.9% 0 0)` | `oklch(17.2% 0.003 248)` |
 | `--neutral-lightest` | — | `#ffffff` |
 | `--neutral-darkest` | — | Linear `neutral-950` (`oklch(14.5% 0 0)`). GovOS `#121212` |
@@ -123,6 +139,10 @@ Tailwind color aliases wired to the new outline tokens:
 --color-destructive-outline-foreground: var(--destructive-outline-foreground);
 --color-primary-outline-border: var(--primary-outline-border);
 --color-primary-outline-foreground: var(--primary-outline-foreground);
+--color-invalid: var(--invalid);
+--color-input-border: var(--input-border);
+--color-highlight: var(--highlight);
+--color-highlight-foreground: var(--highlight-foreground);
 ```
 
 ### Palette source (`data-palette`)
@@ -189,7 +209,7 @@ One `Source_Sans_3()` call only (not two) — avoids duplicate hosted font insta
 
 Control heights match stock again: `sm`/`default`/`lg`/`xl` desktop 28 / 32 / 36 / 40. Showcase `#sizes` columns show 36 / 40.
 
-Field chrome (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`) uses `neutral-lightest` in light mode and `neutral-darkest` in dark mode. Stock used the page background, then a translucent `input` wash in dark mode.
+Field chrome (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`) uses `neutral-lightest` in light mode and `neutral-darkest` in dark mode. Stock used the page background, then a translucent `input` wash in dark mode. Rest borders use `border-input-border` so Linear dark can lighten the hairline without changing `--input` fills. Focus still overrides that rest border. Invalid uses a full `destructive` border and a `red-100` fill (`--invalid` in dark), instead of the stock `destructive/36` border on the rest fill. Dark `--invalid` is `red-950` mixed 70% with black so the wash sits darker than the ramp step. Invalid placeholders use `text-foreground` so select, combobox, and input stay readable on the wash.
 
 ### `components/ui/button.tsx` (variant customizations)
 
@@ -211,7 +231,11 @@ Usage in this project: `app/page.tsx` (`<Button variant="primary-outline">`).
 
 #### Label weight
 
-Custom `button.tsx` uses `font-semibold` (600). Stock `components/coss-stock/button.tsx` stays `font-medium`.
+Custom `button.tsx` uses `font-normal` (424). Stock `components/coss-stock/button.tsx` stays `font-medium`.
+
+#### Filled hover
+
+Stock filled buttons used `hover:bg-*/90`, which lightens the fill. Custom `default` and `destructive` darken on hover with `color-mix(..., black 10%)` and on press with 14% black. Dark mode lightens with 12% white on hover and 16% on press. `secondary` follows the same direction. `primary-outline` is unchanged.
 
 #### Filled top highlight
 
@@ -219,7 +243,7 @@ Custom `button.tsx` uses `font-semibold` (600). Stock `components/coss-stock/but
 
 #### Dark outline top highlight
 
-Stock `outline` and custom outline variants draw a 1px white inset on the top edge in dark mode (`before:shadow` at white 6%). Custom dark mode drops that highlight so the hairline border stays even. Light mode still uses the stock 4% black bottom inset.
+Stock `outline` and custom outline variants draw a 1px white inset on the top edge in dark mode (`before:shadow` at white 6%). Custom dark mode drops that highlight so the hairline border stays even. Light mode still uses the stock 4% black bottom inset. Custom outline rest borders use `border-input-border`.
 
 ### Overlay backdrops
 
@@ -227,23 +251,23 @@ Stock `DialogBackdrop`, `AlertDialogBackdrop`, `SheetBackdrop`, `DrawerBackdrop`
 
 #### Unchanged button variants
 
-`ghost`, `link`, `secondary`, and all `size` options match the scaffold. `outline` matches the scaffold except the dark top highlight above.
+`ghost`, `link`, and all `size` options match the scaffold. `secondary` keeps the stock rest fill and changes hover/press direction. `outline` matches the scaffold except the dark top highlight and `border-input-border` above.
 
 ### `components/ui/tabs.tsx` (segmented variants)
 
-Stock default tabs used a muted track and a sliding background thumb. Custom segmented tabs keep the segmented shape and put the track on `bg-background` with `border-input`. Dark mode lightens that track to `border-white/16`.
+Stock default tabs used a muted track and a sliding background thumb. Custom segmented tabs keep the segmented shape and put the track on `bg-background` with `border-input`. Dark mode lightens that track to `border-white/16`. Segmented lists have no inset padding or inter-tab gap, so the selected indicator sits flush with the track edge. The indicator uses `rounded-lg` to match the list.
 
 Variants:
 
 - `primary-solid` (default): active tab `bg-primary` and `text-primary-foreground`
-- `primary-outline`: primary wash, 1px `border-primary-outline-border`, `text-primary-outline-foreground`, `font-semibold`. Dark mode uses indigo-400 border and indigo-300 text.
+- `primary-outline`: primary wash, 1px `border-primary-outline-border`, `text-primary-outline-foreground`. Labels stay `font-medium`. Light text is one step darker than the border: Linear indigo-700, GovOS blue-700. Dark text still matches the border: Linear indigo-400, GovOS blue-400.
 - `neutral-solid`: active tab `bg-neutral-600` and `text-white`
 - `neutral-outline`: slightly darker foreground wash (`/12`, dark `/16`), 1px `border-neutral-600`, `text-foreground`, `font-semibold`
 - `underline`: unchanged
 
-All variants accept `orientation="vertical"`. Vertical lists stack with `gap-y-0.5`. The sliding indicator follows the active tab on both axes.
+All variants accept `orientation="vertical"`. The sliding indicator follows the active tab on both axes.
 
-`TabsList` also accepts `size="sm" | "default" | "lg"` (default `"default"`). Size lives on the list and applies to every tab. A tab can override with its own `size`. Heights match current COSS segmented-control sizing: desktop tabs are 26 / 30 / 34 and lists are 32 / 36 / 40. Stock `04292fa` tabs have no size prop and keep the old single height (`h-9` / `sm:h-8`). Frozen `components/coss-stock/tabs.tsx` stays on that baseline.
+`TabsList` also accepts `size="sm" | "default" | "lg"` (default `"default"`). Size lives on the list and applies to every tab. A tab can override with its own `size`. Desktop tab heights stay 26 / 30 / 34. With the inset removed, segmented lists are the tab height plus the track borders. Stock `04292fa` tabs have no size prop and keep the old single height (`h-9` / `sm:h-8`). Frozen `components/coss-stock/tabs.tsx` stays on that baseline.
 
 ```tsx
 <TabsList>
@@ -265,7 +289,7 @@ All variants accept `orientation="vertical"`. Vertical lists stack with `gap-y-0
 
 ### `components/ui/alert.tsx`
 
-Stock alerts used a tinted border (`border-destructive/32` and the matching status colors), a 4% fill, and no icon unless the caller passed one. Custom alerts keep the stock layout and use the hairline `--border` on every variant. Default fill is `bg-muted`. Semantic fills are `/8` in light mode and `/16` in dark mode.
+Stock alerts used a tinted border (`border-destructive/32` and the matching status colors), a 4% fill, and no icon unless the caller passed one. Custom alerts keep the stock layout and use the hairline `--border` on every variant. Default fill is `bg-secondary`. Semantic fills are `/8` in light mode and `/16` in dark mode. Warning reads `--warning`, which is orange on Linear and GovOS.
 
 Each variant renders a Phosphor status icon by default: `InfoIcon` for `default` and `info`, `CheckCircleIcon` for `success`, `WarningIcon` for `warning`, `WarningCircleIcon` for `error`. Icons are `size-5`. Semantic icons use the matching `*-foreground` token (two steps darker than the `500` fill in light mode). Default icons stay `text-muted-foreground`. `AlertTitle` is `font-semibold`. `icon={false}` hides the icon. A custom icon child still replaces the default. Frozen `components/coss-stock/alert.tsx` stays stock.
 
@@ -275,6 +299,30 @@ Each variant renders a Phosphor status icon by default: `InfoIcon` for `default`
   <AlertDescription>Check the card and try again.</AlertDescription>
 </Alert>
 ```
+
+### `components/ui/badge.tsx`
+
+Stock badges used a solid primary default and faint status washes (`/8` light, `/16` dark). Custom badges follow the GovOS ramps more closely: default is `bg-primary/16` with foreground text, status fills are ramp `200` in light and `900` in dark, and light status text is ramp `950`. Warning uses `--warning-badge` (orange). Highlight uses `--highlight-badge` (yellow). Secondary is `bg-muted`. Outline stays. Solid `destructive` is removed.
+
+### `components/ui/checkbox.tsx` and `components/ui/radio-group.tsx`
+
+Stock rest borders used `--input`. Custom rest borders are `foreground/64` in light and `neutral-400` in dark. Selected controls keep the stock check and radio dot. Light selected borders mix 40% black into primary. Mixed checkboxes use the same primary fill as checked, with a white minus. Invalid selected and empty controls use a destructive fill.
+
+### `components/ui/switch.tsx`
+
+Stock off track used `--input`. Custom light off track is `neutral-300`, two to three steps darker. Dark off track stays `--input`.
+
+### `components/ui/toggle.tsx`
+
+Stock pressed used `bg-input/64`. Custom pressed matches `primary-outline` tabs: `border-primary-outline-border`, `bg-primary/12` (`/20` dark), `text-primary-outline-foreground`. Labels stay `font-medium`. Hover on pressed darkens in light (`/16`) and lightens in dark (`/28`).
+
+### `components/ui/toggle-group.tsx`
+
+Outline toggle groups collapse shared inner borders. Custom groups restore `border-s` / `border-e` (or `border-t` / `border-b` when vertical) on the pressed item and raise it with `z-1`, so the active toggle keeps a dividing line against its neighbors.
+
+### `components/ui/toast.tsx`
+
+Stock status icons used the `500` status fills. Custom toast icons use the darker `*-foreground` tokens. Description text is `foreground/80` instead of muted.
 
 ### Icon swap primitives (`lucide-react` → `@phosphor-icons/react`)
 
@@ -302,9 +350,9 @@ Import and icon component names only — no styling or behavior changes. Reinsta
 
 ### Unmodified primitives
 
-Identical to commit `04292fa` except `button.tsx`, `tabs.tsx`, `alert.tsx`, field chrome on `input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, and `input-group`, the overlay backdrops (`dialog`, `alert-dialog`, `sheet`, `drawer`, `command`), and the icon-swapped files above:
+Identical to commit `04292fa` except `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field chrome on `input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, and `input-group`, the overlay backdrops (`dialog`, `alert-dialog`, `sheet`, `drawer`, `command`), and the icon-swapped files above:
 
-`avatar`, `badge`, `card`, `checkbox`, `checkbox-group`, `collapsible`, `empty`, `field`, `fieldset`, `form`, `frame`, `group`, `input-group`, `kbd`, `label`, `meter`, `popover`, `preview-card`, `progress`, `radio-group`, `scroll-area`, `separator`, `skeleton`, `slider`, `switch`, `table`, `textarea`, `toggle-group`, `toolbar`, `tooltip`.
+`avatar`, `card`, `checkbox-group`, `collapsible`, `empty`, `field`, `fieldset`, `form`, `frame`, `group`, `input-group`, `kbd`, `label`, `meter`, `popover`, `preview-card`, `progress`, `scroll-area`, `separator`, `skeleton`, `slider`, `table`, `textarea`, `toolbar`, `tooltip`.
 
 The showcase page uses stock `Card`, `CardHeader`, `CardTitle`, `CardDescription`, and `CardPanel` with no component-level edits.
 
@@ -318,6 +366,7 @@ These were added for local development and do not change COSS primitives:
 | `components/ui-preset-provider.tsx` | Custom / COSS preset toggle + `p` hotkey |
 | `components/theme-selector.tsx` | Linear/GovOS + light/dark + preset UI; Phosphor icons (`MoonIcon`, `SunIcon`, `PaletteIcon`) |
 | `app/page.tsx` | Welcome canvas for the starter template |
+| Example pages | `/sales-crm`, `/kanban`, `/workflow-editor`, `/todo`, `/sandbox/create-issue`. Sidebar **Examples** group. `pnpm eject` removes them with the playground. |
 | `components/playground/button-playground.tsx` | Button gallery and specimen follow the header Custom / COSS toggle. COSS renders `components/coss-stock/button`. Custom renders `components/ui/button`. |
 | `components/showcase/color-use.tsx` | Foundation page `/foundations/color-use` shows every component that uses color, with fills, status, and selected states side by side. |
 | `scripts/eject-playground.mjs` | Removes the playground and leaves a blank app starter. |
@@ -367,6 +416,8 @@ node scripts/refresh-coss-stock.mjs --from-registry --apply
 ```
 
 `--from-dir` and `--from-registry` are the registry paths. `shadcn add @coss/<name>` writes through the `ui` alias into `components/ui`. Do not use it to refresh stock.
+
+Read-only upstream check: `node scripts/audit-coss-upstream.mjs` (`pnpm coss:audit`). Follow `.agents/skills/coss-upstream-audit/SKILL.md`. `--from-registry` copies `/ui/` files only; Composer libs, Composer hooks, and Chat files are outside that copy.
 
 ### How the delta is applied
 
@@ -450,8 +501,8 @@ When something looks wrong compared to stock COSS:
 2. **COSS preset missing borders/washes** — inspect computed `--border` / `--input` / `--muted` on `<html>`. If they are empty or still `--alpha(...)`, the snapshot is not going through Tailwind. Keep `@import "./coss-default-preset.css"` in `globals.css` after `@import "tailwindcss"`.
 3. **Check button variants** — `primary-outline` and customized `destructive-outline` only exist in your `button.tsx`.
 4. **Check page background** — custom light `--background` is white; dark `--background` is `#08090A`. Cards are white in light and `#0F1011` in dark. Sidebar and header are `#F8F8F8` in light and `#0F1011` in dark. Popover is white in light and `#191A1B` in dark. Scaffold page is white (light) or a mix of `neutral-950` (dark), and its sidebar stays on `neutral-50` / a `neutral-950` mix.
-5. **Check input/muted opacity** — custom light input is 12% black; dark input and border are solid `#23252A`. Muted stays 8%. Scaffold uses 10% / 4% (light) and 8% / 4% (dark).
-6. **Confirm primitive** — run `git diff 04292fa -- components/ui/<name>.tsx`; expect diffs in `button.tsx`, `tabs.tsx`, `alert.tsx`, field chrome files (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`), overlay backdrops, and the 17 icon-swapped files.
+5. **Check input/muted opacity** — custom light input is 12% black; dark `--input` fill stays `#23252A`. Dark control borders use `--input-border` `#2A2C32`. `--border` stays `#23252A`. Muted stays 8%. Scaffold uses 10% / 4% (light) and 8% / 4% (dark).
+6. **Confirm primitive** — run `git diff 04292fa -- components/ui/<name>.tsx`; expect diffs in `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field chrome files (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`), overlay backdrops, and the 17 icon-swapped files.
 7. **Control heights** — desktop `lg` is 36px and Button `xl` is 40px, matching stock. Use `/foundations/sizes` to verify.
 8. **Icon appearance** — Phosphor stroke/style differs from Lucide; not a token issue.
 9. **Fonts** — custom preset uses Source Sans 3, Source Serif 4, Fira Code, and weights 424 / 600 / 720. COSS preset uses Cal Sans, Paper Mono, and weights 400 / 700. Serif stays Source Serif 4 when the preset is COSS.

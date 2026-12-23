@@ -25,10 +25,10 @@ type BadgeVariant =
   | "default"
   | "outline"
   | "secondary"
-  | "destructive"
   | "info"
   | "success"
   | "warning"
+  | "highlight"
   | "error"
 type BadgeSize = "sm" | "default" | "lg"
 
@@ -36,10 +36,10 @@ const variants: Choice<BadgeVariant>[] = [
   { label: "Default", value: "default" },
   { label: "Outline", value: "outline" },
   { label: "Secondary", value: "secondary" },
-  { label: "Destructive", value: "destructive" },
   { label: "Info", value: "info" },
   { label: "Success", value: "success" },
   { label: "Warning", value: "warning" },
+  { label: "Highlight", value: "highlight" },
   { label: "Error", value: "error" },
 ]
 

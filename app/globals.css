@@ -174,6 +174,7 @@
     --color-muted-foreground: var(--muted-foreground);
     --color-muted: var(--muted);
     --color-input: var(--input);
+    --color-input-border: var(--input-border);
     --color-foreground: var(--foreground);
     --color-destructive: var(--destructive);
     --color-card-foreground: var(--card-foreground);
@@ -184,6 +185,8 @@
     --color-accent: var(--accent);
     --color-warning-foreground: var(--warning-foreground);
     --color-warning: var(--warning);
+    --color-highlight-foreground: var(--highlight-foreground);
+    --color-highlight: var(--highlight);
     --color-success-foreground: var(--success-foreground);
     --color-success: var(--success);
     --color-info-foreground: var(--info-foreground);
@@ -193,6 +196,7 @@
     --color-destructive-outline-foreground: var(--destructive-outline-foreground);
     --color-primary-outline-border: var(--primary-outline-border);
     --color-primary-outline-foreground: var(--primary-outline-foreground);
+    --color-invalid: var(--invalid);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -287,6 +291,24 @@
        Linear darkest tracks neutral-950. */
     --neutral-lightest: #ffffff;
     --neutral-darkest: var(--palette-neutral-950);
+    --input-border: var(--input);
+    --warning-badge: var(--color-amber-200);
+    --warning-badge-foreground: var(--color-amber-950);
+    --highlight: var(--color-amber-500);
+    --highlight-foreground: var(--color-amber-800);
+    --highlight-badge: var(--color-amber-200);
+    --highlight-badge-foreground: var(--color-amber-950);
+    --invalid: var(--color-red-100);
+}
+
+.dark {
+    --warning-badge: var(--color-amber-900);
+    --warning-badge-foreground: var(--color-amber-100);
+    --highlight: var(--color-amber-400);
+    --highlight-foreground: var(--color-amber-300);
+    --highlight-badge: var(--color-amber-900);
+    --highlight-badge-foreground: var(--color-amber-100);
+    --invalid: color-mix(in oklch, var(--color-red-950) 70%, var(--color-black));
 }
 
 :root:not([data-ui-preset="coss-default"]),
@@ -298,8 +320,14 @@
     --info-foreground: var(--color-blue-700);
     --success: var(--color-emerald-500);
     --success-foreground: var(--color-emerald-700);
-    --warning: var(--color-amber-500);
-    --warning-foreground: var(--color-amber-700);
+    --warning: var(--color-orange-500);
+    --warning-foreground: var(--color-orange-700);
+    --warning-badge: var(--color-orange-200);
+    --warning-badge-foreground: var(--color-orange-950);
+    --highlight: var(--color-amber-500);
+    --highlight-foreground: var(--color-amber-800);
+    --highlight-badge: var(--color-amber-200);
+    --highlight-badge-foreground: var(--color-amber-950);
     --accent: --alpha(var(--color-black) / 4%);
     --accent-foreground: oklch(28.5% 0.011 271);
     --background: var(--color-white);
@@ -310,14 +338,16 @@
     --destructive: oklch(from var(--color-red-600) l calc(c * 0.78) h);
     --foreground: oklch(28.5% 0.011 271);
     --input: --alpha(var(--color-black) / 12%);
+    --input-border: var(--input);
     --muted: --alpha(var(--color-black) / 8%);
     --muted-foreground: oklch(54.2% 0.014 291);
     --popover: var(--color-white);
     --popover-foreground: oklch(28.5% 0.011 271);
     --primary: var(--color-indigo-500);
     --primary-foreground: var(--color-white);
-    --primary-outline-border: var(--primary);
-    --primary-outline-foreground: var(--primary);
+    --primary-outline-border: var(--color-indigo-600);
+    --primary-outline-foreground: var(--color-indigo-700);
+    --invalid: var(--color-red-100);
     --ring: var(--color-indigo-500);
     --radius: 0.5rem;
     --secondary: --alpha(var(--color-black) / 4%);
@@ -350,8 +380,14 @@
     --info-foreground: var(--color-blue-400);
     --success: var(--color-emerald-500);
     --success-foreground: var(--color-emerald-400);
-    --warning: var(--color-amber-500);
-    --warning-foreground: var(--color-amber-400);
+    --warning: var(--color-orange-400);
+    --warning-foreground: var(--color-orange-300);
+    --warning-badge: var(--color-orange-900);
+    --warning-badge-foreground: var(--color-orange-100);
+    --highlight: var(--color-amber-400);
+    --highlight-foreground: var(--color-amber-300);
+    --highlight-badge: var(--color-amber-900);
+    --highlight-badge-foreground: var(--color-amber-100);
     --accent: --alpha(var(--color-white) / 4%);
     --accent-foreground: oklch(97.8% 0.001 197.1);
     --background: oklch(13.9% 0.003 246.3);
@@ -362,6 +398,7 @@
     --destructive: oklch(from var(--color-red-600) l calc(c * 0.78) h);
     --foreground: oklch(97.8% 0.001 197.1);
     --input: oklch(26.4% 0.01 268.3);
+    --input-border: oklch(29.5% 0.01 268.3);
     --muted: --alpha(var(--color-white) / 8%);
     --muted-foreground: oklch(64.9% 0.015 262.4);
     --popover: oklch(21.7% 0.002 247.9);
@@ -369,7 +406,8 @@
     --primary: oklch(from var(--color-indigo-600) l calc(c * 1.16) h);
     --primary-foreground: var(--color-white);
     --primary-outline-border: var(--color-indigo-400);
-    --primary-outline-foreground: var(--color-indigo-300);
+    --primary-outline-foreground: var(--color-indigo-400);
+    --invalid: color-mix(in oklch, var(--color-red-950) 70%, var(--color-black));
     --ring: var(--color-indigo-400);
     --radius: 0.5rem;
     --secondary: --alpha(var(--color-white) / 4%);
@@ -657,6 +695,12 @@ html[data-palette="govos"] [data-ui-preset="custom"] {
     --success-foreground: var(--color-emerald-700);
     --warning: var(--color-amber-500);
     --warning-foreground: var(--color-amber-700);
+    --warning-badge: var(--color-amber-200);
+    --warning-badge-foreground: var(--color-amber-950);
+    --highlight: var(--color-orange-500);
+    --highlight-foreground: var(--color-orange-800);
+    --highlight-badge: var(--color-orange-200);
+    --highlight-badge-foreground: var(--color-orange-950);
     --accent: --alpha(var(--color-black) / 4%);
     --accent-foreground: var(--color-neutral-900);
     --background: var(--color-white);
@@ -667,6 +711,7 @@ html[data-palette="govos"] [data-ui-preset="custom"] {
     --destructive: var(--color-red-600);
     --foreground: var(--color-neutral-900);
     --input: --alpha(var(--color-black) / 12%);
+    --input-border: var(--input);
     --muted: --alpha(var(--color-black) / 8%);
     --muted-foreground: var(--color-neutral-600);
     --popover: var(--color-white);
@@ -674,7 +719,8 @@ html[data-palette="govos"] [data-ui-preset="custom"] {
     --primary: var(--color-blue-600);
     --primary-foreground: var(--color-white);
     --primary-outline-border: var(--primary);
-    --primary-outline-foreground: var(--primary);
+    --primary-outline-foreground: var(--color-blue-700);
+    --invalid: var(--color-red-100);
     --ring: var(--color-blue-600);
     --radius: 0.5rem;
     --secondary: --alpha(var(--color-black) / 4%);
@@ -709,6 +755,12 @@ html.dark[data-palette="govos"] [data-ui-preset="custom"] {
     --success-foreground: var(--color-emerald-300);
     --warning: var(--color-amber-400);
     --warning-foreground: var(--color-amber-300);
+    --warning-badge: var(--color-amber-900);
+    --warning-badge-foreground: var(--color-amber-100);
+    --highlight: var(--color-orange-400);
+    --highlight-foreground: var(--color-orange-300);
+    --highlight-badge: var(--color-orange-900);
+    --highlight-badge-foreground: var(--color-orange-100);
     --accent: --alpha(var(--color-white) / 4%);
     --accent-foreground: var(--color-neutral-50);
     --background: var(--neutral-darkest);
@@ -719,6 +771,7 @@ html.dark[data-palette="govos"] [data-ui-preset="custom"] {
     --destructive: var(--color-red-500);
     --foreground: var(--color-neutral-50);
     --input: var(--color-neutral-800);
+    --input-border: var(--input);
     --muted: --alpha(var(--color-white) / 8%);
     --muted-foreground: var(--color-neutral-400);
     --popover: var(--color-neutral-900);
@@ -726,7 +779,8 @@ html.dark[data-palette="govos"] [data-ui-preset="custom"] {
     --primary: var(--color-blue-600);
     --primary-foreground: var(--color-white);
     --primary-outline-border: var(--color-blue-400);
-    --primary-outline-foreground: var(--color-blue-300);
+    --primary-outline-foreground: var(--color-blue-400);
+    --invalid: color-mix(in oklch, var(--color-red-950) 70%, var(--color-black));
     --ring: var(--color-blue-400);
     --radius: 0.5rem;
     --secondary: --alpha(var(--color-white) / 4%);

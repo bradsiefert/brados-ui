@@ -48,7 +48,7 @@ function LabeledSwitch({
 }
 
 const choiceCardClassName =
-  "flex w-full max-w-sm items-start gap-2 rounded-lg border p-3 hover:bg-accent/50 has-data-checked:border-primary/48 has-data-checked:bg-accent/50"
+  "flex w-full max-w-sm items-start gap-2 rounded-lg border border-transparent bg-secondary p-3 hover:bg-muted has-data-checked:border-primary has-data-checked:bg-primary/12 has-data-checked:hover:bg-primary/20 dark:bg-white/6 dark:hover:bg-white/10 dark:has-data-checked:bg-primary/20 dark:has-data-checked:hover:bg-primary/28"
 
 function CardSwitch(): React.ReactElement {
   return (

@@ -22,18 +22,20 @@ export const badgeVariants = cva(
       },
       variant: {
         default:
-          "bg-primary text-primary-foreground [button&,a&]:hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-white [button&,a&]:hover:bg-destructive/90",
+          "bg-primary/16 text-foreground [button&,a&]:hover:bg-primary/24 dark:bg-[color-mix(in_srgb,var(--primary),black_55%)] dark:text-foreground dark:[button&,a&]:hover:bg-[color-mix(in_srgb,var(--primary),white_12%)]",
         error:
-          "bg-destructive/8 text-destructive-foreground dark:bg-destructive/16",
-        info: "bg-info/8 text-info-foreground dark:bg-info/16",
+          "bg-red-200 text-red-950 dark:bg-red-900 dark:text-red-100",
+        highlight:
+          "bg-(--highlight-badge) text-(--highlight-badge-foreground) dark:bg-(--highlight-badge) dark:text-(--highlight-badge-foreground)",
+        info: "bg-blue-200 text-blue-950 dark:bg-blue-900 dark:text-blue-100",
         outline:
           "border-input bg-background text-foreground dark:bg-input/32 [button&,a&]:hover:bg-accent/50 dark:[button&,a&]:hover:bg-input/48",
         secondary:
-          "bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90",
-        success: "bg-success/8 text-success-foreground dark:bg-success/16",
-        warning: "bg-warning/8 text-warning-foreground dark:bg-warning/16",
+          "bg-muted text-foreground [button&,a&]:hover:bg-[color-mix(in_srgb,var(--muted),var(--color-black)_8%)] dark:bg-neutral-800 dark:text-foreground dark:[button&,a&]:hover:bg-[color-mix(in_srgb,var(--color-neutral-800),var(--color-white)_10%)]",
+        success:
+          "bg-emerald-200 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100",
+        warning:
+          "bg-(--warning-badge) text-(--warning-badge-foreground) dark:bg-(--warning-badge) dark:text-(--warning-badge-foreground)",
       },
     },
   },
