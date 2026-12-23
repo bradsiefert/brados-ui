@@ -17,6 +17,7 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "coss-stock:refresh": "node scripts/refresh-coss-stock.mjs",
+    "coss:audit": "node scripts/audit-coss-upstream.mjs",
     "eject": "node scripts/eject-playground.mjs"
   },
   "dependencies": {
