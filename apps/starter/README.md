@@ -29,6 +29,12 @@ pnpm dev
 
 Pin tags. Do not track `main`.
 
+## Update brados-ui
+
+```bash
+pnpm add 'github:bradsiefert/brados-ui#v0.2.0&path:/packages/ui'
+```
+
 ## Add components
 
 New primitives land in `packages/ui` in the brados-ui repo. Import them from `brados-ui/<name>`:

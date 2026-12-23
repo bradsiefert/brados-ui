@@ -38,17 +38,31 @@ pnpm install
 pnpm dev
 ```
 
-Keep `pnpm-workspace.yaml` from the starter so pnpm can install Next.js native deps. Pin a tag. Do not track `main`. Until `v0.1.0` exists, use a local path:
-
-```bash
-pnpm add /absolute/path/to/brados-ui/packages/ui
-```
+Keep `pnpm-workspace.yaml` from the starter so pnpm can install Next.js native deps. Pin a tag. Do not track `main`.
 
 ## Update an app
 
 ```bash
 pnpm add 'github:bradsiefert/brados-ui#v0.2.0&path:/packages/ui'
 ```
+
+## Release
+
+Version lives in `packages/ui/package.json`. Tags are `v` plus that version.
+
+```bash
+pnpm release
+```
+
+Bumps, then tags:
+
+```bash
+pnpm release patch
+pnpm release minor
+pnpm release major
+```
+
+`pnpm release` creates an annotated tag and pushes it. A bump commit is `Release vX.Y.Z.` and updates the workspace package versions. `HEAD` must be a clean `main` that matches `origin/main`.
 
 ## Add components
 
