@@ -13,7 +13,7 @@ Read-only by default. Apply only when the user asks to import.
 - Docs map: `https://coss.com/ui/llms.txt`
 - Registry index: `https://coss.com/ui/r/registry.json`
 - Item JSON: `https://coss.com/ui/r/{name}.json`
-- Local baseline: token baseline `04292fa`; frozen primitives `components/coss-stock` (registry snapshot); custom copy `components/ui`
+- Local baseline: token baseline `04292fa`; frozen primitives `apps/playground/components/coss-stock` (registry snapshot); custom copy `packages/ui/components/ui`
 - Customization record: `COSS-CUSTOMIZATION-LOG.md`
 
 The live registry is the source of truth. Changelog entries can miss later registry items.
@@ -22,7 +22,7 @@ The live registry is the source of truth. Changelog entries can miss later regis
 
 1. Read `COSS-CUSTOMIZATION-LOG.md`.
 2. Fetch the changelog and note every entry after the baseline date (`2026-06-15`) and after **Last upstream check**.
-3. Run `node scripts/audit-coss-upstream.mjs`. It diffs registry ui files against `components/coss-stock`, previews a three-way merge onto `components/ui`, and reports dependency blockers. It writes nothing.
+3. Run `node scripts/audit-coss-upstream.mjs`. It diffs registry ui files against `apps/playground/components/coss-stock`, previews a three-way merge onto `packages/ui/components/ui`, and reports dependency blockers. It writes nothing.
 4. Fetch `https://coss.com/ui/r/style.json` if the script reports token mismatches.
 5. Treat `@coss/chat` as opt-in. It is not a `components/ui` primitive.
 
@@ -32,14 +32,15 @@ Done when every changed, added, and removed registry ui file is classified, ever
 
 Keep these when merging:
 
-- App imports stay on `@/components/ui`. Do not retarget the shadcn `ui` alias.
-- Do not run `shadcn add @coss/<name>` or `@coss/ui` or `@coss/style`. Those write through `components.json` into `components/ui` and `app/globals.css`.
+- Playground and app imports stay on `brados-ui/<name>`. Do not retarget the shadcn `ui` alias.
+- Do not run `shadcn add @coss/<name>` or `@coss/ui` or `@coss/style`. Those write through `components.json` into `packages/ui/components/ui` and `packages/ui/styles.css`.
 - Refresh stock with `node scripts/refresh-coss-stock.mjs --from-registry`. Preview first with `--diff`. Apply to custom files only with `--apply`.
 - `--from-registry` copies `/ui/` files only. Composer libs, composer hooks, and Chat files need a separate copy.
 - Keep local visual diffs: Phosphor icons, overlay `bg-black/48` with no blur, field chrome, button/tabs/alert/badge/checkbox/radio/toast/switch/toggle restyles, custom tokens.
-- Keep public props aligned on `components/ui` and `components/coss-stock`.
+- Keep public props aligned on `packages/ui/components/ui` and `apps/playground/components/coss-stock`.
+- After adding a custom primitive, run `pnpm ui:rewrite-imports` so package files keep relative imports.
 - Do not change custom semantic tokens while refreshing components.
-- Do not update `app/coss-default-preset.css` unless stock tokens themselves changed.
+- Do not update `apps/playground/app/coss-default-preset.css` unless stock tokens themselves changed.
 
 Resolve conflicts by keeping the local hunk and porting the upstream behavior onto it. Typical pairs: Phosphor icon plus `rtl:rotate-180`, overlay scrim plus the iOS `supports-[-webkit-touch-callout:none]:absolute` class, field chrome plus upstream text/autofill/grid fixes.
 
@@ -84,4 +85,4 @@ Bump packages first, then refresh stock, then merge custom files.
 1. ...
 ```
 
-After a check, update **Last upstream check** in `COSS-CUSTOMIZATION-LOG.md`. After an import, also update the customization tables, `components/coss-stock`, and the frozen-original section.
+After a check, update **Last upstream check** in `COSS-CUSTOMIZATION-LOG.md`. After an import, also update the customization tables, `apps/playground/components/coss-stock`, and the frozen-original section.

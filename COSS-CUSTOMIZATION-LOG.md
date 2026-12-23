@@ -14,8 +14,8 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 | Area | Files changed | Notes |
 |------|---------------|-------|
-| Design tokens | `app/globals.css` | Linear indigo primary, Linear-like surfaces, blue info, 8px radius, font weight tokens |
-| Interaction | `app/globals.css` | Enabled clickable controls use `cursor: pointer`. Disabled controls use `not-allowed`. Text fields keep `cursor: text`. |
+| Design tokens | `packages/ui/styles.css` | Linear indigo primary, Linear-like surfaces, blue info, 8px radius, font weight tokens |
+| Interaction | `packages/ui/styles.css` | Enabled clickable controls use `cursor: pointer`. Disabled controls use `not-allowed`. Text fields keep `cursor: text`. |
 | Typography | `app/fonts.ts`, `app/layout.tsx`, `app/globals.css`, `app/coss-default-preset.css` | Custom: Source Sans 3, Source Serif 4, Fira Code, weights 424 / 600 / 720. COSS preset uses Cal Sans and Paper Mono (the faces coss.com ships) and weights 400 / 700. Serif stays Source Serif 4 in both presets. |
 | Dependencies | `package.json` | `@base-ui/react` `^1.10.0`. Calendar uses `@daypicker/react`. Custom primitives use `@phosphor-icons/react`. `lucide-react` stays for `components/coss-stock` only. |
 | UI primitives | `components/ui/button.tsx` | Custom variants. Height scale matches stock. Labels are `font-normal`. Filled hover and press darken in light and lighten in dark. |
@@ -35,9 +35,9 @@ Reference for every change made to the default COSS UI scaffold in this project.
 | Frozen original | `components/coss-stock/`, `scripts/refresh-coss-stock.mjs` | Stock primitives from the live `@coss` registry as of 2026-12-23, including `composer` and `segmented-control`. Token snapshot stays `04292fa`. App still imports `components/ui`. |
 | Composer support | `lib/composer-*.ts`, `hooks/use-composer-editor.ts` | Copied for the new Composer primitive. `--from-registry` copies `/ui/` files only. |
 | Colors page | `components/color-scale.tsx`, `components/palette-source.ts`, `components/theme-selector.tsx`, `lib/govos-palette.ts`, `app/globals.css`, `app/layout.tsx` | Header Linear / GovOS switch sets `data-palette` on `<html>`. Linear keeps indigo primary. GovOS remaps ramps and Custom semantics. Custom / COSS and light / dark stay separate. |
-| Template | `scripts/eject-playground.mjs` | `pnpm eject` strips the playground and leaves a blank starter. |
+| Monorepo | `packages/ui`, `apps/playground`, `apps/starter` | Playground stays the workshop. Apps import git-tagged `brados-ui` from `packages/ui`. `apps/starter` replaces clone-and-eject. |
 
-All other files under `components/ui/` match current `components/coss-stock` except `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field-chrome controls, the overlay backdrops, the icon-swapped primitives, and the clickable-cursor edits. Sibling import paths stay on `@/components/ui`.
+All other files under `packages/ui/components/ui/` match current `apps/playground/components/coss-stock` except `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field-chrome controls, the overlay backdrops, the icon-swapped primitives, and the clickable-cursor edits. Package files use relative imports. Consumers import `brados-ui/<name>`.
 
 ---
 
@@ -373,15 +373,15 @@ These were added for local development and do not change COSS primitives:
 
 | File | Purpose |
 |------|---------|
-| `app/coss-default-preset.css` | Snapshot of `04292fa` tokens; applied when `data-ui-preset="coss-default"`. Imported from `globals.css` so `--alpha()` compiles. |
-| `components/ui-preset-provider.tsx` | Custom / COSS preset toggle + `p` hotkey |
-| `components/theme-selector.tsx` | Linear/GovOS + light/dark + preset UI; Phosphor icons (`MoonIcon`, `SunIcon`, `PaletteIcon`) |
-| `app/page.tsx` | Overview canvas for the design system library |
-| `components/playground/playground-shell.tsx` | Library chrome: one-row toolbar, page titles in the canvas. `next.config.ts` hides the Next.js dev indicator. |
-| Example pages | `/sales-crm`, `/kanban`, `/workflow-editor`, `/todo`, `/sandbox/create-issue`. Sidebar **Examples** group. `pnpm eject` removes them with the playground. |
-| `components/playground/button-playground.tsx` | Button gallery and specimen follow the header Custom / COSS toggle. COSS renders `components/coss-stock/button`. Custom renders `components/ui/button`. |
-| `components/showcase/color-use.tsx` | Foundation page `/foundations/color-use` shows every component that uses color, with fills, status, and selected states side by side. |
-| `scripts/eject-playground.mjs` | Removes the playground and leaves a blank app starter. |
+| `apps/playground/app/coss-default-preset.css` | Snapshot of `04292fa` tokens; applied when `data-ui-preset="coss-default"`. Imported from playground `globals.css` so `--alpha()` compiles. |
+| `apps/playground/components/ui-preset-provider.tsx` | Custom / COSS preset toggle + `p` hotkey |
+| `apps/playground/components/theme-selector.tsx` | Linear/GovOS + light/dark + preset UI; Phosphor icons (`MoonIcon`, `SunIcon`, `PaletteIcon`) |
+| `packages/ui/components/theme-selector.tsx` | Starter Linear/GovOS + light/dark UI. No COSS preset switch. |
+| `apps/playground/app/page.tsx` | Overview canvas for the design system library |
+| `apps/playground/components/playground/playground-shell.tsx` | Library chrome: one-row toolbar, page titles in the canvas. `next.config.ts` hides the Next.js dev indicator. |
+| Example pages | `/sales-crm`, `/kanban`, `/workflow-editor`, `/todo`, `/sandbox/create-issue`. Sidebar **Examples** group. Copy `apps/starter` for a new app. |
+| `apps/playground/components/playground/button-playground.tsx` | Button gallery and specimen follow the header Custom / COSS toggle. COSS renders `coss-stock/button`. Custom renders `brados-ui/button`. |
+| `apps/playground/components/showcase/color-use.tsx` | Foundation page `/foundations/color-use` shows every component that uses color, with fills, status, and selected states side by side. |
 
 ---
 
@@ -391,22 +391,22 @@ Two copies, same public props.
 
 | Copy | Path | Import |
 |------|------|--------|
-| Custom (what the app uses) | `components/ui` | `@/components/ui/...` |
-| Original (frozen COSS) | `components/coss-stock` | `@/coss-stock/...` |
+| Custom (what apps use) | `packages/ui/components/ui` | `brados-ui/<name>` |
+| Original (frozen COSS) | `apps/playground/components/coss-stock` | `@/coss-stock/...` |
 
-`tsconfig.json` maps `@/coss-stock/*` to `./components/coss-stock/*`. `@/*` is unchanged. Do not retarget the shadcn `ui` alias.
+Playground `tsconfig.json` maps `@/coss-stock/*` to `./components/coss-stock/*`. Package files use relative imports. Do not retarget the shadcn `ui` alias.
 
-`components/coss-stock` is the live `@coss` registry snapshot imported on 2026-12-23, with sibling imports rewritten from `@/components/ui/` and `@/registry/default/ui/` to `@/coss-stock/`. Original scaffold commit `04292fa` remains the token baseline. Stock button variants, Lucide icons, and current registry behavior stay in that folder. Custom button variants and Phosphor swaps stay in `components/ui`.
+`apps/playground/components/coss-stock` is the live `@coss` registry snapshot imported on 2026-12-23, with sibling imports rewritten from `@/components/ui/` and `@/registry/default/ui/` to `@/coss-stock/`. Original scaffold commit `04292fa` remains the token baseline. Stock button variants, Lucide icons, and current registry behavior stay in that folder. Custom button variants and Phosphor swaps stay in `packages/ui`.
 
 Button comparison is the component page (`/components/button`), not a second column. The header Custom / COSS toggle (and `p`) swaps tokens for the page and swaps the button implementation in the gallery and specimen. COSS shows the stock button (no `primary-outline`, scaffold heights, Lucide loader and example icons). Custom shows the local button. Other component pages still render the custom primitives only.
 
 ### Prop rule
 
-Do not add, remove, or change public props on either copy as part of a refresh. A future COSS release may change props; that upstream change is applied to both copies so they stay aligned. Keep local visual diffs: `primary-outline`, restyled `destructive-outline`, overlay backdrops without `backdrop-blur-sm`, Phosphor icon imports, field chrome, and the semantic token values in `app/globals.css`. Do not port the 100–1000 color scale. Do not change semantic token values while refreshing components.
+Do not add, remove, or change public props on either copy as part of a refresh. A future COSS release may change props; that upstream change is applied to both copies so they stay aligned. Keep local visual diffs: `primary-outline`, restyled `destructive-outline`, overlay backdrops without `backdrop-blur-sm`, Phosphor icon imports, field chrome, and the semantic token values in `packages/ui/styles.css`. Do not port the 100–1000 color scale. Do not change semantic token values while refreshing components.
 
 ### Refresh command
 
-`node scripts/refresh-coss-stock.mjs` (`pnpm coss-stock:refresh`). It replaces `components/coss-stock` only. It rewrites `@/components/ui/` and `@/registry/default/ui/` to `@/coss-stock/`, and `@/registry/default/hooks/` plus `@/registry/default/lib/` to the shared `@/hooks/` and `@/lib/` aliases. It does not run the shadcn CLI and does not overwrite `components/ui`.
+`node scripts/refresh-coss-stock.mjs` (`pnpm coss-stock:refresh`). It replaces `apps/playground/components/coss-stock` only. It rewrites `@/components/ui/` and `@/registry/default/ui/` to `@/coss-stock/`, and `@/registry/default/hooks/` plus `@/registry/default/lib/` to the shared `@/hooks/` and `@/lib/` aliases. It does not run the shadcn CLI and does not overwrite `packages/ui/components/ui`.
 
 ```bash
 # Preview old stock vs new stock. Exit 1 means they differ. Nothing is written.
@@ -423,11 +423,11 @@ node scripts/refresh-coss-stock.mjs --from-dir /tmp/coss-next
 # Replace the frozen original from the live @coss registry (https://coss.com/ui/r/{name}.json).
 node scripts/refresh-coss-stock.mjs --from-registry
 
-# Same as a replace, then three-way-merge that old→new stock delta onto components/ui.
+# Same as a replace, then three-way-merge that old→new stock delta onto packages/ui/components/ui.
 node scripts/refresh-coss-stock.mjs --from-registry --apply
 ```
 
-`--from-dir` and `--from-registry` are the registry paths. `shadcn add @coss/<name>` writes through the `ui` alias into `components/ui`. Do not use it to refresh stock.
+`--from-dir` and `--from-registry` are the registry paths. `shadcn add @coss/<name>` writes through the `ui` alias into `packages/ui/components/ui`. Do not use it to refresh stock.
 
 Read-only upstream check: `node scripts/audit-coss-upstream.mjs` (`pnpm coss:audit`). Follow `.agents/skills/coss-upstream-audit/SKILL.md`. `--from-registry` copies `/ui/` files only; Composer libs, Composer hooks, and Chat files are outside that copy.
 
@@ -436,10 +436,10 @@ Read-only upstream check: `node scripts/audit-coss-upstream.mjs` (`pnpm coss:aud
 `--apply` snapshots the current `components/coss-stock` as the merge base, writes the new stock, then runs `git merge-file` for each primitive:
 
 - base: previous stock (`@/coss-stock` imports)
-- ours: `components/ui/<file>`
+- ours: `packages/ui/components/ui/<file>`
 - theirs: new stock (`@/coss-stock` imports)
 
-Lines that changed only locally (heights, variants, Phosphor imports) stay, because base and theirs still agree. Lines that changed only upstream are taken. Overlapping edits leave conflict markers. Custom-only files are left alone. Upstream files that disappeared are reported and not deleted from `components/ui`. A new upstream file is added under `components/ui` with imports rewritten back to `@/components/ui/`.
+Lines that changed only locally (heights, variants, Phosphor imports) stay, because base and theirs still agree. Lines that changed only upstream are taken. Overlapping edits leave conflict markers. Custom-only files are left alone. Upstream files that disappeared are reported and not deleted from `packages/ui/components/ui`. A new upstream file is added under `packages/ui/components/ui` with imports rewritten to relative package paths.
 
 After `--apply`, review conflicts before keeping them. Keep the local visual hunks. Keep public props identical on both copies. Re-run `--diff` only before the replace; once stock has been replaced, a second `--apply` with the same source is a no-op.
 
@@ -447,60 +447,65 @@ After `--apply`, review conflicts before keeping them. Keep the local visual hun
 
 ### Tokens only (runtime)
 
-Use the **COSS** preset in the header toggle, or press `p`. This applies `app/coss-default-preset.css` (imported from `globals.css`) without editing files.
+Use the **COSS** preset in the playground header toggle, or press `p`. This applies `apps/playground/app/coss-default-preset.css` (imported from playground `globals.css`) without editing files.
 
 ### Tokens (permanent revert)
 
 ```bash
-git show 04292fa:app/globals.css > app/globals.css
+git show 04292fa:app/globals.css > packages/ui/styles.css
 ```
 
-Then remove the `:not([data-ui-preset="coss-default"])` selectors and shared `:root { --radius }` block if you also remove the preset system.
+Then strip Tailwind boot and the COSS preset import from `packages/ui/styles.css`. Keep playground `globals.css` as the app stylesheet. Remove the `:not([data-ui-preset="coss-default"])` selectors and shared `:root { --radius }` block if you also remove the preset system.
 
 ### Button component
 
 ```bash
-git show 04292fa:components/ui/button.tsx > components/ui/button.tsx
+git show 04292fa:components/ui/button.tsx > packages/ui/components/ui/button.tsx
+pnpm ui:rewrite-imports
 ```
 
 ### Tabs component
 
 ```bash
-git show 04292fa:components/ui/tabs.tsx > components/ui/tabs.tsx
+git show 04292fa:components/ui/tabs.tsx > packages/ui/components/ui/tabs.tsx
+pnpm ui:rewrite-imports
 ```
 
 ### Alert component
 
 ```bash
-git show 04292fa:components/ui/alert.tsx > components/ui/alert.tsx
+git show 04292fa:components/ui/alert.tsx > packages/ui/components/ui/alert.tsx
+pnpm ui:rewrite-imports
 ```
 
 ### Layout / typography
 
 ```bash
-git show 04292fa:app/layout.tsx > app/layout.tsx
-rm -f app/fonts.ts
+git show 04292fa:app/layout.tsx > apps/playground/app/layout.tsx
+rm -f apps/playground/app/fonts.ts
 # Restore Inter + Geist Mono imports; remove Source Sans 3 / Source Serif 4 / Fira Code
 ```
 
-Revert font weight tokens and `--font-heading` alias in `app/globals.css` manually or from git.
+Revert font weight tokens and `--font-heading` alias in `packages/ui/styles.css` manually or from git.
 
 ### Icons (per primitive)
 
 ```bash
-git show 04292fa:components/ui/<name>.tsx > components/ui/<name>.tsx
-npm install lucide-react
-npm uninstall @phosphor-icons/react
+git show 04292fa:components/ui/<name>.tsx > packages/ui/components/ui/<name>.tsx
+pnpm ui:rewrite-imports
+pnpm --filter playground add lucide-react
+pnpm --filter brados-ui remove @phosphor-icons/react
 ```
 
 ### Full scaffold restore (tokens + button + tabs + layout + icons)
 
 ```bash
-git show 04292fa:app/globals.css > app/globals.css
-git show 04292fa:components/ui/button.tsx > components/ui/button.tsx
-git show 04292fa:components/ui/tabs.tsx > components/ui/tabs.tsx
-git show 04292fa:components/ui/alert.tsx > components/ui/alert.tsx
-git show 04292fa:app/layout.tsx > app/layout.tsx
+git show 04292fa:app/globals.css > packages/ui/styles.css
+git show 04292fa:components/ui/button.tsx > packages/ui/components/ui/button.tsx
+git show 04292fa:components/ui/tabs.tsx > packages/ui/components/ui/tabs.tsx
+git show 04292fa:components/ui/alert.tsx > packages/ui/components/ui/alert.tsx
+git show 04292fa:app/layout.tsx > apps/playground/app/layout.tsx
+pnpm ui:rewrite-imports
 ```
 
 ---
@@ -510,11 +515,11 @@ git show 04292fa:app/layout.tsx > app/layout.tsx
 When something looks wrong compared to stock COSS:
 
 1. **Toggle COSS preset** — if it fixes the issue, a token in the tables above is the cause.
-2. **COSS preset missing borders/washes** — inspect computed `--border` / `--input` / `--muted` on `<html>`. If they are empty or still `--alpha(...)`, the snapshot is not going through Tailwind. Keep `@import "./coss-default-preset.css"` in `globals.css` after `@import "tailwindcss"`.
+2. **COSS preset missing borders/washes** — inspect computed `--border` / `--input` / `--muted` on `<html>`. If they are empty or still `--alpha(...)`, the snapshot is not going through Tailwind. Keep `@import "./coss-default-preset.css"` in playground `globals.css` after `@import "tailwindcss"` and the package stylesheet.
 3. **Check button variants** — `primary-outline` and customized `destructive-outline` only exist in your `button.tsx`.
 4. **Check page background** — custom light `--background` is white; dark `--background` is `#08090A`. Cards are white in light and `#0F1011` in dark. Sidebar and header are `#F8F8F8` in light and `#0F1011` in dark. Popover is white in light and `#191A1B` in dark. Scaffold page is white (light) or a mix of `neutral-950` (dark), and its sidebar stays on `neutral-50` / a `neutral-950` mix.
 5. **Check input/muted opacity** — custom light input is 12% black; dark `--input` fill stays `#23252A`. Dark control borders use `--input-border` `#2A2C32`. `--border` stays `#23252A`. Muted stays 8%. Scaffold uses 10% / 4% (light) and 8% / 4% (dark).
-6. **Confirm primitive** — compare `components/ui/<name>.tsx` with `components/coss-stock/<name>.tsx`. Expect local diffs in `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field chrome files, overlay backdrops, and the icon-swapped files. `git diff 04292fa -- components/ui/` now also includes the 2026-12-23 upstream import.
+6. **Confirm primitive** — compare `packages/ui/components/ui/<name>.tsx` with `apps/playground/components/coss-stock/<name>.tsx`. Expect local diffs in `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field chrome files, overlay backdrops, and the icon-swapped files.
 7. **Control heights** — desktop `lg` is 36px and Button `xl` is 40px, matching stock. Use `/foundations/sizes` to verify.
 8. **Icon appearance** — Phosphor stroke/style differs from Lucide; not a token issue.
 9. **Fonts** — custom preset uses Source Sans 3, Source Serif 4, Fira Code, and weights 424 / 600 / 720. COSS preset uses Cal Sans, Paper Mono, and weights 400 / 700. Serif stays Source Serif 4 when the preset is COSS.
@@ -525,7 +530,7 @@ When something looks wrong compared to stock COSS:
 
 ```bash
 git diff 04292fa -- app/globals.css app/layout.tsx
-diff -ru components/coss-stock components/ui
+diff -ru apps/playground/components/coss-stock packages/ui/components/ui
 ```
 
-Token baseline commit: `04292fa`. Stock primitives: live registry snapshot in `components/coss-stock`.
+Token baseline commit: `04292fa`. Stock primitives: live registry snapshot in `apps/playground/components/coss-stock`. Custom tokens live in `packages/ui/styles.css`.

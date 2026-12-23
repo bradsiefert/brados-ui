@@ -1,6 +1,6 @@
 [build]
-  command = "npm run build"
-  publish = ".next"
+  command = "pnpm --filter playground build"
+  publish = "apps/playground/.next"
 
 [build.environment]
   NODE_VERSION = "24.22.1"

@@ -2,8 +2,8 @@
 /**
  * Read-only COSS upstream audit.
  *
- * Diffs the live @coss registry against components/coss-stock, then
- * three-way-merges that delta onto components/ui in temp files.
+ * Diffs the live @coss registry against apps/playground/components/coss-stock, then
+ * three-way-merges that delta onto packages/ui/components/ui in temp files.
  * Writes nothing in the repo.
  *
  *   node scripts/audit-coss-upstream.mjs
@@ -16,8 +16,8 @@ import os from "node:os"
 import path from "node:path"
 
 const root = process.cwd()
-const stockDir = path.join(root, "components", "coss-stock")
-const customDir = path.join(root, "components", "ui")
+const stockDir = path.join(root, "apps", "playground", "components", "coss-stock")
+const customDir = path.join(root, "packages", "ui", "components", "ui")
 const registryIndexUrl = "https://coss.com/ui/r/registry.json"
 const jsonMode = process.argv.includes("--json")
 
@@ -35,7 +35,12 @@ function rewriteToStock(source) {
 }
 
 function rewriteCustomImportsToStock(source) {
-  return source.replaceAll("@/components/ui/", "@/coss-stock/")
+  return source
+    .replaceAll("../../lib/", "@/lib/")
+    .replaceAll("../../hooks/", "@/hooks/")
+    .replaceAll(/from "\.\/([^"]+)"/g, 'from "@/coss-stock/$1"')
+    .replaceAll(/from '\.\/([^']+)'/g, "from '@/coss-stock/$1'")
+    .replaceAll("@/components/ui/", "@/coss-stock/")
 }
 
 function uiRelative(filePath) {
@@ -141,22 +146,73 @@ function mergePreview(customSource, baseSource, nextSource) {
   return { status: "clean", conflicts: 0 }
 }
 
+function findInstalledPackage(name) {
+  for (const base of [
+    path.join(root, "packages", "ui", "node_modules"),
+    path.join(root, "apps", "playground", "node_modules"),
+    path.join(root, "node_modules"),
+  ]) {
+    const pkgPath = path.join(base, name, "package.json")
+    if (fs.existsSync(pkgPath)) {
+      return path.join(base, name)
+    }
+  }
+  return null
+}
+
 function installedVersion(name) {
-  const pkgPath = path.join(root, "node_modules", name, "package.json")
-  if (!fs.existsSync(pkgPath)) {
+  const dir = findInstalledPackage(name)
+  if (!dir) {
     return null
   }
-  return JSON.parse(fs.readFileSync(pkgPath, "utf8")).version ?? null
+  return JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8")).version ?? null
+}
+
+function readPackageJson(relativePath) {
+  const pkgPath = path.join(root, relativePath)
+  if (!fs.existsSync(pkgPath)) {
+    return {}
+  }
+  return JSON.parse(fs.readFileSync(pkgPath, "utf8"))
 }
 
 function declaredRange(name) {
-  const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
-  return pkg.dependencies?.[name] ?? pkg.devDependencies?.[name] ?? null
+  for (const relativePath of [
+    "packages/ui/package.json",
+    "apps/playground/package.json",
+    "package.json",
+  ]) {
+    const pkg = readPackageJson(relativePath)
+    const range =
+      pkg.dependencies?.[name] ??
+      pkg.devDependencies?.[name] ??
+      pkg.peerDependencies?.[name]
+    if (range) {
+      return range
+    }
+  }
+  return null
+}
+
+function packageRootName(specifier) {
+  return specifier.startsWith("@")
+    ? specifier.split("/").slice(0, 2).join("/")
+    : specifier.split("/")[0]
+}
+
+function installedSpecifierDir(specifier) {
+  const pkgName = packageRootName(specifier)
+  const pkgDir = findInstalledPackage(pkgName)
+  if (!pkgDir) {
+    return null
+  }
+  const subpath = specifier.slice(pkgName.length).replace(/^\//, "")
+  return subpath ? path.join(pkgDir, subpath) : pkgDir
 }
 
 function packageContains(specifier, exportName) {
-  const dir = path.join(root, "node_modules", specifier)
-  if (!fs.existsSync(dir)) {
+  const dir = installedSpecifierDir(specifier)
+  if (!dir || !fs.existsSync(dir)) {
     return false
   }
   const pattern = new RegExp(`\\b${exportName}\\b`)
@@ -185,8 +241,9 @@ function packageContains(specifier, exportName) {
 }
 
 function hasExactExport(specifier, exportName) {
-  const dts = path.join(root, "node_modules", specifier, "index.d.ts")
-  if (!fs.existsSync(dts)) {
+  const dir = installedSpecifierDir(specifier)
+  const dts = dir ? path.join(dir, "index.d.ts") : ""
+  if (!dts || !fs.existsSync(dts)) {
     return false
   }
   const source = fs.readFileSync(dts, "utf8")
@@ -445,7 +502,7 @@ async function main() {
     console.log(`  ${item.name}  +${item.added} -${item.removed}`)
   }
   console.log("")
-  console.log("Merge preview onto components/ui (imports normalized):")
+  console.log("Merge preview onto packages/ui/components/ui (imports normalized):")
   for (const item of merges) {
     const conflict =
       item.status === "conflict" ? ` (${item.conflicts} conflict hunk(s))` : ""

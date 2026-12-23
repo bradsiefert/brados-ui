@@ -20,8 +20,8 @@ import os from "node:os"
 import path from "node:path"
 
 const root = process.cwd()
-const stockDir = path.join(root, "components", "coss-stock")
-const customDir = path.join(root, "components", "ui")
+const stockDir = path.join(root, "apps", "playground", "components", "coss-stock")
+const customDir = path.join(root, "packages", "ui", "components", "ui")
 const defaultRef = "04292fa"
 
 function fail(message) {
@@ -111,7 +111,18 @@ function rewriteToStock(source) {
 }
 
 function rewriteToCustom(source) {
-  return source.replaceAll("@/coss-stock/", "@/components/ui/")
+  return source
+    .replaceAll("@/coss-stock/", "./")
+    .replaceAll("@/lib/", "../../lib/")
+    .replaceAll("@/hooks/", "../../hooks/")
+}
+
+function rewriteCustomImportsToStock(source) {
+  return source
+    .replaceAll("../../lib/", "@/lib/")
+    .replaceAll("../../hooks/", "@/hooks/")
+    .replaceAll(/from "\.\/([^"]+)"/g, 'from "@/coss-stock/$1"')
+    .replaceAll(/from '\.\/([^']+)'/g, "from '@/coss-stock/$1'")
 }
 
 function runGit(args, options = {}) {
@@ -380,7 +391,7 @@ function applyDelta(baseFiles, nextFiles) {
     if (baseSource === undefined) {
       created.push(relative)
       const current = fs.readFileSync(customPath, "utf8")
-      if (current !== rewriteToCustom(nextSource)) {
+      if (rewriteCustomImportsToStock(current) !== nextSource) {
         conflicts.push(relative)
         fs.writeFileSync(
           customPath,
@@ -400,6 +411,8 @@ function applyDelta(baseFiles, nextFiles) {
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "coss-merge-"))
     const basePath = path.join(tempDir, "base")
     const nextPath = path.join(tempDir, "next")
+    const current = fs.readFileSync(customPath, "utf8")
+    fs.writeFileSync(customPath, rewriteCustomImportsToStock(current))
     fs.writeFileSync(basePath, baseSource)
     fs.writeFileSync(nextPath, nextSource)
 
@@ -434,6 +447,8 @@ function applyDelta(baseFiles, nextFiles) {
         fail(error instanceof Error ? error.message : String(error))
       }
     } finally {
+      const mergedSource = fs.readFileSync(customPath, "utf8")
+      fs.writeFileSync(customPath, rewriteToCustom(mergedSource))
       fs.rmSync(tempDir, { recursive: true, force: true })
     }
   }
