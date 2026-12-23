@@ -629,7 +629,7 @@ export function ColorUse(): React.ReactElement {
         <Sample title="Command" roles="highlighted item accent">
           <div className="overflow-hidden rounded-lg border">
             <Command items={fruits}>
-              <CommandInput placeholder="Search" />
+              <CommandInput autoFocus={false} placeholder="Search" />
               <CommandEmpty>No fruit.</CommandEmpty>
               <CommandList>
                 {(fruit: Fruit) => (
@@ -773,7 +773,9 @@ export function ColorUse(): React.ReactElement {
           </div>
         </Sample>
         <Sample title="Kbd" roles="muted fill and text">
-          <Kbd>⌘K</Kbd>
+          <div>
+            <Kbd>⌘K</Kbd>
+          </div>
         </Sample>
         <Sample title="Breadcrumb" roles="muted link, foreground page">
           <Breadcrumb>
