@@ -100,9 +100,11 @@ export function AppHotkeys(): React.ReactElement {
 
   return (
     <Popover>
-      <PopoverTrigger render={<Button type="button" variant="outline" />}>
+      <PopoverTrigger
+        render={<Button aria-label="Shortcuts" type="button" variant="outline" />}
+      >
         <KeyboardIcon aria-hidden="true" />
-        Shortcuts
+        <span className="max-md:hidden">Shortcuts</span>
       </PopoverTrigger>
       <PopoverPopup align="end" className="w-72">
         <PopoverTitle className="text-sm">Shortcuts</PopoverTitle>

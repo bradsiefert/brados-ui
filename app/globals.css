@@ -818,6 +818,84 @@ html.dark[data-palette="govos"] [data-ui-preset="custom"] {
     @apply font-sans;
     scroll-behavior: smooth;
     }
+  :where(
+    a[href],
+    area[href],
+    button:not(:disabled),
+    input:where(
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="image"],
+      [type="color"],
+      [type="range"]
+    ):not(:disabled),
+    select:not(:disabled),
+    summary,
+    label,
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="option"],
+    [role="checkbox"],
+    [role="switch"],
+    [role="radio"],
+    [role="combobox"]:not(input):not(textarea),
+    [role="treeitem"]
+  ):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) {
+    cursor: pointer;
+  }
+  :where(
+    button,
+    input,
+    select,
+    textarea,
+    label,
+    summary,
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="option"],
+    [role="checkbox"],
+    [role="switch"],
+    [role="radio"],
+    [role="combobox"],
+    [role="treeitem"]
+  ):is(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: not-allowed;
+  }
+  :where(
+    input:not([type]),
+    input:where(
+      [type="text"],
+      [type="search"],
+      [type="email"],
+      [type="password"],
+      [type="tel"],
+      [type="url"],
+      [type="number"],
+      [type="date"],
+      [type="datetime-local"],
+      [type="month"],
+      [type="time"],
+      [type="week"]
+    ),
+    textarea
+  ):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) {
+    cursor: text;
+  }
+  ::file-selector-button {
+    cursor: pointer;
+  }
 }
 
 body {

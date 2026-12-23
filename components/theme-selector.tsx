@@ -33,13 +33,13 @@ export function ThemeSelector() {
     return (
       <>
         <PaletteHotkey />
-        <div aria-hidden className="h-9 w-[28rem] shrink-0" />
+        <div aria-hidden className="h-8 w-44 shrink-0 md:h-9 md:w-[28rem]" />
       </>
     )
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2">
+    <div className="flex flex-nowrap items-center justify-end gap-2">
       <PaletteHotkey />
       <ToggleGroup
         aria-label="Palette"
@@ -71,7 +71,7 @@ export function ThemeSelector() {
       >
         <ToggleGroupItem value="custom" aria-label="Custom theme preset">
           <PaletteIcon aria-hidden="true" />
-          Custom
+          <span className="max-md:hidden">Custom</span>
         </ToggleGroupItem>
         <ToggleGroupItem value="coss-default" aria-label="COSS default preset">
           COSS
@@ -89,11 +89,11 @@ export function ThemeSelector() {
       >
         <ToggleGroupItem value="light" aria-label="Light mode">
           <SunIcon aria-hidden="true" />
-          Light
+          <span className="max-md:hidden">Light</span>
         </ToggleGroupItem>
         <ToggleGroupItem value="dark" aria-label="Dark mode">
           <MoonIcon aria-hidden="true" />
-          Dark
+          <span className="max-md:hidden">Dark</span>
         </ToggleGroupItem>
       </ToggleGroup>
     </div>

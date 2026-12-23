@@ -12,15 +12,15 @@ This project customizes COSS UI on top of the stock scaffold. Act as the **custo
 | Resource | Purpose |
 |----------|---------|
 | [COSS-CUSTOMIZATION-LOG.md](COSS-CUSTOMIZATION-LOG.md) | Human-readable log of all token + component diffs |
-| Git commit `04292fa` | Stock COSS baseline (`feat: initial commit`, post `npx shadcn init @coss/style`) |
+| Git commit `04292fa` | Original token/scaffold baseline (`feat: initial commit`, post `npx shadcn init @coss/style`) |
 | [app/coss-default-preset.css](app/coss-default-preset.css) | Runtime snapshot of `04292fa` tokens |
 | [app/globals.css](app/globals.css) | Custom tokens (`:root:not([data-ui-preset="coss-default"])`, `[data-ui-preset="custom"]`) |
-| [components/coss-stock](components/coss-stock) | Frozen COSS primitives (`@/coss-stock/*`). Refresh with `scripts/refresh-coss-stock.mjs`. |
+| [components/coss-stock](components/coss-stock) | Stock COSS primitives (`@/coss-stock/*`), last refreshed from the live registry on 2026-12-23. Refresh with `scripts/refresh-coss-stock.mjs`. |
 | [scripts/audit-coss-upstream.mjs](scripts/audit-coss-upstream.mjs) | Read-only registry diff + merge preview. Skill: `.agents/skills/coss-upstream-audit/SKILL.md`. |
 
 ## What is customized (today)
 
-**Tokens (`app/globals.css`):** Linear palette is the default: indigo primary `#5E6AD2` light / indigo-600 lightness with 116% chroma dark, muted destructive red, white / Linear carbon surfaces, cool ink, hairline borders, 8px radius, blue info. Dark control borders use `--input-border` `#2A2C32`; `--input` fill stays `#23252A`. GovOS (`data-palette="govos"`) remaps ramps and Custom semantics to GovOS blue primary, GovOS neutrals, and GovOS status colors. New outline tokens, sans default font (was mono on `<html>`).
+**Tokens (`app/globals.css`):** Linear palette is the default: indigo primary `#5E6AD2` light / indigo-600 lightness with 116% chroma dark, muted destructive red, white / Linear carbon surfaces, cool ink, hairline borders, 8px radius, blue info. Dark control borders use `--input-border` `#2A2C32`; `--input` fill stays `#23252A`. GovOS (`data-palette="govos"`) remaps ramps and Custom semantics to GovOS blue primary, GovOS neutrals, and GovOS status colors. New outline tokens, sans default font (was mono on `<html>`). `@layer base` sets pointer cursors on enabled clickable controls and `not-allowed` on disabled ones. Text fields keep the text cursor.
 
 **Components:**
 - [components/ui/button.tsx](components/ui/button.tsx) — `primary-outline`, restyled `destructive-outline`, flatter buttons in dark mode, `font-normal` labels. Hover/press darkens filled buttons in light and lightens them in dark.
@@ -33,8 +33,9 @@ This project customizes COSS UI on top of the stock scaffold. Act as the **custo
 - [components/ui/switch.tsx](components/ui/switch.tsx) — light off track is `neutral-300`.
 - [components/ui/toggle.tsx](components/ui/toggle.tsx) — pressed state matches `primary-outline` tabs.
 - [components/ui/toggle-group.tsx](components/ui/toggle-group.tsx) — pressed outline items keep a dividing border against neighbors.
+- Clickable cursors — checkbox, radio, switch, select, labels, menus, sidebar, calendar, and related controls use `cursor-pointer`. Menu-like items no longer use stock `cursor-default`.
 
-**All other `components/ui/*` primitives** match the scaffold unless the log says otherwise. Height scale is stock again (`lg` 36, Button `xl` 40).
+**All other `components/ui/*` primitives** match current `components/coss-stock` unless the log says otherwise. Height scale is stock again (`lg` 36, Button `xl` 40).
 
 ## Preset system
 
@@ -50,7 +51,7 @@ This project customizes COSS UI on top of the stock scaffold. Act as the **custo
 When the user changes theme tokens, COSS primitives, or asks about stock vs custom behavior:
 
 1. **Read** `COSS-CUSTOMIZATION-LOG.md` first.
-2. **Diff** against baseline: `git diff 04292fa -- app/globals.css app/layout.tsx components/ui/`
+2. **Diff** tokens against `04292fa`. Compare primitives with `components/coss-stock`, not only `git diff 04292fa -- components/ui/`.
 3. **Update the log** if tokens or `components/ui/*` changed — tables, new tokens, restore commands.
 4. **Update** `app/coss-default-preset.css` only if the stock baseline definition changes (not when adding custom tokens).
 5. **Prefer** updating custom tokens in `globals.css` under `:root:not([data-ui-preset="coss-default"]), [data-ui-preset="custom"]` (and the matching `.dark` selectors). Do not put custom values in `coss-default-preset.css`. Add the same declaration to both selectors.
@@ -65,11 +66,8 @@ When the user changes theme tokens, COSS primitives, or asks about stock vs cust
 # Stock tokens
 git show 04292fa:app/globals.css
 
-# Stock button
-git show 04292fa:components/ui/button.tsx
-
-# Stock tabs
-git show 04292fa:components/ui/tabs.tsx
+# Stock button / tabs
+# Use components/coss-stock after the 2026-12-23 registry import.
 
 # Runtime compare
 # Use COSS preset toggle in the app

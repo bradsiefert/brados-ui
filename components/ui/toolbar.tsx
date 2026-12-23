@@ -26,7 +26,7 @@ export function ToolbarButton({
 }: ToolbarPrimitive.Button.Props): React.ReactElement {
   return (
     <ToolbarPrimitive.Button
-      className={cn(className)}
+      className={cn("cursor-pointer", className)}
       data-slot="toolbar-button"
       {...props}
     />

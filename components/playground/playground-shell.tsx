@@ -11,19 +11,9 @@ const PersistentShellContext = createContext(false)
 
 function ShellHeader(): ReactNode {
   return (
-    <header className="sticky top-0 z-20 flex shrink-0 flex-wrap items-center justify-between gap-4 border-b bg-header px-4 py-3 md:px-6">
-      <div className="flex items-center gap-3">
-        <SidebarTrigger />
-        <div>
-          <h1 className="font-heading text-xl font-semibold tracking-tight">
-            brados-ui
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Starter template — components and color
-          </p>
-        </div>
-      </div>
-      <div className="flex flex-nowrap items-center justify-end gap-2">
+    <header className="sticky top-0 z-20 flex min-h-12 shrink-0 items-center justify-between gap-2 border-b bg-header px-4 py-2">
+      <SidebarTrigger />
+      <div className="flex min-w-0 items-center justify-end gap-2">
         <AppHotkeys />
         <ThemeSelector />
       </div>
@@ -103,10 +93,14 @@ export function CanvasIntro({
   children?: React.ReactNode
 }): React.ReactElement {
   return (
-    <div className="flex flex-col gap-4 border-b bg-sidebar px-4 py-4 md:px-6">
-      <div className="space-y-1">
-        <h2 className="font-heading text-2xl font-semibold tracking-tight">{title}</h2>
-        <p className="max-w-2xl text-muted-foreground text-sm">{description}</p>
+    <div className="flex flex-col gap-4 border-b px-4 py-6 md:px-6">
+      <div className="space-y-1.5">
+        <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance">
+          {title}
+        </h1>
+        <p className="max-w-2xl text-pretty text-muted-foreground text-sm leading-6">
+          {description}
+        </p>
       </div>
       {children}
     </div>

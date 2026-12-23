@@ -16,7 +16,7 @@ export function CollapsibleTrigger({
 }: CollapsiblePrimitive.Trigger.Props): React.ReactElement {
   return (
     <CollapsiblePrimitive.Trigger
-      className={className}
+      className={cn("cursor-pointer", className)}
       data-slot="collapsible-trigger"
       {...props}
     />

@@ -586,7 +586,7 @@ function Canvas({
           const running = node.id === runningId
           return (
             <button
-              className="absolute flex w-[280px] flex-col gap-1 rounded-xl border bg-card p-3 text-start shadow-xs/5 focus-visible:ring-2 focus-visible:ring-ring data-[running=true]:ring-2 data-[running=true]:ring-primary data-[selected=true]:border-primary"
+              className="absolute flex w-[280px] cursor-pointer flex-col gap-1 rounded-xl border bg-card p-3 text-start shadow-xs/5 focus-visible:ring-2 focus-visible:ring-ring data-[running=true]:ring-2 data-[running=true]:ring-primary data-[selected=true]:border-primary"
               data-running={running}
               data-selected={selected}
               key={node.id}

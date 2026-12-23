@@ -1237,7 +1237,7 @@ function NotificationsMenu({
             visible.map((item) => (
               <li key={item.id}>
                 <button
-                  className="flex w-full flex-col gap-1 px-3 py-2 text-start text-sm focus-visible:bg-accent focus-visible:outline-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent"
+                  className="flex w-full cursor-pointer flex-col gap-1 px-3 py-2 text-start text-sm focus-visible:bg-accent focus-visible:outline-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent"
                   onClick={() => {
                     onChange(
                       items.map((current) =>

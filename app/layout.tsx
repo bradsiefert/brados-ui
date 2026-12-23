@@ -1,4 +1,5 @@
 import "./globals.css"
+import type { Metadata } from "next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { UiPresetProvider } from "@/components/ui-preset-provider"
 import { AnchoredToastProvider, ToastProvider } from "@/components/ui/toast"
@@ -10,6 +11,14 @@ import {
   sourceSerif,
 } from "@/app/fonts"
 import { cn } from "@/lib/utils"
+
+export const metadata: Metadata = {
+  title: {
+    default: "brados-ui",
+    template: "%s · brados-ui",
+  },
+  description: "Design system for tokens, foundations, and components.",
+}
 
 export default function RootLayout({
   children,

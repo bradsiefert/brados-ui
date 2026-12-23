@@ -4,9 +4,9 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 **Baseline:** git commit `04292fa` (`feat: initial commit`) — state after `npx shadcn init @coss/style`.
 
-**Last reviewed:** 2026-12-23 (darker invalid fill, darker light outline text, medium outline tab and toggle labels).
+**Last reviewed:** 2026-12-23 (clickable cursors; imported live `@coss` registry primitives; kept local restyles).
 
-**Last upstream check:** 2026-12-23. Live `@coss` registry differs from `components/coss-stock`. See `.agents/skills/coss-upstream-audit/SKILL.md`. Not imported.
+**Last upstream check:** 2026-12-23. Live `@coss` registry imported into `components/coss-stock` and merged onto `components/ui`. See `.agents/skills/coss-upstream-audit/SKILL.md`. Chat was not installed.
 
 ---
 
@@ -15,26 +15,29 @@ Reference for every change made to the default COSS UI scaffold in this project.
 | Area | Files changed | Notes |
 |------|---------------|-------|
 | Design tokens | `app/globals.css` | Linear indigo primary, Linear-like surfaces, blue info, 8px radius, font weight tokens |
+| Interaction | `app/globals.css` | Enabled clickable controls use `cursor: pointer`. Disabled controls use `not-allowed`. Text fields keep `cursor: text`. |
 | Typography | `app/fonts.ts`, `app/layout.tsx`, `app/globals.css`, `app/coss-default-preset.css` | Custom: Source Sans 3, Source Serif 4, Fira Code, weights 424 / 600 / 720. COSS preset uses Cal Sans and Paper Mono (the faces coss.com ships) and weights 400 / 700. Serif stays Source Serif 4 in both presets. |
-| Dependencies | `package.json` | Custom primitives use `@phosphor-icons/react`. `lucide-react` is installed again for `components/coss-stock` only. |
+| Dependencies | `package.json` | `@base-ui/react` `^1.10.0`. Calendar uses `@daypicker/react`. Custom primitives use `@phosphor-icons/react`. `lucide-react` stays for `components/coss-stock` only. |
 | UI primitives | `components/ui/button.tsx` | Custom variants. Height scale matches stock. Labels are `font-normal`. Filled hover and press darken in light and lighten in dark. |
 | UI primitives | `components/ui/tabs.tsx` | Segmented tabs: `primary-solid` (default), `primary-outline`, `neutral-solid`, `neutral-outline`. Selected state is flush to the track edge. Underline stays stock. All variants work vertically. `TabsList` `size` is `sm` / `default` / `lg`. |
 | UI primitives | `components/ui/alert.tsx` | Neutral `border` on every variant. Default status icon per variant (`icon={false}` hides it; a custom icon child replaces it). Icons are `size-5`. Semantic icons use `*-foreground`. Title is `font-semibold`. Fills: default `bg-secondary`; semantic `/8` light and `/16` dark (stock was transparent / `/4`). |
 | UI primitives | `components/ui/badge.tsx` | Default is a primary wash. Status fills use ramp `200` in light and `900` in dark, with near-black `950` text in light. Warning is orange. Highlight is yellow. Solid destructive is removed. |
-| UI primitives | `components/ui/checkbox.tsx`, `components/ui/radio-group.tsx` | Rest borders are `foreground/64` in light and `neutral-400` in dark. Selected fill stays primary with a darker light-mode border. Mixed checkbox uses primary fill and a white minus. Invalid uses a destructive fill. Check and radio dot stay the stock marks. |
-| UI primitives | field chrome + `select.tsx` | Invalid fields use a full destructive border and `red-100` fill (`--invalid` in dark: `red-950` mixed 70% with black). Invalid placeholders use foreground. |
+| UI primitives | `components/ui/checkbox.tsx`, `components/ui/radio-group.tsx` | Rest borders are `foreground/64` in light and `neutral-400` in dark. Selected fill stays primary with a darker light-mode border. Mixed checkbox uses primary fill and a white minus. Invalid uses a destructive fill. Check and radio dot stay the stock marks. Enabled controls use `cursor-pointer`. |
+| UI primitives | field chrome + `select.tsx` | Invalid fields use a full destructive border and `red-100` fill (`--invalid` in dark: `red-950` mixed 70% with black). Invalid placeholders use foreground. Select trigger, items, and scroll arrows use `cursor-pointer`. Select group labels stay `cursor-default`. |
+| UI primitives | clickable cursors | Menus, context menus, drawer items, combobox/autocomplete/composer options, labels, field labels, calendar day buttons, collapsible triggers, sidebar nav, and toolbar buttons use `cursor-pointer`. Slider thumbs use grab / grabbing. Stock `cursor-default` on menu-like items is overridden in `components/ui` only. |
 | UI primitives | `components/ui/toggle-group.tsx` | Outline groups restore the pressed item border so the active toggle is separated from its neighbors. |
-| UI primitives | `components/ui/switch.tsx` | Light off track is `neutral-300`. Dark off track stays `--input`. |
+| UI primitives | `components/ui/switch.tsx` | Light off track is `neutral-300`. Dark off track stays `--input`. Enabled switch uses `cursor-pointer`. |
 | UI primitives | `components/ui/toggle.tsx` | Pressed state matches `primary-outline` tabs. |
 | UI primitives | `components/ui/toast.tsx` | Status icons use `*-foreground`. Description uses `foreground/80` instead of muted. |
-| UI primitives | 17 icon-swapped files (see below) | `lucide-react` → `@phosphor-icons/react` imports only |
+| UI primitives | 17 icon-swapped files (see below) | `lucide-react` → `@phosphor-icons/react`. Directional carets keep upstream `rtl:rotate-180`. |
 | UI primitives | overlay backdrops | Dialog, alert dialog, sheet, drawer, and command: `backdrop-blur-sm` removed. Scrim is `bg-black/48` (stock `bg-black/32`). |
 | Preset tooling | `app/coss-default-preset.css`, `components/ui-preset-provider.tsx`, `components/theme-selector.tsx` | Restores baseline tokens at runtime (not part of COSS library). The same attribute also scopes a subtree. |
-| Frozen original | `components/coss-stock/`, `scripts/refresh-coss-stock.mjs` | Stock primitives from `04292fa`. App still imports `components/ui`. |
+| Frozen original | `components/coss-stock/`, `scripts/refresh-coss-stock.mjs` | Stock primitives from the live `@coss` registry as of 2026-12-23, including `composer` and `segmented-control`. Token snapshot stays `04292fa`. App still imports `components/ui`. |
+| Composer support | `lib/composer-*.ts`, `hooks/use-composer-editor.ts` | Copied for the new Composer primitive. `--from-registry` copies `/ui/` files only. |
 | Colors page | `components/color-scale.tsx`, `components/palette-source.ts`, `components/theme-selector.tsx`, `lib/govos-palette.ts`, `app/globals.css`, `app/layout.tsx` | Header Linear / GovOS switch sets `data-palette` on `<html>`. Linear keeps indigo primary. GovOS remaps ramps and Custom semantics. Custom / COSS and light / dark stay separate. |
 | Template | `scripts/eject-playground.mjs` | `pnpm eject` strips the playground and leaves a blank starter. |
 
-All other files under `components/ui/` match the scaffold except `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field-chrome controls, the overlay backdrops, and the icon-swapped primitives.
+All other files under `components/ui/` match current `components/coss-stock` except `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field-chrome controls, the overlay backdrops, the icon-swapped primitives, and the clickable-cursor edits. Sibling import paths stay on `@/components/ui`.
 
 ---
 
@@ -198,6 +201,8 @@ One `Source_Sans_3()` call only (not two) — avoids duplicate hosted font insta
 
 | Package | COSS default | Your custom |
 |---------|-------------|-------------|
+| `@base-ui/react` | `^1.10.0` | Same. OTP uses `OTPField`. Drawer uses `VirtualKeyboardProvider`. Combobox exports `createComboboxItems`. |
+| Calendar | `@daypicker/react` | Same package. `react-day-picker` was removed. |
 | Icons | `lucide-react` | `@phosphor-icons/react` on custom primitives. `lucide-react` stays installed for `components/coss-stock`. |
 | Dropzone | — | Removed with the unused drop-in sandbox |
 
@@ -247,7 +252,7 @@ Stock `outline` and custom outline variants draw a 1px white inset on the top ed
 
 ### Overlay backdrops
 
-Stock `DialogBackdrop`, `AlertDialogBackdrop`, `SheetBackdrop`, `DrawerBackdrop`, and `CommandDialogBackdrop` use `bg-black/32 backdrop-blur-sm`. Custom drops the blur and uses `bg-black/48` in light and dark. The slash is black opacity: 48% black is darker than 32%. Frozen originals in `components/coss-stock` still blur at 32%.
+Stock `DialogBackdrop`, `AlertDialogBackdrop`, `SheetBackdrop`, `DrawerBackdrop`, and `CommandDialogBackdrop` use `bg-black/32 backdrop-blur-sm` and `supports-[-webkit-touch-callout:none]:absolute`. Custom drops the blur and uses `bg-black/48` in light and dark, and keeps the iOS absolute class. The slash is black opacity: 48% black is darker than 32%. Frozen originals in `components/coss-stock` still blur at 32%.
 
 #### Unchanged button variants
 
@@ -267,7 +272,7 @@ Variants:
 
 All variants accept `orientation="vertical"`. The sliding indicator follows the active tab on both axes.
 
-`TabsList` also accepts `size="sm" | "default" | "lg"` (default `"default"`). Size lives on the list and applies to every tab. A tab can override with its own `size`. Desktop tab heights stay 26 / 30 / 34. With the inset removed, segmented lists are the tab height plus the track borders. Stock `04292fa` tabs have no size prop and keep the old single height (`h-9` / `sm:h-8`). Frozen `components/coss-stock/tabs.tsx` stays on that baseline.
+`TabsList` also accepts `size="sm" | "default" | "lg"` (default `"default"`). Size lives on the list and applies to every tab. A tab can override with its own `size`. Desktop tab heights stay 26 / 30 / 34. With the inset removed, segmented lists are the tab height plus the track borders. Current stock tabs now also accept `size` and share segmented-control styling. Custom tabs keep the local variants and only took the upstream `motion-reduce:transition-none` indicator class.
 
 ```tsx
 <TabsList>
@@ -326,7 +331,7 @@ Stock status icons used the `500` status fills. Custom toast icons use the darke
 
 ### Icon swap primitives (`lucide-react` → `@phosphor-icons/react`)
 
-Import and icon component names only — no styling or behavior changes. Reinstall `lucide-react` and restore files from `04292fa` to revert.
+Import and icon component names only, plus upstream `rtl:rotate-180` on directional carets. Restore Lucide from `components/coss-stock` to revert.
 
 | File | Notes |
 |------|-------|
@@ -350,9 +355,15 @@ Import and icon component names only — no styling or behavior changes. Reinsta
 
 ### Unmodified primitives
 
-Identical to commit `04292fa` except `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field chrome on `input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, and `input-group`, the overlay backdrops (`dialog`, `alert-dialog`, `sheet`, `drawer`, `command`), and the icon-swapped files above:
+After the 2026-12-23 registry import, compare custom files against `components/coss-stock`, not `04292fa`. Remaining local diffs are the restyles above, overlay backdrops, field chrome, Phosphor swaps, and import-path rewrites.
 
-`avatar`, `card`, `checkbox-group`, `collapsible`, `empty`, `field`, `fieldset`, `form`, `frame`, `group`, `input-group`, `kbd`, `label`, `meter`, `popover`, `preview-card`, `progress`, `scroll-area`, `separator`, `skeleton`, `slider`, `table`, `textarea`, `toolbar`, `tooltip`.
+These match current stock except import paths where a sibling primitive is imported:
+
+`avatar`, `card`, `checkbox-group`, `empty`, `fieldset`, `form`, `frame`, `group`, `kbd`, `meter`, `popover`, `preview-card`, `progress`, `scroll-area`, `segmented-control`, `separator`, `skeleton`, `table`, `tooltip`.
+
+`collapsible`, `composer`, `field`, `label`, `slider`, and `toolbar` match stock except clickable cursor classes.
+
+Dialog, sheet, alert-dialog, empty, and card titles took upstream `font-heading` weights. Field chrome still keeps local fills, borders, and invalid placeholders, and took upstream `text-foreground`, autofill text color, and textarea `inline-grid`.
 
 The showcase page uses stock `Card`, `CardHeader`, `CardTitle`, `CardDescription`, and `CardPanel` with no component-level edits.
 
@@ -365,7 +376,8 @@ These were added for local development and do not change COSS primitives:
 | `app/coss-default-preset.css` | Snapshot of `04292fa` tokens; applied when `data-ui-preset="coss-default"`. Imported from `globals.css` so `--alpha()` compiles. |
 | `components/ui-preset-provider.tsx` | Custom / COSS preset toggle + `p` hotkey |
 | `components/theme-selector.tsx` | Linear/GovOS + light/dark + preset UI; Phosphor icons (`MoonIcon`, `SunIcon`, `PaletteIcon`) |
-| `app/page.tsx` | Welcome canvas for the starter template |
+| `app/page.tsx` | Overview canvas for the design system library |
+| `components/playground/playground-shell.tsx` | Library chrome: one-row toolbar, page titles in the canvas. `next.config.ts` hides the Next.js dev indicator. |
 | Example pages | `/sales-crm`, `/kanban`, `/workflow-editor`, `/todo`, `/sandbox/create-issue`. Sidebar **Examples** group. `pnpm eject` removes them with the playground. |
 | `components/playground/button-playground.tsx` | Button gallery and specimen follow the header Custom / COSS toggle. COSS renders `components/coss-stock/button`. Custom renders `components/ui/button`. |
 | `components/showcase/color-use.tsx` | Foundation page `/foundations/color-use` shows every component that uses color, with fills, status, and selected states side by side. |
@@ -384,7 +396,7 @@ Two copies, same public props.
 
 `tsconfig.json` maps `@/coss-stock/*` to `./components/coss-stock/*`. `@/*` is unchanged. Do not retarget the shadcn `ui` alias.
 
-`components/coss-stock` is `components/ui` from commit `04292fa`, with sibling imports rewritten from `@/components/ui/` to `@/coss-stock/`. Stock button variants, stock control heights, and Lucide icons stay in that folder. Custom button variants and Phosphor swaps stay in `components/ui`.
+`components/coss-stock` is the live `@coss` registry snapshot imported on 2026-12-23, with sibling imports rewritten from `@/components/ui/` and `@/registry/default/ui/` to `@/coss-stock/`. Original scaffold commit `04292fa` remains the token baseline. Stock button variants, Lucide icons, and current registry behavior stay in that folder. Custom button variants and Phosphor swaps stay in `components/ui`.
 
 Button comparison is the component page (`/components/button`), not a second column. The header Custom / COSS toggle (and `p`) swaps tokens for the page and swaps the button implementation in the gallery and specimen. COSS shows the stock button (no `primary-outline`, scaffold heights, Lucide loader and example icons). Custom shows the local button. Other component pages still render the custom primitives only.
 
@@ -502,7 +514,7 @@ When something looks wrong compared to stock COSS:
 3. **Check button variants** — `primary-outline` and customized `destructive-outline` only exist in your `button.tsx`.
 4. **Check page background** — custom light `--background` is white; dark `--background` is `#08090A`. Cards are white in light and `#0F1011` in dark. Sidebar and header are `#F8F8F8` in light and `#0F1011` in dark. Popover is white in light and `#191A1B` in dark. Scaffold page is white (light) or a mix of `neutral-950` (dark), and its sidebar stays on `neutral-50` / a `neutral-950` mix.
 5. **Check input/muted opacity** — custom light input is 12% black; dark `--input` fill stays `#23252A`. Dark control borders use `--input-border` `#2A2C32`. `--border` stays `#23252A`. Muted stays 8%. Scaffold uses 10% / 4% (light) and 8% / 4% (dark).
-6. **Confirm primitive** — run `git diff 04292fa -- components/ui/<name>.tsx`; expect diffs in `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field chrome files (`input`, `textarea`, `select`, `combobox`, `number-field`, `otp-field`, `input-group`), overlay backdrops, and the 17 icon-swapped files.
+6. **Confirm primitive** — compare `components/ui/<name>.tsx` with `components/coss-stock/<name>.tsx`. Expect local diffs in `button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, field chrome files, overlay backdrops, and the icon-swapped files. `git diff 04292fa -- components/ui/` now also includes the 2026-12-23 upstream import.
 7. **Control heights** — desktop `lg` is 36px and Button `xl` is 40px, matching stock. Use `/foundations/sizes` to verify.
 8. **Icon appearance** — Phosphor stroke/style differs from Lucide; not a token issue.
 9. **Fonts** — custom preset uses Source Sans 3, Source Serif 4, Fira Code, and weights 424 / 600 / 720. COSS preset uses Cal Sans, Paper Mono, and weights 400 / 700. Serif stays Source Serif 4 when the preset is COSS.
@@ -512,7 +524,8 @@ When something looks wrong compared to stock COSS:
 ## Regenerating this log
 
 ```bash
-git diff 04292fa -- app/globals.css app/layout.tsx components/ui/
+git diff 04292fa -- app/globals.css app/layout.tsx
+diff -ru components/coss-stock components/ui
 ```
 
-Baseline commit: `04292fa`
+Token baseline commit: `04292fa`. Stock primitives: live registry snapshot in `components/coss-stock`.
