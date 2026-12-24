@@ -14,7 +14,7 @@ This repo tracks local changes on top of stock COSS UI. See [COSS-CUSTOMIZATION-
 - **Custom primitives:** `packages/ui/components/ui`. Playground and apps import `brados-ui/<name>`.
 - **Frozen original:** `apps/playground/components/coss-stock` (`@/coss-stock/*`), last refreshed from the live registry on 2026-12-23. Refresh with `node scripts/refresh-coss-stock.mjs`. Composer also needs `packages/ui/lib/composer-*` and `packages/ui/hooks/use-composer-editor.ts`.
 - **Upstream check:** `pnpm coss:audit` and `.agents/skills/coss-upstream-audit/SKILL.md`. Add new primitives in `packages/ui`, then run `pnpm ui:rewrite-imports`.
-- **Only modified primitives (beyond icons):** `packages/ui/components/ui/button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, plus invalid field chrome on input/select and related fields, plus clickable `cursor-pointer` on menus, selects, labels, sidebar, calendar, and related controls. Global pointer rules live in `packages/ui/styles.css`.
+- **Only modified primitives (beyond icons):** `packages/ui/components/ui/button.tsx`, `tabs.tsx`, `alert.tsx`, `badge.tsx`, `checkbox.tsx`, `radio-group.tsx`, `toast.tsx`, `switch.tsx`, `toggle.tsx`, `toggle-group.tsx`, plus invalid field chrome on input/select and related fields, plus clickable `cursor-pointer` on menus, selects, labels, sidebar, calendar, and related controls. Global pointer rules live in `packages/ui/styles.css`. Reduced-motion scroll lives there too.
 - **Palettes:** Linear is the default (indigo primary). GovOS is `data-palette="govos"`. Header switch or press `g`.
 - **Playground:** `apps/playground`. New apps copy `apps/starter`.
 

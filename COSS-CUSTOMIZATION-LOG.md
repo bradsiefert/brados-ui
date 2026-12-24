@@ -4,7 +4,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 
 **Baseline:** git commit `04292fa` (`feat: initial commit`) — state after `npx shadcn init @coss/style`.
 
-**Last reviewed:** 2026-12-23 (clickable cursors; imported live `@coss` registry primitives; kept local restyles).
+**Last reviewed:** 2026-12-24 (playground accessibility: skip link, titles, landmarks; reduced-motion scroll).
 
 **Last upstream check:** 2026-12-23. Live `@coss` registry imported into `components/coss-stock` and merged onto `components/ui`. See `.agents/skills/coss-upstream-audit/SKILL.md`. Chat was not installed.
 
@@ -31,6 +31,7 @@ Reference for every change made to the default COSS UI scaffold in this project.
 | UI primitives | `components/ui/toast.tsx` | Status icons use `*-foreground`. Description uses `foreground/80` instead of muted. |
 | UI primitives | 17 icon-swapped files (see below) | `lucide-react` → `@phosphor-icons/react`. Directional carets keep upstream `rtl:rotate-180`. |
 | UI primitives | overlay backdrops | Dialog, alert dialog, sheet, drawer, and command: `backdrop-blur-sm` removed. Scrim is `bg-black/48` (stock `bg-black/32`). |
+| Accessibility | playground chrome + `packages/ui/styles.css` | Skip to Content targets `#main`. Component and foundation pages have unique titles. Library sidebar is a named nav. Reduced motion sets `scroll-behavior: auto`. Primitive a11y edits are deferred. |
 | Preset tooling | `app/coss-default-preset.css`, `components/ui-preset-provider.tsx`, `components/theme-selector.tsx` | Restores baseline tokens at runtime (not part of COSS library). The same attribute also scopes a subtree. |
 | Frozen original | `components/coss-stock/`, `scripts/refresh-coss-stock.mjs` | Stock primitives from the live `@coss` registry as of 2026-12-23, including `composer` and `segmented-control`. Token snapshot stays `04292fa`. App still imports `components/ui`. |
 | Composer support | `lib/composer-*.ts`, `hooks/use-composer-editor.ts` | Copied for the new Composer primitive. `--from-registry` copies `/ui/` files only. |
