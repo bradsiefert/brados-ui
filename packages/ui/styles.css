@@ -815,6 +815,11 @@ html.dark[data-palette="govos"] [data-ui-preset="custom"] {
     @apply font-sans;
     scroll-behavior: smooth;
     }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   :where(
     a[href],
     area[href],
