@@ -1,6 +1,8 @@
 import "./globals.css"
 import type { Metadata } from "next"
 import { ThemeProvider } from "brados-ui/theme-provider"
+import { RouteFocus } from "@/components/route-focus"
+import { SkipLink } from "@/components/skip-link"
 import { UiPresetProvider } from "@/components/ui-preset-provider"
 import { AnchoredToastProvider, ToastProvider } from "brados-ui/toast"
 import {
@@ -51,7 +53,11 @@ export default function RootLayout({
         <ThemeProvider>
           <UiPresetProvider>
             <ToastProvider>
-              <AnchoredToastProvider>{children}</AnchoredToastProvider>
+              <AnchoredToastProvider>
+                <SkipLink />
+                <RouteFocus />
+                {children}
+              </AnchoredToastProvider>
             </ToastProvider>
           </UiPresetProvider>
         </ThemeProvider>

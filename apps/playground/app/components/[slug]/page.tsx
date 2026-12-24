@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import type { Metadata } from "next"
 import type { ReactElement } from "react"
 
 import { AccordionPlayground } from "@/components/playground/accordion-playground"
@@ -120,6 +121,16 @@ const playgrounds: Record<string, () => ReactElement> = {
 
 export function generateStaticParams(): { slug: string }[] {
   return componentEntries.map((entry) => ({ slug: entry.slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const entry = findComponent(slug)
+  return { title: entry?.title ?? "Component" }
 }
 
 export default async function ComponentPage({

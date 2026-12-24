@@ -42,7 +42,9 @@ function SampleForm(): React.ReactElement {
         <FieldError match="valueMissing">Email is required.</FieldError>
       </Field>
       <Button type="submit">Save</Button>
-      <p className="text-muted-foreground text-xs">{message}</p>
+      <p className="text-muted-foreground text-xs" role="status">
+        {message}
+      </p>
     </Form>
   )
 }

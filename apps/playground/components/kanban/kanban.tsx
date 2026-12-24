@@ -387,8 +387,9 @@ export function Kanban(): React.ReactElement {
         <SidebarRail />
       </Sidebar>
 
-      <SidebarInset className="min-h-0 overflow-hidden">
+      <SidebarInset className="min-h-0 overflow-hidden" id="main" tabIndex={-1}>
         <header className="flex shrink-0 flex-wrap items-center gap-2 border-b bg-header px-4 py-3">
+          <h1 className="sr-only">Kanban</h1>
           <SidebarTrigger />
           <Breadcrumb className="min-w-0 flex-1">
             <BreadcrumbList>
@@ -659,21 +660,43 @@ function Board({
                   className="cursor-grab rounded-2xl border bg-card p-3 text-start shadow-xs/5 active:cursor-grabbing"
                   draggable
                   key={task.id}
-                  onClick={() => onOpen(task.id)}
                   onDragStart={(event) => {
                     event.dataTransfer.setData("text/plain", task.id)
                     event.dataTransfer.effectAllowed = "move"
                   }}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") onOpen(task.id)
-                  }}
-                  role="button"
-                  tabIndex={0}
                 >
-                  <p className="font-medium text-sm">{task.title}</p>
-                  <p className="mt-2 text-muted-foreground text-xs">
-                    Created {formatDay(task.createdAt)}
-                  </p>
+                  <div className="flex items-start gap-2">
+                    <button
+                      className="min-w-0 flex-1 cursor-pointer text-start"
+                      onClick={() => onOpen(task.id)}
+                      type="button"
+                    >
+                      <p className="font-medium text-sm">{task.title}</p>
+                      <p className="mt-2 text-muted-foreground text-xs">
+                        Created {formatDay(task.createdAt)}
+                      </p>
+                    </button>
+                    <Menu>
+                      <MenuTrigger
+                        aria-label={`Move ${task.title}`}
+                        render={<Button size="icon-xs" variant="ghost" />}
+                      >
+                        <DotsThreeIcon aria-hidden="true" />
+                      </MenuTrigger>
+                      <MenuPopup align="end">
+                        {columns
+                          .filter((target) => target.id !== column.id)
+                          .map((target) => (
+                            <MenuItem
+                              key={target.id}
+                              onClick={() => onMove(task.id, target.id)}
+                            >
+                              Move to {target.name}
+                            </MenuItem>
+                          ))}
+                      </MenuPopup>
+                    </Menu>
+                  </div>
                   <div className="mt-3 flex flex-wrap items-center gap-2 border-t pt-3">
                     <Badge size="sm" variant={PRIORITY_VARIANT[task.priority]}>
                       {priorityLabel(task.priority)}
@@ -1011,7 +1034,11 @@ function FilterSelect({
       }}
       value={selected}
     >
-      <SelectTrigger className={className ?? "w-auto min-w-0"} size="sm">
+      <SelectTrigger
+        aria-label={label}
+        className={className ?? "w-auto min-w-0"}
+        size="sm"
+      >
         {showLabel ? <span className="text-muted-foreground">{label}</span> : null}
         <SelectValue />
       </SelectTrigger>

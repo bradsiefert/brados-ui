@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Badge } from "brados-ui/badge"
 import { Button } from "brados-ui/button"
 import { Input } from "brados-ui/input"
@@ -7,6 +8,10 @@ import {
   CanvasIntro,
   PlaygroundShell,
 } from "@/components/playground/playground-shell"
+
+export const metadata: Metadata = {
+  title: "Overview",
+}
 
 export default function Page() {
   return (

@@ -391,7 +391,7 @@ export function SalesCrm(): React.ReactElement {
         view={view}
         onView={setView}
       />
-      <SidebarInset className="min-h-0 overflow-hidden">
+      <SidebarInset className="min-h-0 overflow-hidden" id="main" tabIndex={-1}>
         <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b bg-header px-4 py-3">
           <div className="flex shrink-0 items-center gap-2">
             <SidebarTrigger />
@@ -421,13 +421,15 @@ export function SalesCrm(): React.ReactElement {
               onChange={setNotifications}
             />
             <Button
-              aria-label={`Open profile for ${CURRENT_USER.name}`}
+              aria-label={`${CURRENT_USER.name}, open profile`}
               onClick={() => openProfile(CURRENT_USER.name)}
               size="sm"
               variant="outline"
             >
               <Avatar className="size-5">
-                <AvatarFallback>{initials(CURRENT_USER.name)}</AvatarFallback>
+                <AvatarFallback aria-hidden="true">
+                  {initials(CURRENT_USER.name)}
+                </AvatarFallback>
               </Avatar>
               <span className="hidden sm:inline">{CURRENT_USER.name}</span>
             </Button>
@@ -885,7 +887,10 @@ function CompanyRow({
       data-state={selected ? "selected" : undefined}
       onClick={onOpen}
       onKeyDown={(event) => {
-        if (event.key === "Enter") onOpen()
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          onOpen()
+        }
       }}
       tabIndex={0}
     >
@@ -912,13 +917,15 @@ function CompanyRow({
       </TableCell>
       <TableCell onClick={(event) => event.stopPropagation()}>
         <Button
-          aria-label={`Open ${company.owner} profile`}
+          aria-label={`${company.owner}, open profile`}
           onClick={onOpenOwner}
           size="sm"
           variant="ghost"
         >
           <Avatar className="size-5">
-            <AvatarFallback>{initials(company.owner)}</AvatarFallback>
+            <AvatarFallback aria-hidden="true">
+              {initials(company.owner)}
+            </AvatarFallback>
           </Avatar>
           {company.owner}
         </Button>
@@ -930,7 +937,11 @@ function CompanyRow({
       </TableCell>
       <TableCell>
         <span className="flex items-center gap-2">
-          <Meter className="w-16 gap-0" value={company.winProbability}>
+          <Meter
+            aria-label={`${company.name} win probability`}
+            className="w-16 gap-0"
+            value={company.winProbability}
+          >
             <MeterTrack className="h-1.5">
               <MeterIndicator />
             </MeterTrack>
@@ -1127,7 +1138,11 @@ function FilterSelect({
       }}
       value={selected}
     >
-      <SelectTrigger className={className ?? "w-auto min-w-0"} size="sm">
+      <SelectTrigger
+        aria-label={label}
+        className={className ?? "w-auto min-w-0"}
+        size="sm"
+      >
         {showLabel ? <span className="text-muted-foreground">{label}</span> : null}
         <SelectValue />
       </SelectTrigger>
@@ -1378,13 +1393,15 @@ function CompanyDetail({
               <h3 className="font-medium text-sm">Account Summary</h3>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                 <Button
-                  aria-label={`Open ${owner.name} profile`}
+                  aria-label={`${owner.name}, open profile`}
                   onClick={() => onOpenOwner(owner.name)}
                   size="sm"
                   variant="ghost"
                 >
                   <Avatar className="size-5">
-                    <AvatarFallback>{initials(owner.name)}</AvatarFallback>
+                    <AvatarFallback aria-hidden="true">
+                      {initials(owner.name)}
+                    </AvatarFallback>
                   </Avatar>
                   {owner.name}
                 </Button>

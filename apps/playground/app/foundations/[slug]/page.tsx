@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import type { Metadata } from "next"
 import type * as React from "react"
 
 import { ColorScale } from "@/components/color-scale"
@@ -11,6 +12,16 @@ import { findFoundation, foundationEntries } from "@/lib/component-sections"
 
 export function generateStaticParams(): { slug: string }[] {
   return foundationEntries.map((entry) => ({ slug: entry.slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const entry = findFoundation(slug)
+  return { title: entry?.title ?? "Foundation" }
 }
 
 function FoundationBoard({ slug }: { slug: string }): React.ReactElement | null {

@@ -74,7 +74,12 @@ function FruitSelect({
   if (grouped) {
     return (
       <Select defaultValue={fruits[0]} items={groups}>
-        <SelectTrigger className="w-56" disabled={disabled} size={size}>
+        <SelectTrigger
+          aria-label="Fruit"
+          className="w-56"
+          disabled={disabled}
+          size={size}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectPopup>
@@ -97,7 +102,13 @@ function FruitSelect({
     <div className="grid w-56 gap-2">
       {label ? <Label htmlFor={id}>{label}</Label> : null}
       <Select defaultValue={fruits[0]} items={fruits}>
-        <SelectTrigger className="w-full" disabled={disabled} id={id} size={size}>
+        <SelectTrigger
+          aria-label={label ? undefined : "Fruit"}
+          className="w-full"
+          disabled={disabled}
+          id={id}
+          size={size}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectPopup>

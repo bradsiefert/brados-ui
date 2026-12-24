@@ -59,6 +59,7 @@ export function LibrarySidebar(): React.ReactElement {
 
   return (
     <Sidebar>
+      <nav aria-label="Library" className="flex h-full min-h-0 flex-col">
       <SidebarHeader>
         <div className="flex items-center gap-1">
           <Link
@@ -156,6 +157,7 @@ export function LibrarySidebar(): React.ReactElement {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      </nav>
       <SidebarRail />
     </Sidebar>
   )
