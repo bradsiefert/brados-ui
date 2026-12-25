@@ -5,25 +5,47 @@ import { useEffect, useRef } from "react"
 
 export function RouteFocus(): null {
   const pathname = usePathname()
-  const isFirst = useRef(true)
+  const previousPathname = useRef(pathname)
+  const lastInput = useRef<"keyboard" | "pointer">("pointer")
 
   useEffect(() => {
-    if (isFirst.current) {
-      isFirst.current = false
+    function onKeyDown() {
+      lastInput.current = "keyboard"
+    }
+
+    function onPointerDown() {
+      lastInput.current = "pointer"
+    }
+
+    window.addEventListener("keydown", onKeyDown, true)
+    window.addEventListener("pointerdown", onPointerDown, true)
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true)
+      window.removeEventListener("pointerdown", onPointerDown, true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) {
+      return
+    }
+
+    previousPathname.current = pathname
+
+    if (lastInput.current !== "keyboard") {
       return
     }
 
     const heading = document.querySelector("h1")
-    const main = document.getElementById("main")
-    const target = heading ?? main
-    if (!(target instanceof HTMLElement)) {
+    if (!(heading instanceof HTMLElement)) {
       return
     }
 
-    if (!target.hasAttribute("tabindex")) {
-      target.setAttribute("tabindex", "-1")
+    if (!heading.hasAttribute("tabindex")) {
+      heading.setAttribute("tabindex", "-1")
     }
-    target.focus()
+    heading.focus({ preventScroll: true })
   }, [pathname])
 
   return null

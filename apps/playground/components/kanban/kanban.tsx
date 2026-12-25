@@ -387,7 +387,7 @@ export function Kanban(): React.ReactElement {
         <SidebarRail />
       </Sidebar>
 
-      <SidebarInset className="min-h-0 overflow-hidden" id="main" tabIndex={-1}>
+      <SidebarInset className="min-h-0 overflow-hidden" id="main">
         <header className="flex shrink-0 flex-wrap items-center gap-2 border-b bg-header px-4 py-3">
           <h1 className="sr-only">Kanban</h1>
           <SidebarTrigger />

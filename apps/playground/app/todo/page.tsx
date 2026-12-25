@@ -175,7 +175,6 @@ export default function TodoPage(): ReactElement {
     <main
       className="mx-auto flex min-h-svh w-full max-w-xl flex-col gap-6 px-6 py-10"
       id="main"
-      tabIndex={-1}
     >
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">

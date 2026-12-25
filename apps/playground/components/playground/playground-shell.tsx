@@ -71,7 +71,7 @@ export function LibraryFrame({ children }: { children: ReactNode }): ReactNode {
     <PersistentShellContext.Provider value={true}>
       <SidebarProvider>
         <LibrarySidebar />
-        <SidebarInset className="lg:h-svh lg:overflow-hidden" id="main" tabIndex={-1}>
+        <SidebarInset className="lg:h-svh lg:overflow-hidden" id="main">
           <SidebarReveal />
           <ShellHeader />
           <div className="flex min-h-0 flex-1 flex-col">{children}</div>
@@ -97,7 +97,7 @@ export function PlaygroundShell({
   return (
     <SidebarProvider>
       <LibrarySidebar />
-      <SidebarInset className="lg:h-svh lg:overflow-hidden" id="main" tabIndex={-1}>
+      <SidebarInset className="lg:h-svh lg:overflow-hidden" id="main">
         <SidebarReveal />
         <ShellHeader />
         <ShellBody inspector={inspector}>{children}</ShellBody>

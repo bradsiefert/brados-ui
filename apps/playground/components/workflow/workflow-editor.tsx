@@ -315,7 +315,7 @@ export function WorkflowEditor(): React.ReactElement {
         <SidebarRail />
       </Sidebar>
 
-      <SidebarInset className="min-h-0 overflow-hidden bg-muted/40" id="main" tabIndex={-1}>
+      <SidebarInset className="min-h-0 overflow-hidden bg-muted/40" id="main">
         <div className="m-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-background shadow-xs/5">
           <header className="flex shrink-0 flex-wrap items-center gap-2 border-b bg-header px-4 py-3">
             <SidebarTrigger />

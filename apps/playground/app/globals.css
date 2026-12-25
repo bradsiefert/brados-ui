@@ -2,3 +2,7 @@
 @source "../node_modules/brados-ui";
 @import "brados-ui/styles.css";
 @import "./coss-default-preset.css";
+
+#main:focus {
+  outline: none;
+}

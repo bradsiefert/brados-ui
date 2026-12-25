@@ -391,7 +391,7 @@ export function SalesCrm(): React.ReactElement {
         view={view}
         onView={setView}
       />
-      <SidebarInset className="min-h-0 overflow-hidden" id="main" tabIndex={-1}>
+      <SidebarInset className="min-h-0 overflow-hidden" id="main">
         <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b bg-header px-4 py-3">
           <div className="flex shrink-0 items-center gap-2">
             <SidebarTrigger />
